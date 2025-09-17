@@ -2,17 +2,25 @@
 
 ## Descriptif
 
-- Groupe X Équipe Y
+- Groupe 9 Équipe 3
 - Nom d'équipe: (optionnel)
 
 ### Membres:
 
-- John Smith
-- Pierre Dupont
+- Laorine Lagarde
+- Baptiste Gimenez
+- Mohamed Louay Boufaden
+- Jeanne Loiseau
+- Clément Pinard
 
 ### Forces et faiblesses:
 
 *Indiquez ce que vous pensez être les forces et faiblesses de votre équipe. Ceci n'est pas évalué mais peut vous aider lors de la conception de votre planning et la répartition des tâches.*
+
+Force et faiblesses initiales (formation de chacun) : 
+Laorine, Clément : Double Maths Info
+Baptiste, Jeanne : prepa PC
+Louay : prépa MP  
 
 ## Répartition des tâches et Planning initial
 
