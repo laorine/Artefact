@@ -40,11 +40,11 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
 | Conception robot      | Groupe        | Date       | Date         | Date       | Date         | N/A        | N/A          |
-| Config. Rasberry      | Nom           | Date       | Date         | Date       | Date         | N/A        | N/A          |
-| Contrôle déplacements | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Logique ctrl et suivi | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Interface. Web ctrl   | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Détection balises     | Nom           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Config. Rasberry      | Clément           | Date       | Date         | Date       | Date         | N/A        | N/A          |
+| Contrôle déplacements | Laorine           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Logique ctrl et suivi | Baptiste           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Interface. Web ctrl   | Louay           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Détection balises     | Jeanne           | Date       | Date         | Date       | Date         | Date       | Date         |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
@@ -292,9 +292,14 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 
 #### Pendant la séance
 
-- Présents:
-- Tâches: qui fait quoi, remarques par tâche
-- Remarques globales
+- Présents: Tout le groupe 
+- Tâches: 
+    - Jeanne : Image 
+    - Laorine : Contrôl déplacement (moteur)
+    - Louay : Interface web  
+    - Baptiste : Liaison réseau 
+    - Clément : configuration RasberyPi
+- Réfléchir à compléter notre organisation. réfléchir ensemble à la forme/ conception du robot 
 
 #### À prévoir pour la prochaine séance
 
