@@ -39,12 +39,12 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
-| Conception robot      | Groupe        | Date       | Date         | Date       | Date         | N/A        | N/A          |
-| Config. Rasberry      | Clément           | Date       | Date         | Date       | Date         | N/A        | N/A          |
-| Contrôle déplacements | Laorine           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Logique ctrl et suivi | Baptiste           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Interface. Web ctrl   | Louay           | Date       | Date         | Date       | Date         | Date       | Date         |
-| Détection balises     | Jeanne           | Date       | Date         | Date       | Date         | Date       | Date         |
+| Conception robot      | Groupe        | 14/10       | Date         |  23/10      | Date         | 24/10        | N/A          |
+| Config. Rasberry      | Clément           | 26/09       | Date         | 30/10       | Date         | 14/11        | N/A          |
+| Contrôle déplacements | Laorine           | 14/10      | Date         | 30/10       | Date         | 14/11       | Date         |
+| Logique ctrl et suivi | Baptiste           | 14/10       | Date         | Date       | Date      | 14/11       | Date         |
+| Interface. Web ctrl   | Louay           | 20/10       | Date         | 01/11       | Date         | 14/11       | Date         |
+| Détection balises     | Jeanne           | 30/10       | Date         | Date       | Date         | 14/11       | Date         |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
