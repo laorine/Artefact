@@ -306,8 +306,14 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 ### TH 3-4
 
 #### Pendant la séance
+Jeanne, Baptiste : Design du robot, prise de mesure et premiers plans
+Clément, Laorine : Mise en place de l'OS PI Lite 64 et configuration Git pour chacun des membres
+Louay : Documention et essaies pour l'interface web
 
 #### À prévoir pour la prochaine séance
+Avoir un RasberyPi fonctionnel
+Finir schéma + mesures + poids
+Documentaions réseau  
 
 
 **A compléter ...*
