@@ -313,7 +313,55 @@ Louay : Documention et essaies pour l'interface web
 #### À prévoir pour la prochaine séance
 Avoir un RasberyPi fonctionnel
 Finir schéma + mesures + poids
-Documentaions réseau  
+Documentaions réseau + web
+
+### TH 5-6
+
+#### Pendant la séance
+Jeanne :
+Baptiste : 
+Laorine :
+Louay :
+Clément :
+
+#### À prévoir pour la prochaine séance
+
+
+### TH 7-8
+
+#### Pendant la séance
+Jeanne :
+Baptiste : 
+Laorine :
+Louay :
+Clément :
+
+#### À prévoir pour la prochaine séance
+
+
+
+### TH 9-10
+
+#### Pendant la séance
+Jeanne :
+Baptiste : 
+Laorine :
+Louay :
+Clément :
+
+#### À prévoir pour la prochaine séance
+
+
+### TH 11-12
+
+#### Pendant la séance
+Jeanne :
+Baptiste : 
+Laorine :
+Louay :
+Clément :
+
+#### À prévoir pour la prochaine séance
 
 
 **A compléter ...*
