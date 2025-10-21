@@ -15,3 +15,8 @@ Laorine : Contrôl déplacement (moteur)
 Louay : Interface web  
 Baptiste : Liaison réseau 
 Clément : configuration RasberyPi
+
+Seance 2 : Documentation API + Choix de la forme du robot
+
+Seance 3 : Débuts code API + Schéma svg
++ Montage moteurs etc
