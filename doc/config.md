@@ -107,20 +107,19 @@ Créer un fichier bash (par exemple `/home/pi/git-auto-pull.sh`) :
 
 ```bash
 #!/bin/bash
-cd /home/pi/ton_projet || exit
+cd /home/pi93/team3 || exit
 /usr/bin/git pull origin main
 ```
 
-- Remplacer `/home/pi/ton_projet` par le chemin réel de ton dépôt ;
 - Rendre le fichier exécutable :
   ```bash
-  chmod +x /home/pi/git-auto-pull.sh
+  chmod +x /home/pi93/git-auto-pull.sh
   ```
 
 Ouvre la crontab de l’utilisateur `pi` :
 
 ```bash
-crontab -e
+sudo crontab -e
 ```
 
 Ajouter la ligne suivante tout en bas :
