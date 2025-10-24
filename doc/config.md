@@ -102,18 +102,8 @@ FallbackNTP=0.debian.pool.ntp.org 1.debian.pool.ntp.org 2.debian.pool.ntp.org 3.
 ## Automatisation
 
 Nous voulons automatiser les `pull` de notre RasberyPi pour être sûr qu'il soit bien à jour à chaque démarage. 
- 
 
-
-----
-> A FAIRE DANS LA SEMAINE!! 
-Voici la démarche complète recommandée.
-
-***
-
-### Étape 1 : créer le script « auto-pull »
-
-Crée un fichier bash (par exemple `/home/pi/git-auto-pull.sh`) :
+Créer un fichier bash (par exemple `/home/pi/git-auto-pull.sh`) :
 
 ```bash
 #!/bin/bash
@@ -121,46 +111,21 @@ cd /home/pi/ton_projet || exit
 /usr/bin/git pull origin main
 ```
 
-- Remplace `/home/pi/ton_projet` par le chemin réel de ton dépôt ;
-- Assure-toi que `git` se trouve à `/usr/bin/git` (`which git` te le confirmera)  ;[2]
-- Rends le fichier exécutable :
+- Remplacer `/home/pi/ton_projet` par le chemin réel de ton dépôt ;
+- Rendre le fichier exécutable :
   ```bash
   chmod +x /home/pi/git-auto-pull.sh
   ```
 
-***
-
-### Étape 2 : exécuter le script au démarrage
-
-#### via cron (simple et fiable)
 Ouvre la crontab de l’utilisateur `pi` :
 
 ```bash
 crontab -e
 ```
 
-Ajoute la ligne suivante tout en bas :
+Ajouter la ligne suivante tout en bas :
 ```bash
 @reboot /home/pi/git-auto-pull.sh >> /home/pi/git-auto-pull.log 2>&1
 ```
 
-Ainsi, chaque redémarrage du Raspberry Pi lancera le `git pull`, et les logs seront enregistrés dans un fichier.[1][2]
-
-
-### Étape 3 : gestion des identifiants Git
-Pour éviter d’avoir à saisir ton mot de passe GitHub ou GitLab à chaque démarrage :
-
-- Configure le **Git Credential Manager** :
-  ```bash
-  git config --global credential.helper store
-  git pull
-  ```
-  (cela stockera ton token après la première authentification)
-- Ou mieux : utilise un **déploiement via clé SSH** (plus sécurisé pour un device Raspberry Pi).[3]
-
-***
-
-En résumé, la méthode la plus pratique est :
-1. Écrire un petit script Bash qui fait `git pull`.
-2. Le déclencher au boot avec `@reboot` dans le `crontab` 
-3. Configurer l’accès Git par clé SSH pour éviter les interruptions.
+Ainsi, chaque redémarrage du Raspberry Pi lancera le `git pull`, et les logs seront enregistrés dans un fichier.
