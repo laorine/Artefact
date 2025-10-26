@@ -30,7 +30,7 @@ def robot_main():
 
         # V - est-on loin de la capture ?  on se dirige vers le drapeau pour le faire couler
         while True :
-            aller_vers(drapeau)      #à coder : dit au moteur va vers ce drapeau
+            aller_vers(drapeau)      #à coder : dit au moteur va vers ce drapeau et comment (tourne, avance, etc.)
             mise_a_jour_etat()
 
             dist = distance(drapeau)     #à coder pour la caméra : quelle est la distance au drapeau ?
