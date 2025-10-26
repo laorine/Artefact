@@ -43,17 +43,16 @@ def maj_position(XVAL, YVAL, ANGLE=0):
     if reponse.status_code != 200:
         print("Erreur dans l'envoie de position")
     return reponse
-#renvoie un code qui indique si erreur ou non
 
 
 # In[ ]:
 
 
-def recup_drapeaux():
+def drapeaux_a_capturer():
 
     """
-    Réupère la liste des drapeaux à capturer sur le serveur
-    Renvoie cette liste sous la forme d'une liste
+    Réupère la liste des drapeaux restant à capturer sur le serveur
+    Renvoie cette liste sous la forme d'une liste nommée marker
 
     """
 
@@ -78,13 +77,13 @@ def recup_drapeaux():
 
 
 def capture(MID, MSEC, MINNER):
-    #MID : identifiant du marqueur trouvé
+    #MID : identifiant du marqueur trouvé dans [5,16]
     #MSEC : nom du secteur où se trouve le marqueur, dans [A, H]
     #MINNER : entier valant 1 si le marqueur se trouve sur le cercle intérieur, 0 sinon
 
     """
-    Envoie les drapeux trouvés et leurs informations (identifiant, secteur, dans le cercle ?)
-    Renvoie la réponse HTTP pour contrôle d'erreur
+    Envoie le drapeau capturé et ses informations (identifiant, secteur, dans le cercle ?)
+    Renvoie une erreur si la position du drapeau n'est pas valide ou si le drapeau n'est pas dans la liste courante des drapeaux à capturer
 
     """
     
@@ -92,8 +91,11 @@ def capture(MID, MSEC, MINNER):
     #envoie des données au serveur
     
     if reponse.status_code != 200:
-        print("Erreur dans l'envoie des données de capture")
+        print("la position du drapeau n'est pas valide ou le drapeau n'est pas dans la liste courante des drapeaux à capturer")
     
+    else :
+        print("Drapeau capturé !")
+
     return reponse
 #renvoie un code qui indique une erreur ou non
 
@@ -130,7 +132,7 @@ def etat_course():
 # In[ ]:
 
 
-def maj_donnees_utilisateur(RID,DONNEE, VAL = False, TID = None):
+def maj_donnees_utilisateur(RID,DONNEES, VAL = False, TID = None):
     # RID: identifiant du registre (pour enregistrer et récupérer des données textuelles) dans [1, 5], initialisé à une chaine vide ""
     # VAL: si true, modifie ce registre pour chaque robot du groupe. Sinon (false ou paramètre all absent), modifie ce registre uniquement pour le robot faisant la requête
     # TID: si spécifié, modifie ce registre pour le robot de l’équipe TID. Si le paramètre test absent, modifie ce registre uniquement pour le robot faisant la requête
@@ -144,12 +146,12 @@ def maj_donnees_utilisateur(RID,DONNEE, VAL = False, TID = None):
 
     if TID is None :
     #Pas d'équipe précisée
-        reponse = requests.post(f"{URL}/api/udta?idx={RID}&all={VAL}", data=DONNEE)
+        reponse = requests.post(f"{URL}/api/udta?idx={RID}&all={VAL}", data=DONNEES)
         # MAJ des données utilisateur sur les serveur
 
     else :
     #TID est indiqué car != False
-        reponse = requests.post(f"{URL}/api/udta?idx={RID}&all={VAL}&t={TID}", data = DONNEE)
+        reponse = requests.post(f"{URL}/api/udta?idx={RID}&all={VAL}&t={TID}", data = DONNEES)
         # MAJ des données utilisateur sur les serveur
 
 
@@ -193,7 +195,7 @@ def recuperation_donnees_utilisateur(RID, TEAM=None):
 # In[ ]:
 
 
-def demarrage_course():
+def demarrer_course():
 
     """
     Démarre la course sur le serveur
@@ -241,11 +243,11 @@ def arreter_course():
 # In[ ]:
 
 
-def selection_drapeau(N):
-    #N : numéro du drapeau désiré
+def selection_motif_de_drapeaux(N):
+    #N : numéro du motif (ie répartition des drapeaux ds le cercle)
 
     """
-    Envoie au serveur le drapeau désiré
+    Envoie au serveur le motif de drapeaux désiré
     Renvoie la réponse HTTP pour contrôle d'erreur
 
     """
@@ -264,13 +266,14 @@ def selection_drapeau(N):
 # In[ ]:
 
 
-def recuperer_drapeau_selectionne():
+def recuperer_motif_drapeaux():
 
     """
-    Demande au serveur le drapeau désiré
+    Demande au serveur le motif de drapeaux sélectionné
     Renvoie un dictionnaire :
-    - desc : nom du motif (J'ai pas l'impression que ça serve à grand chose ?)
-    - markers : liste totale des drapeaux à trouver (id = identfiant du drapeau, s = secteur du drapeau, i = drapeau dans le cercle ?)
+    - desc : nom du motif
+    - markers : liste totale des drapeaux à trouver (id = identfiant du drapeau, s = secteur du drapeau, i = drapeau dans le cercle ? : 1 si oui et 0 sinon)
+    forme : [{"id": 6, "s": "B", "i": 1}, ...]
 
     """
 
