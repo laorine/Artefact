@@ -6,7 +6,7 @@ def recherche_drapeau():
     """
     Balaye à 360° pour chercher un drapeau.
     Si aucun drapeau trouvé, avance un peu et recommence.
-    Renvoie : le drapeau trouvé (sinon None)
+    Renvoie : le drapeau trouvé (sinon None pour fin d'épreuve)
     """
     
     print("Début de la recherche de drapeaux")

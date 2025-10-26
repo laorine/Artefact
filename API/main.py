@@ -5,7 +5,7 @@ from Recherche import *
 def robot_main():
     # I - Démarrer la course
     while True :
-        reponse = debut_course()     #renvoie un booléen True si on a appuyé sur le site web pour démarrer la course
+        reponse = debut_course()     #à coder : renvoie un booléen True si on a appuyé sur le site web pour démarrer la course
         if reponse :
             demarrer_course()
             break
@@ -24,7 +24,7 @@ def robot_main():
         mise_a_jour_etat()
 
         # IV - Trouver un drapeau
-        drapeau = recherche_drapeau()  #on ne passe à la ligne suivante que s'il y a un drapeau à capturer
+        drapeau = recherche_drapeau()  # à finir de coder : on ne passe à la ligne suivante que s'il y a un drapeau à capturer
         if drapeau is None:
             break
 
