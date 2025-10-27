@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Contrôle du Robot</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>Interface de contrôle Robotpi-93</h1>
+  <div class="controls">
+    <button onclick="sendCommand('avant')">Avant</button>
+    <button onclick="sendCommand('gauche')">Gauche</button>
+    <button onclick="sendCommand('droite')">Droite</button>
+    <button onclick="sendCommand('arriere')">Arrière</button>
+  </div>
+  <div id="status"></div>
+  <p>Position X: <span id="posx"></span> | Y: <span id="posy"></span></p>
+  <script src="/static/script.js"></script>
+</body>
+</html>
