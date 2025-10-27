@@ -21,7 +21,7 @@ def robot_main():
             break
 
         # III - Envoyer les données au serveur sur l'état de la course
-        mise_a_jour_etat()
+        mise_a_jour_etat()              #à coder : voir autre fichier dossier API
 
         # IV - Trouver un drapeau
         drapeau = recherche_drapeau()  # à finir de coder : on ne passe à la ligne suivante que s'il y a un drapeau à capturer
