@@ -1,0 +1,150 @@
+#! /usr/bin/env python3
+
+from controller import *
+import time
+from math import pi, cos, sin, radians, degrees
+
+class Deplacements :
+
+    NB_TICKS_PAR_TOUR = 960 #120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
+    DIAMETRE = 7.0 #(cm) A remplacer par vraie valeur
+    CIRCONFERANCE_ROUE = DIAMETRE * pi
+    NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
+    VITESSE_TICKS = 1000
+
+    DISTANCE_ENTRE_ROUES = 15.0 #(cm) A remplacer par vraie valeur
+    DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi
+
+    #Initialisation de la carte moteur
+    def __init__ (self) :
+        print("Initialisation du contrôleur moteur...")
+        self.c = Controller()
+
+        #On initialise la position
+        self.x = 0 #cm
+        self.y = 0 #cm
+        self.angle=0 #degre
+        self.etat = "NEUTRE" # NEUTRE, AVANCE, TOURNE
+
+        #objectif d'un deplacement
+        self.ticks_gauche = 0
+        self.ticks_droite = 0
+        #deja parcourru lors d'un deplacement
+        self.ticks_parcourus_gauche = 0
+        self.ticks_parcourus_droite = 0
+
+        self.rel = self.c.new_relative()
+
+        #On met les moteurs a l'arret au demarrage
+        self.c.set_motor_shutdown_timeout(2)
+        self.standby()
+        print("Moteurs initialisé.")
+    
+    #Renvoie nb ticks par roue pour parcourir une distance
+    def distance_to_ticks(self, distance : float) :
+        return self.NB_TICKS_PAR_CM * distance
+
+    # distance (cm) -> avance en ligne droite
+    def avance(self, distance : float) :
+        if self.etat != "NEUTRE" :
+            print("Action 'avance' ignorée (déjà en mouvement)")
+            return
+        
+        nb_ticks = self.distance_to_ticks(distance)
+
+        if distance > 0 :
+            vitesse = self.VITESSE_TICKS
+        else :
+            vitesse = - self.VITESSE_TICKS
+        
+        print(f"On avance de {distance} cm")
+        self.etat = "AVANCE"
+
+        self.debut_mvt(vitesse, vitesse, nb_ticks, nb_ticks)
+
+    # angle en degre -> tourne
+    def tourne(self, angle : float) :
+        if self.etat != "NEUTRE" :
+            print("Action 'tourne' ignorée (déjà en mouvement)")
+            return
+        
+        nb_ticks = self.angle_to_ticks(angle)
+
+        #Si on tourne a gauche (sens trigo, angle positif) roue droite positif et gauche negatif
+        if angle > 0: 
+            vitesse_droit = self.VITESSE_TICKS
+            vitesse_gauche = -self.VITESSE_TICKS
+        else : #sinon
+            vitesse_droit = - self.VITESSE_TICKS
+            vitesse_gauche = self.VITESSE_TICKS
+        
+        print(f"On tourne de {angle} degre")
+        self.etat = "TOURNE"
+
+        self.debut_mvt(vitesse_gauche, vitesse_droit, -nb_ticks, nb_ticks)
+
+
+    #Fin action
+    def standby(self):
+        self.c.standby()
+        self.etat = "NEUTRE"
+        self.ticks_gauche = 0
+        self.ticks_droite = 0
+        self.ticks_parcourus_gauche = 0
+        self.ticks_parcourus_droite = 0
+    
+    def get_position(self):
+        return (self.x, self.y, self.angle)
+    
+    def update(self):
+        (nv_g,nv_d) = self.update_deplacement()
+
+        #Si on ne bouge pas on ne fait rien tout  adeja ete mis a jour
+        if self.etat == "NEUTRE":
+            return
+
+        ticks_parcourus_moyen = (abs(self.ticks_parcourus_gauche) + abs(self.ticks_parcourus_droite)) / 2.0
+        ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
+        
+        if ticks_parcourus_moyen >= ticks_moyen:
+            print(f"Action '{self.etat}' terminée.")
+            self.standby()
+    
+
+    # Fonction qui debute un mouvement
+    def debut_mvt(self, vitesse_gauche, vitesse_droite, nb_ticks_gauche, nb_ticks_droite) :
+
+        self.ticks_droite = nb_ticks_droite
+        self.ticks_gauche = nb_ticks_gauche
+
+        self.ticks_parcourus_droite = 0
+        self.ticks_parcourus_gauche = 0
+
+        self.c.set_motor_speed(vitesse_gauche, vitesse_droite)
+    
+    def update_deplacement(self):
+        try :
+            (nv_g, nv_d) = self.c.get_relative_encoder_ticks(self.rel)
+            self.ticks_parcourus_gauche += nv_g
+            self.ticks_parcourus_droite += nv_d
+
+            dist_g = nv_g/self.NB_TICKS_PAR_CM
+            dist_d = nv_d/self.NB_TICKS_PAR_CM
+            
+            dist_moyenne = (dist_d + dist_g)/2.0
+
+            delta_angle_rad = (dist_d - dist_g) / self.DISTANCE_ENTRE_ROUES
+
+            self.x += dist_moyenne * cos(radians(self.angle))
+            self.y += dist_moyenne * sin(radians(self.angle))
+            self.angle += degrees(delta_angle_rad)
+            
+            return (nv_g, nv_d)
+        
+        except Exception as e :
+            print (f"Erreur encodeur : {e}")
+            return (0,0)
+    
+
+
+
