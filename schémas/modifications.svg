@@ -24,15 +24,77 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showguides="true"
-     inkscape:zoom="0.45674415"
-     inkscape:cx="525.45829"
-     inkscape:cy="496.99597"
+     inkscape:zoom="0.50795786"
+     inkscape:cx="442.95013"
+     inkscape:cy="878.0256"
      inkscape:window-width="1440"
      inkscape:window-height="781"
      inkscape:window-x="0"
      inkscape:window-y="25"
      inkscape:window-maximized="0"
-     inkscape:current-layer="top_plate-5-5" />
+     inkscape:current-layer="top_plate-7-0">
+    <sodipodi:guide
+       position="213.82169,191.91843"
+       orientation="0,-1"
+       id="guide1"
+       inkscape:locked="false" />
+    <sodipodi:guide
+       position="218.8821,216.57928"
+       orientation="-1,0"
+       id="guide2"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="191.382,186.63387"
+       orientation="-1,0"
+       id="guide3"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="246.382,193.09312"
+       orientation="-1,0"
+       id="guide4"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="237.346,193.54539"
+       orientation="0,1"
+       id="guide5"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="232.84953,147.55"
+       orientation="0,1"
+       id="guide6"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="212.882,140.92144"
+       orientation="-1,0"
+       id="guide7"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="224.882,149.30066"
+       orientation="-1,0"
+       id="guide8"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+    <sodipodi:guide
+       position="229.69936,137.35191"
+       orientation="0,1"
+       id="guide9"
+       inkscape:locked="false"
+       inkscape:label=""
+       inkscape:color="rgb(0,134,229)" />
+  </sodipodi:namedview>
   <defs
      id="defs1" />
   <g
@@ -181,6 +243,36 @@
              height="3"
              id="rect11-2-6-4-0-8-4"
              style="stroke-width:0.0914591" />
+          <circle
+             cx="90.615578"
+             cy="57.983231"
+             r="1.6"
+             id="circle7-8-9-5-3-7" />
+          <circle
+             cx="142.31842"
+             cy="57.987808"
+             r="1.6"
+             id="circle7-8-9-5-3-3" />
+          <circle
+             cx="142.34184"
+             cy="100.73492"
+             r="1.6"
+             id="circle7-8-9-5-3-1" />
+          <circle
+             cx="90.597977"
+             cy="100.7366"
+             r="1.6"
+             id="circle7-8-9-5-3-0" />
+          <circle
+             cx="112.08412"
+             cy="114.20238"
+             r="1.6"
+             id="circle7-8-9-5-3-15" />
+          <circle
+             cx="120.80949"
+             cy="114.17617"
+             r="1.6"
+             id="circle7-8-9-5-3-18" />
         </g>
         <rect
            x="-586.83209"
