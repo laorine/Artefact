@@ -1,4 +1,5 @@
-from server_web.script import app
+from server_web.app import app
+import motors.controller
 
 if __name__ == "__main__":
     try:

@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 
-from script import move_robot, position_robot
+from server_web.script import move_robot, position_robot
 
 app = Flask(__name__)
 app.secret_key = 'le_mot_de_passe_secret_a_changer'
