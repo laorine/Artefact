@@ -24,13 +24,13 @@
      inkscape:deskcolor="#d1d1d1"
      inkscape:document-units="mm"
      showguides="true"
-     inkscape:zoom="0.36010594"
-     inkscape:cx="633.14702"
-     inkscape:cy="387.386"
+     inkscape:zoom="0.45674415"
+     inkscape:cx="525.45829"
+     inkscape:cy="496.99597"
      inkscape:window-width="1440"
-     inkscape:window-height="900"
+     inkscape:window-height="781"
      inkscape:window-x="0"
-     inkscape:window-y="0"
+     inkscape:window-y="25"
      inkscape:window-maximized="0"
      inkscape:current-layer="top_plate-5-5" />
   <defs
@@ -52,15 +52,15 @@
          x="37.139809"
          y="204.54312"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-1-8"
          style="stroke-width:0.0914591"
          transform="rotate(-0.31449721)" />
       <rect
          x="65.140633"
          y="204.70808"
-         width="7.9894938"
-         height="3"
+         width="7.9889998"
+         height="3.2"
          id="rect11-2-6-4-9-1-7-0"
          style="stroke-width:0.0914591"
          transform="rotate(-0.31449721)" />
@@ -68,7 +68,7 @@
          x="93.175026"
          y="204.79509"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-1-7-2-4"
          style="stroke-width:0.0914591"
          transform="rotate(-0.31449721)" />
@@ -76,7 +76,7 @@
          x="9.1738367"
          y="204.34724"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-1-0-0"
          style="stroke-width:0.0914591"
          transform="rotate(-0.31449721)" />
@@ -84,20 +84,10 @@
          x="121.20707"
          y="204.99713"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-1-7-2-2-5"
          style="stroke-width:0.0914591"
          transform="rotate(-0.31449721)" />
-      <circle
-         cx="90.116447"
-         cy="193.48885"
-         r="1.6"
-         id="circle7" />
-      <circle
-         cx="50.39275"
-         cy="193.48727"
-         r="1.6"
-         id="circle7-8" />
       <circle
          cx="42.645649"
          cy="40.790272"
@@ -196,7 +186,7 @@
            x="-586.83209"
            y="236.20891"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-1-8-1-6-2"
            style="stroke-width:0.0914591"
            transform="rotate(-0.31449721)" />
@@ -204,7 +194,7 @@
            x="-558.83124"
            y="236.37386"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-1-7-0-6-8-0"
            style="stroke-width:0.0914591"
            transform="rotate(-0.31449721)" />
@@ -212,7 +202,7 @@
            x="-530.79681"
            y="236.46086"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-1-7-2-4-1-5-7"
            style="stroke-width:0.0914591"
            transform="rotate(-0.31449721)" />
@@ -220,7 +210,7 @@
            x="-614.7981"
            y="236.01302"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-1-0-0-1-4-7"
            style="stroke-width:0.0914591"
            transform="rotate(-0.31449721)" />
@@ -228,7 +218,7 @@
            x="-502.76477"
            y="236.66292"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-1-7-2-2-5-8-7-9"
            style="stroke-width:0.0914591"
            transform="rotate(-0.31449721)" />
@@ -236,7 +226,7 @@
            x="-105.11344"
            y="-651.35406"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-2-6-7-9-6"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -244,7 +234,7 @@
            x="-77.048729"
            y="-651.31512"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-0-3-5-5-7-0"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -252,7 +242,7 @@
            x="-48.935329"
            y="-651.24847"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-3-7-3-5-6-9"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -260,7 +250,7 @@
            x="-20.632368"
            y="-651.21429"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-9-1-1-0-8-2"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -268,7 +258,7 @@
            x="7.4587488"
            y="-651.18451"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-6-8-0-5-2-9"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -276,7 +266,7 @@
            x="-119.31939"
            y="-511.42697"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-2-6-7-9-6-4"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -284,7 +274,7 @@
            x="-91.254684"
            y="-511.38803"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-0-3-5-5-7-0-3"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -292,7 +282,7 @@
            x="-63.141262"
            y="-511.32138"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-6-8-3-7-3-5-6-9-3"
            style="stroke-width:0.0914591"
            transform="rotate(-95.802069)" />
@@ -316,7 +306,7 @@
            x="-244.62488"
            y="-731.12408"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-7-7-0-22"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -324,7 +314,7 @@
            x="-132.07852"
            y="-731.2002"
            width="7.9889998"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-1-2-6-6"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -332,7 +322,7 @@
            x="-160.18756"
            y="-731.20502"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-8-9-5-4"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -340,7 +330,7 @@
            x="-188.43756"
            y="-731.1662"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-0-4-8-3-0"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -348,7 +338,7 @@
            x="-216.57739"
            y="-731.15497"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-6-9-1-8-0"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -356,7 +346,7 @@
            x="-230.54376"
            y="-591.11243"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-7-7-0-22-0"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -380,7 +370,7 @@
            x="-174.35645"
            y="-591.15454"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-0-4-8-3-0-7"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -388,7 +378,7 @@
            x="-202.49628"
            y="-591.14331"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-6-9-1-8-0-0"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -396,7 +386,7 @@
            x="-272.75974"
            y="-731.10242"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-8-9-5-4-0"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -404,7 +394,7 @@
            x="-301.00974"
            y="-731.0636"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-0-4-8-3-0-0"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -412,7 +402,7 @@
            x="-258.66858"
            y="-591.12354"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-8-9-5-4-5"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -420,7 +410,7 @@
            x="-286.91858"
            y="-591.08472"
            width="7.9894938"
-           height="3"
+           height="3.2"
            id="rect11-2-6-4-9-4-41-0-4-8-3-0-5"
            style="stroke-width:0.0914591"
            transform="rotate(-84.246665)" />
@@ -429,7 +419,7 @@
          x="-217.94771"
          y="251.53439"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-6-8-3-7-3-5-6-9-3-4"
          style="stroke-width:0.0914591"
          transform="rotate(-95.802069)" />
@@ -437,7 +427,7 @@
          x="-189.64474"
          y="251.56857"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-6-8-9-1-1-0-8-2-9-2"
          style="stroke-width:0.0914591"
          transform="rotate(-95.802069)" />
@@ -445,7 +435,7 @@
          x="-203.69977"
          y="111.60191"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-6-8-3-7-3-5-6-9-3-4-8"
          style="stroke-width:0.0914591"
          transform="rotate(-95.802069)" />
@@ -453,10 +443,27 @@
          x="-175.3968"
          y="111.6361"
          width="7.9894938"
-         height="3"
+         height="3.2"
          id="rect11-2-6-4-9-6-8-9-1-1-0-8-2-9-2-0"
          style="stroke-width:0.0914591"
          transform="rotate(-95.802069)" />
+      <g
+         id="top_plate-5-5-0"
+         transform="translate(655.31707,248.92082)"
+         stroke="#ff0000"
+         fill="none"
+         stroke-width="0.1">
+        <circle
+           cx="-565.13647"
+           cy="-60.694519"
+           r="1.6"
+           id="circle7-2" />
+        <circle
+           cx="-604.86017"
+           cy="-60.696075"
+           r="1.6"
+           id="circle7-8-4" />
+      </g>
     </g>
   </g>
 </svg>
