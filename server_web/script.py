@@ -1,3 +1,4 @@
+from motors.checkwiring import check_procedure
 
 position_robot = {"x": 100, "y": 100}
 
@@ -9,6 +10,7 @@ def move_robot (dir):
         case 'avant': 
             print("le robot avance")
             position_robot["y"] -= 10
+            check_procedure()
         case 'gauche': 
             position_robot["x"] -= 10
             print("le robot va à gauche")
