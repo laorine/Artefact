@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="500mm"
+   height="297mm"
+   viewBox="0 0 500 297"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.2 (ebf0e940, 2025-05-08)"
+   sodipodi:docname="modifications.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showguides="true"
+     inkscape:zoom="0.36010594"
+     inkscape:cx="633.14702"
+     inkscape:cy="387.386"
+     inkscape:window-width="1440"
+     inkscape:window-height="900"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="top_plate-5-5" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <g
+       id="top_plate"
+       transform="translate(8.0233125,22.136496)"
+       stroke="#ff0000"
+       fill="none"
+       stroke-width="0.1">
+      <path
+         d="M 20.217917,10.716552 H 120.21791 L 140.21792,210.71655 H 0.21791695 Z"
+         id="path1" />
+      <rect
+         x="37.139809"
+         y="204.54312"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-1-8"
+         style="stroke-width:0.0914591"
+         transform="rotate(-0.31449721)" />
+      <rect
+         x="65.140633"
+         y="204.70808"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-1-7-0"
+         style="stroke-width:0.0914591"
+         transform="rotate(-0.31449721)" />
+      <rect
+         x="93.175026"
+         y="204.79509"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-1-7-2-4"
+         style="stroke-width:0.0914591"
+         transform="rotate(-0.31449721)" />
+      <rect
+         x="9.1738367"
+         y="204.34724"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-1-0-0"
+         style="stroke-width:0.0914591"
+         transform="rotate(-0.31449721)" />
+      <rect
+         x="121.20707"
+         y="204.99713"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-1-7-2-2-5"
+         style="stroke-width:0.0914591"
+         transform="rotate(-0.31449721)" />
+      <circle
+         cx="90.116447"
+         cy="193.48885"
+         r="1.6"
+         id="circle7" />
+      <circle
+         cx="50.39275"
+         cy="193.48727"
+         r="1.6"
+         id="circle7-8" />
+      <circle
+         cx="42.645649"
+         cy="40.790272"
+         r="1.6"
+         id="circle7-8-9" />
+      <circle
+         cx="98.443024"
+         cy="40.806183"
+         r="1.6"
+         id="circle7-8-9-5" />
+      <circle
+         cx="42.611103"
+         cy="127.78786"
+         r="1.6"
+         id="circle7-8-9-5-2" />
+      <circle
+         cx="98.416183"
+         cy="127.81564"
+         r="1.6"
+         id="circle7-8-9-5-3" />
+      <g
+         id="top_plate-5-5"
+         transform="translate(763.36892,-35.13316)"
+         stroke="#ff0000"
+         fill="none"
+         stroke-width="0.1">
+        <path
+           d="m -602.53898,45.85623 h 100 l 20,199.99999 h -139.99999 z"
+           id="path7-6" />
+        <circle
+           cx="-570.65704"
+           cy="94.783279"
+           r="3.2"
+           id="circle2-3-7" />
+        <circle
+           cx="-534.92706"
+           cy="94.545395"
+           r="3.2"
+           id="circle2-4-0" />
+        <rect
+           x="-538.45575"
+           y="106.6517"
+           width="8"
+           height="5"
+           id="rect3-4-4" />
+        <rect
+           x="-574.72821"
+           y="106.79463"
+           width="8"
+           height="5"
+           id="rect3-46-1" />
+        <g
+           id="top_plate-7-0"
+           transform="translate(-668.99362,60.08232)"
+           stroke="#ff0000"
+           fill="none"
+           stroke-width="0.1">
+          <rect
+             x="111.39229"
+             y="15.478845"
+             width="10"
+             height="14"
+             id="rect12-3-8" />
+          <rect
+             x="101.36703"
+             y="-11.424501"
+             width="12.986555"
+             height="3"
+             id="rect11-2-7-9-8"
+             style="stroke-width:0.0914591"
+             ry="1.9584244e-08" />
+          <rect
+             x="118.33672"
+             y="-11.49317"
+             width="13.015762"
+             height="3"
+             id="rect11-2-6-4-0-8"
+             style="stroke-width:0.0914591" />
+          <rect
+             x="-39.008324"
+             y="-11.412539"
+             width="12.986555"
+             height="3"
+             id="rect11-2-7-9-8-4"
+             style="stroke-width:0.0914591"
+             ry="1.9584244e-08" />
+          <rect
+             x="-22.038597"
+             y="-11.481208"
+             width="13.015762"
+             height="3"
+             id="rect11-2-6-4-0-8-4"
+             style="stroke-width:0.0914591" />
+        </g>
+        <rect
+           x="-586.83209"
+           y="236.20891"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-1-8-1-6-2"
+           style="stroke-width:0.0914591"
+           transform="rotate(-0.31449721)" />
+        <rect
+           x="-558.83124"
+           y="236.37386"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-1-7-0-6-8-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-0.31449721)" />
+        <rect
+           x="-530.79681"
+           y="236.46086"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-1-7-2-4-1-5-7"
+           style="stroke-width:0.0914591"
+           transform="rotate(-0.31449721)" />
+        <rect
+           x="-614.7981"
+           y="236.01302"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-1-0-0-1-4-7"
+           style="stroke-width:0.0914591"
+           transform="rotate(-0.31449721)" />
+        <rect
+           x="-502.76477"
+           y="236.66292"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-1-7-2-2-5-8-7-9"
+           style="stroke-width:0.0914591"
+           transform="rotate(-0.31449721)" />
+        <rect
+           x="-105.11344"
+           y="-651.35406"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-2-6-7-9-6"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-77.048729"
+           y="-651.31512"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-0-3-5-5-7-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-48.935329"
+           y="-651.24847"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-3-7-3-5-6-9"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-20.632368"
+           y="-651.21429"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-9-1-1-0-8-2"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="7.4587488"
+           y="-651.18451"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-6-8-0-5-2-9"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-119.31939"
+           y="-511.42697"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-2-6-7-9-6-4"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-91.254684"
+           y="-511.38803"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-0-3-5-5-7-0-3"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-63.141262"
+           y="-511.32138"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-3-7-3-5-6-9-3"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-34.838299"
+           y="-511.2872"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-9-1-1-0-8-2-9"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-6.747191"
+           y="-511.25742"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-6-8-6-8-0-5-2-9-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-95.802069)" />
+        <rect
+           x="-244.62488"
+           y="-731.12408"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-7-7-0-22"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-132.07852"
+           y="-731.2002"
+           width="7.9889998"
+           height="3"
+           id="rect11-2-6-4-9-4-1-2-6-6"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-160.18756"
+           y="-731.20502"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-8-9-5-4"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-188.43756"
+           y="-731.1662"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-0-4-8-3-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-216.57739"
+           y="-731.15497"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-6-9-1-8-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-230.54376"
+           y="-591.11243"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-7-7-0-22-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-117.99738"
+           y="-591.18854"
+           width="7.9889998"
+           height="3"
+           id="rect11-2-6-4-9-4-1-2-6-6-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-146.10645"
+           y="-591.19336"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-8-9-5-4-6"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-174.35645"
+           y="-591.15454"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-0-4-8-3-0-7"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-202.49628"
+           y="-591.14331"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-6-9-1-8-0-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-272.75974"
+           y="-731.10242"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-8-9-5-4-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-301.00974"
+           y="-731.0636"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-0-4-8-3-0-0"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-258.66858"
+           y="-591.12354"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-8-9-5-4-5"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+        <rect
+           x="-286.91858"
+           y="-591.08472"
+           width="7.9894938"
+           height="3"
+           id="rect11-2-6-4-9-4-41-0-4-8-3-0-5"
+           style="stroke-width:0.0914591"
+           transform="rotate(-84.246665)" />
+      </g>
+      <rect
+         x="-217.94771"
+         y="251.53439"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-6-8-3-7-3-5-6-9-3-4"
+         style="stroke-width:0.0914591"
+         transform="rotate(-95.802069)" />
+      <rect
+         x="-189.64474"
+         y="251.56857"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-6-8-9-1-1-0-8-2-9-2"
+         style="stroke-width:0.0914591"
+         transform="rotate(-95.802069)" />
+      <rect
+         x="-203.69977"
+         y="111.60191"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-6-8-3-7-3-5-6-9-3-4-8"
+         style="stroke-width:0.0914591"
+         transform="rotate(-95.802069)" />
+      <rect
+         x="-175.3968"
+         y="111.6361"
+         width="7.9894938"
+         height="3"
+         id="rect11-2-6-4-9-6-8-9-1-1-0-8-2-9-2-0"
+         style="stroke-width:0.0914591"
+         transform="rotate(-95.802069)" />
+    </g>
+  </g>
+</svg>

@@ -11,8 +11,6 @@ def recherche_drapeau():
     
     print("Début de la recherche de drapeaux")
     
-    nb_tours = 0  # Compte le nombre de rotations effectués
-    
     while True:
         # I - État de la course
         time.sleep(1)
