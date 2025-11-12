@@ -96,6 +96,9 @@ class Deplacements :
     def get_position(self):
         return (self.x, self.y, self.angle)
     
+    def is_busy(self):
+        return not(self.etat == "NEUTRE")
+    
     def update(self):
         (nv_g,nv_d) = self.update_deplacement()
 
