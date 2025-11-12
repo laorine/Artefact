@@ -7,7 +7,7 @@ from math import pi, cos, sin, radians, degrees
 class Deplacements :
 
     NB_TICKS_PAR_TOUR = 960 #120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
-    DIAMETRE = 7.0 #(cm) A remplacer par vraie valeur
+    DIAMETRE = 6.5 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
     VITESSE_TICKS = 1000
