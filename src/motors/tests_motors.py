@@ -28,7 +28,7 @@ def run_main_loop():
     
     # Petite pause pour ne pas utiliser 100% du CPU
     # Cela crée une boucle à environ 100Hz (100 fois/sec)
-    time.sleep(0.01)
+    time.sleep(0.1)
 
 try:
     print("\nACTION: Avancer de 20 cm")
@@ -42,7 +42,7 @@ try:
     print(f"Position finale: X={x:.2f}cm, Y={y:.2f}cm, Angle={angle:.2f}deg\n")
     
     # Petite pause entre les actions
-    time.sleep(2.0)
+    time.sleep(5.0)
     last_print_time = time.time() 
 
     print("ACTION: Tourner de 90 degrés.")
@@ -56,7 +56,7 @@ try:
     print(f"Position finale: X={x:.2f}cm, Y={y:.2f}cm, Angle={angle:.2f}deg\n")
 
     # Petite pause entre les actions
-    time.sleep(2.0)
+    time.sleep(5.0)
     last_print_time = time.time() 
 
     print("\nACTION: Avancer de -20 cm")
@@ -70,7 +70,7 @@ try:
     print(f"Position finale: X={x:.2f}cm, Y={y:.2f}cm, Angle={angle:.2f}deg\n")
     
     # Petite pause entre les actions
-    time.sleep(2.0)
+    time.sleep(5.0)
     last_print_time = time.time() 
 
     print("ACTION: Tourner de -90 degrés.")
