@@ -36,6 +36,14 @@ Voici les instructions essentielles pour gérer un environnement virtuel (venv) 
   ```
   Cela désactive le venv et rétablit l’environnement par défaut de votre système.[9][4]
 
+
+### Fichier requirement.txt
+permet de savoir quelles versions utiliser
+
+```bash
+pip freeze > requirements.txt
+```
+
 ### Conseils et bonnes pratiques
 
 - Créez un environnement virtuel dédié à chaque projet pour mieux isoler vos dépendances.

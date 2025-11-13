@@ -25,9 +25,11 @@ class Camera:
         self.dist = 0
         #print('Camera ' + str(name) + ' opened ' + str(self.width)+'x'+str(self.height)+'@'+str(self.fps) )
 
-        arucoDict = aruco.getPredefinedDictionary(aruco.DICT_6X6_250) #balise en 6 x 6 attention !!
-        arucoParams = aruco.DetectorParameters()
-        self.detector = aruco.ArucoDetector(arucoDict, arucoParams)
+        self.arucoDict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
+        self.arucoParams = cv2.aruco.DetectorParameters_create()
+
+        
+
         
     def stop(self):
         self.camera.release()
@@ -45,7 +47,9 @@ class Camera:
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
             RET, frame = self.camera.read()
-            corners, ids, rejected = self.detector.detectMarkers(frame)
+            if frame is None : return 
+            #detection des marqueurs pour une image
+            (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, self.arucoDict, parameters=self.arucoParams)
         #	for i, corner in enumerate(corners):
         #       c = corner[0]
         #       cx = int((c[0][0] + c[2][0]) / 2.0)
@@ -85,9 +89,9 @@ class Camera:
                 print('No frame, aborting')
                 break
 
-            self.show_frame()
+            #self.show_frame()  (la cam ne marche pas )
 
-            KEY = cv2.waitKey(1)  # wait for key press
+            KEY = cv2.waitKey(1)  # wait for key press (ne marche plus si la cam est activé )
             if KEY == ord("q"):
                 self.active = False
   
