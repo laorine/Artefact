@@ -5,7 +5,7 @@ import cv2.aruco as aruco
 # Gestion de la caméra
 
 
-CAMERA_NUM = 2
+CAMERA_NUM = 0
 
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 5
