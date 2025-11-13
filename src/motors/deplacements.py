@@ -7,10 +7,10 @@ from math import pi, cos, sin, radians, degrees
 class Deplacements :
 
     NB_TICKS_PAR_TOUR = 1188 #120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
-    DIAMETRE = 6.5 #(cm) A preciser avec tests
+    DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
-    VITESSE_TICKS = 1000
+    VITESSE_TICKS = 100
 
     DISTANCE_ENTRE_ROUES = 15.0 #(cm) A remplacer par vraie valeur
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi
@@ -112,6 +112,10 @@ class Deplacements :
 
         ticks_parcourus_moyen = (abs(self.ticks_parcourus_gauche) + abs(self.ticks_parcourus_droite)) / 2.0
         ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
+
+        #DEBUG
+        if self.etat == "TOURNE":
+            print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
         
         if ticks_parcourus_moyen >= ticks_moyen:
             print(f"Action '{self.etat}' terminée.")
