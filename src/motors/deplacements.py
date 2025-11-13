@@ -6,7 +6,7 @@ from math import pi, cos, sin, radians, degrees
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 757 #120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
+    NB_TICKS_PAR_TOUR = 1188 #120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
     DIAMETRE = 6.5 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
@@ -45,7 +45,8 @@ class Deplacements :
         return self.NB_TICKS_PAR_CM * distance
     
     def angle_to_ticks(self, angle : float):
-        return (self.DISTANCE_360_DEGRE* angle)/360.0
+        distance = (self.DISTANCE_360_DEGRE* angle)/360.0
+        return self.distance_to_ticks(distance)
 
     # distance (cm) -> avance en ligne droite
     def avance(self, distance : float) :
