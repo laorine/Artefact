@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini-voiture</title>
+    <style>
+      body {
+        font-family: Times, sans-serif;
+        text-align: center;
+        margin-top: 20px;
+      }
+      video {
+        border: 1px solid #333;
+        margin-bottom: 20px;
+      }
+      #controls {
+        display: grid;
+        grid-template-columns: 100px 100px 100px;
+        grid-template-rows: 100px 100px 100px;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+      }
+      button {
+        font-size: 18px;
+        padding: 15px;
+        cursor: pointer;
+        background-color: #eee;
+        border: 2px solid #333;
+        border-radius: 5px;
+        transition: 0.1s;
+      }
+      button.active {
+        background-color: #4caf50;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Interface Mini-voiture</h1>
+
+    <video id="camera" width="320" height="240" autoplay></video>
+
+    <div id="message"></div>
+
+    <div id="controls">
+      <div></div>
+      <button id="up">
+        <img src="arrows/up-arrow.png" alt="Avant" width="40" />
+      </button>
+      <div></div>
+      <button id="left">
+        <img src="arrows/left-arrow.png" alt="Avant" width="40" />
+      </button>
+      <div></div>
+      <button id="right">
+        <img src="arrows/right-arrow.png" alt="Avant" width="40" />
+      </button>
+      <div></div>
+      <button id="down">
+        <img src="arrows/down-arrow.png" alt="Avant" width="40" />
+      </button>
+      <div></div>
+    </div>
+
+    <script>
+      const video = document.getElementById("camera");
+      navigator.mediaDevices
+        .getUserMedia({ video: true })
+        .then((stream) => {
+          video.srcObject = stream;
+        })
+        .catch((err) => console.error("Erreur caméra:", err));
+
+      const buttons = {
+        up: document.getElementById("up"),
+        down: document.getElementById("down"),
+        left: document.getElementById("left"),
+        right: document.getElementById("right"),
+      };
+
+      function sendCommand(command) {
+        const msg = document.getElementById("message");
+        msg.textContent = command;
+      }
+
+      buttons.up.addEventListener("click", () => sendCommand("Avant"));
+      buttons.down.addEventListener("click", () => sendCommand("Arrière"));
+      buttons.left.addEventListener("click", () => sendCommand("Gauche"));
+      buttons.right.addEventListener("click", () => sendCommand("Droite"));
+
+      const keys = {};
+
+      document.addEventListener("keydown", (e) => {
+        keys[e.key] = true;
+        handleMovement();
+      });
+
+      document.addEventListener("keyup", (e) => {
+        keys[e.key] = false;
+        handleMovement();
+      });
+
+      function handleMovement() {
+        Object.values(buttons).forEach((b) => b.classList.remove("active"));
+
+        if (keys["ArrowUp"] && keys["ArrowRight"]) {
+          sendCommand("Avancer + Droite");
+          buttons.up.classList.add("active");
+          buttons.right.classList.add("active");
+        } else if (keys["ArrowUp"] && keys["ArrowLeft"]) {
+          sendCommand("Avancer + Gauche");
+          buttons.up.classList.add("active");
+          buttons.left.classList.add("active");
+        } else if (keys["ArrowDown"] && keys["ArrowRight"]) {
+          sendCommand("Reculer + Droite");
+          buttons.down.classList.add("active");
+          buttons.right.classList.add("active");
+        } else if (keys["ArrowDown"] && keys["ArrowLeft"]) {
+          sendCommand("Reculer + Gauche");
+          buttons.down.classList.add("active");
+          buttons.left.classList.add("active");
+        } else if (keys["ArrowUp"]) {
+          sendCommand("Avancer");
+          buttons.up.classList.add("active");
+        } else if (keys["ArrowDown"]) {
+          sendCommand("Reculer");
+          buttons.down.classList.add("active");
+        } else if (keys["ArrowLeft"]) {
+          sendCommand("Gauche");
+          buttons.left.classList.add("active");
+        } else if (keys["ArrowRight"]) {
+          sendCommand("Droite");
+          buttons.right.classList.add("active");
+        } else {
+          sendCommand("Stop");
+        }
+      }
+    </script>
+  </body>
+</html>

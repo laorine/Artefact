@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini car control</title>
+    <style>
+      .controller {
+        display: grid;
+        grid-template-columns: 80px 80px 80px;
+        grid-template-rows: 80px 80px 80px;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 50px;
+      }
+
+      .controller button {
+        width: 80px;
+        height: 80px;
+        border: none;
+        background: #eee;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      .controller img {
+        width: 40px;
+        height: 40px;
+      }
+
+      /* placer les boutons aux bonnes positions */
+      .up {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .left {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .right {
+        grid-column: 3;
+        grid-row: 2;
+      }
+      .down {
+        grid-column: 2;
+        grid-row: 3;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Boutons de commande</h1>
+
+    <div class="controller">
+      <button class="up">
+        <img src="arrows/up-arrow.png" alt="Up" />
+      </button>
+      <button class="left">
+        <img src="arrows/left-arrow.png" alt="Left" />
+      </button>
+      <button class="right">
+        <img src="arrows/right-arrow.png" alt="Right" />
+      </button>
+      <button class="down">
+        <img src="arrows/down-arrow.png" alt="Down" />
+      </button>
+    </div>
+
+    <script>
+      // tu pourras gérer les clics ici
+      document.querySelector(".up").addEventListener("click", () => {
+        console.log("UP pressed");
+      });
+      document.querySelector(".down").addEventListener("click", () => {
+        console.log("DOWN pressed");
+      });
+      document.querySelector(".left").addEventListener("click", () => {
+        console.log("LEFT pressed");
+      });
+      document.querySelector(".right").addEventListener("click", () => {
+        console.log("RIGHT pressed");
+      });
+    </script>
+  </body>
+</html>
