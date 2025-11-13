@@ -45,7 +45,7 @@ def check_procedure():
     print(
         "Wheels will move forward (left then right), and encoder values will be checked"
     )
-    c = motors.controller.Controller()
+    c = controller.Controller()
     c.set_motor_shutdown_timeout(2)
     c.standby()
     time.sleep(0.1)
