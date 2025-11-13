@@ -6,7 +6,7 @@ import deplacements # On l'importe juste pour la constante
 
 # Vitesse pour le test. Plus c'est lent, plus vous serez précis.
 # Votre VITESSE_TICKS est de 1000, essayons avec la moitié.
-VITESSE_TEST = 500 
+VITESSE_TEST = 70 
 
 print("--- Outil de Calibration : Ticks par Révolution ---")
 print(f"Valeur théorique attendue : {deplacements.Deplacements.NB_TICKS_PAR_TOUR} ticks")
@@ -15,7 +15,7 @@ print("---------------------------------------------------\n")
 # 1. Initialiser le contrôleur
 try:
     c = controller.Controller()
-    c.set_motor_shutdown_timeout(10) # Sécurité
+    c.set_motor_shutdown_timeout(20) # Sécurité
     c.standby()
     print("Contrôleur initialisé.")
 except Exception as e:

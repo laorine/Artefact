@@ -1,10 +1,10 @@
 #! /usr/bin/env python3
 
-import motors.controller
+import controller
 import time
 
 
-def check_move(c: motors.controller.Controller, left: bool):
+def check_move(c: controller.Controller, left: bool):
     side, other_side, idx, oidx = "left", "right", 0, 1
     if not left:
         side, other_side, idx, oidx = other_side, side, oidx, idx
