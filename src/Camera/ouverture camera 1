@@ -1,63 +1,101 @@
-# premier code pour simplement ouvrir la camera
-
-
+import numpy as np
 import cv2
+import cv2.aruco as aruco
 
-camera = None
-last_frame=[]
-
-
-
-#ouverture de camera - si name=0, on utilise la caméra par défaut 
-def camera_open(name = 1):
-	global camera
-	camera = cv2.VideoCapture(name)
-	width = camera.get(cv2.CAP_PROP_FRAME_WIDTH)
-	height = camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
-	fps = camera.get(cv2.CAP_PROP_FPS)
-	print('Camera ' + str(name) + ' opened ' + str(width)+'x'+str(height)+'@'+str(fps) )
-
-#fermeture de la caméra
-def camera_close():
-	global camera
-	camera.release()
-
-#affichage de l'image -  uniquement pour vos tests sous bureau linux/win/osx ...
-def camera_show_frame():
-	global last_frame
-	if len(last_frame)>0:
-		cv2.imshow("Live", last_frame)
-		last_frame = []
+# Gestion de la caméra
 
 
-def grab():
-    global camera, last_frame
+CAMERA_NUM = 2
 
-    # lire plusieurs fois pour vider le buffer
-    for i in range(7):  
-        RET, frame = camera.read()
+MARKER_SIZE_MIN = 2
+MARKER_SIZE_MAX = 5
+FOCAL = 1237
 
-    if not RET:
-        last_frame = []
-        return False
+class Camera:
 
-    last_frame = frame
-    return True
+    #ouverture de camera - si name=0, on utilise la caméra par défaut 
+    def __init__(self,name = CAMERA_NUM):
+        self.active = False
+        self.last_frame = []
+        self.camera = cv2.VideoCapture(name)
+        self.width = self.camera.get(cv2.CAP_PROP_FRAME_WIDTH)
+        self.height = self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        self.fps = self.camera.get(cv2.CAP_PROP_FPS)
+
+        self.dist = 0
+        #print('Camera ' + str(name) + ' opened ' + str(self.width)+'x'+str(self.height)+'@'+str(self.fps) )
+
+        arucoDict = aruco.getPredefinedDictionary(aruco.DICT_6X6_250) #balise en 6 x 6 attention !!
+        arucoParams = aruco.DetectorParameters()
+        self.detector = aruco.ArucoDetector(arucoDict, arucoParams)
+        
+    def stop(self):
+        self.camera.release()
+        cv2.destroyAllWindows()
+
+
+    #affichage de l'image -  uniquement pour vos tests sous bureau linux/win/osx ...
+    def show_frame(self):
+        if len(self.last_frame)>0:
+            cv2.imshow("Live", self.last_frame)
+            self.last_frame = []
+
+    def grab(self):
+
+        # lire plusieurs fois pour vider le buffer
+        for _ in range(5):  
+            RET, frame = self.camera.read()
+            corners, ids, rejected = self.detector.detectMarkers(frame)
+        #	for i, corner in enumerate(corners):
+        #       c = corner[0]
+        #       cx = int((c[0][0] + c[2][0]) / 2.0)
+        #       cy = int((c[0][1] + c[2][1]) / 2.0)
+                #cv2.circle(frame, (cx, cy), 5, (0, 255, 0), -1)
+                #cv2.putText(frame, f"ID {ids[i][0]}", (cx + 10, cy),
+                #           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
+        print(ids)
+
+        if ids is not None:
+            for id in ids:
+                if id[0] in [1,2,3,4]:
+                    ms = MARKER_SIZE_MAX
+                else:
+                    ms = MARKER_SIZE_MIN
+                
+        for corner in corners:
+            c = corner[0]
+            #cx = int((c[0][0] + c[2][0]) / 2.0)
+            #cy = int((c[0][1] + c[2][1]) / 2.0)
+            p = np.linalg.norm(c[1] - c[2])
+            self.dist = (ms*FOCAL)/p
+            print(self.dist)
+                
+        if not RET:
+            self.last_frame = []
+            return False
+
+        self.last_frame = frame
+        return True
+
+    def start(self):
+        self.active = True
+        while self.active:
+            ok = self.grab()
+            if not ok:
+                print('No frame, aborting')
+                break
+
+            self.show_frame()
+
+            KEY = cv2.waitKey(1)  # wait for key press
+            if KEY == ord("q"):
+                self.active = False
+  
+
 
 
 #test
-camera_open()
-while True:
-	ok = grab()
-	if not ok:
-		print('No frame, aborting')
-		break
-
-	camera_show_frame()
-
-	KEY = cv2.waitKey(1)  # wait for key press
-	if KEY == ord("q"):
-		break
-
-camera_close()
-cv2.destroyAllWindows()
+if __name__ == '__main__':
+    camera = Camera()
+    camera.start()
+    camera.stop()
