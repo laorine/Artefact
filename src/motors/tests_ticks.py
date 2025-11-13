@@ -15,7 +15,7 @@ print("---------------------------------------------------\n")
 # 1. Initialiser le contrôleur
 try:
     c = controller.Controller()
-    c.set_motor_shutdown_timeout(2) # Sécurité
+    c.set_motor_shutdown_timeout(10) # Sécurité
     c.standby()
     print("Contrôleur initialisé.")
 except Exception as e:
