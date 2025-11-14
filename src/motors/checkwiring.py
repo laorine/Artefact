@@ -49,7 +49,7 @@ def check_procedure():
     c.set_motor_shutdown_timeout(2)
     c.standby()
     time.sleep(0.1)
-    c.set_raw_motor_speed((0,50))
+    c.set_raw_motor_speed(0,50)
     time.sleep(0.5)
     c.standby()
     time.sleep(0.1)
