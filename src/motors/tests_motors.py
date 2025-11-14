@@ -18,7 +18,6 @@ last_print_time = time.time()
 def run_main_loop():
     global last_print_time
     
-    robot.update()
 
     current_time = time.time()
     if current_time - last_print_time >= 1.0:
@@ -29,16 +28,17 @@ def run_main_loop():
     time.sleep(1)
 
 try:
+    
     print("\nACTION: Avancer de 20 cm")
     robot.avance(20)
     
     while robot.is_busy():
+        robot.update()
         run_main_loop()
 
     print("--- Action 'avance' terminée ---")
     (x, y, angle) = robot.get_position()
     print(f"Position finale: X={x:.2f}cm, Y={y:.2f}cm, Angle={angle:.2f}deg\n")
-    print(f"ticks_gauche :, ticks_droit : ")
     
     # Petite pause entre les actions
     time.sleep(5.0)
@@ -48,6 +48,7 @@ try:
     robot.tourne(90)
     
     while robot.is_busy():
+        robot.update()
         run_main_loop()
 
     print("--- Action 'tourne' terminée ---")
@@ -62,6 +63,7 @@ try:
     robot.avance(-20)
     
     while robot.is_busy():
+        robot.update()
         run_main_loop()
 
     print("--- Action 'avance' terminée ---")
@@ -76,6 +78,7 @@ try:
     robot.tourne(-90)
     
     while robot.is_busy():
+        robot.update()
         run_main_loop()
 
     print("--- Action 'tourne' terminée ---")
