@@ -7,12 +7,12 @@ import deplacements
 #VITESSE_TEST = 20 
 
 print("--- Outil de Calibration : Ticks par Révolution ---")
-print(f"Valeur théorique attendue : {deplacements.Deplacements.NB_TICKS_PAR_TOUR} ticks")
+print(f"Valeur théorique attendue : {1188} ticks")
 print("---------------------------------------------------\n")
 
-vitesse_str = input(f"Entrez la vitesse de test (défaut {deplacements.Deplacements.VITESSE_TICKS}) : ")
+vitesse_str = input(f"Entrez la vitesse de test (défaut {50}) : ")
 if not vitesse_str:
-    VITESSE_TEST = deplacements.Deplacements.VITESSE_TICKS
+    VITESSE_TEST = 50
 else:
     VITESSE_TEST = int(vitesse_str)
 print(f"Utilisation de la vitesse : {VITESSE_TEST}")
