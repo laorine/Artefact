@@ -68,11 +68,13 @@ class Camera:
                 
         for corner in corners:
             c = corner[0]
-            #cx = int((c[0][0] + c[2][0]) / 2.0)
-            #cy = int((c[0][1] + c[2][1]) / 2.0)
+            cx = int((c[0][0] + c[2][0]) / 2.0)
+            cy = int((c[0][1] + c[2][1]) / 2.0)
             p = np.linalg.norm(c[1] - c[2])
             self.dist = (ms*FOCAL)/p
             print(self.dist)
+            print(cx)
+            print(cy)
                 
         if not RET:
             self.last_frame = []
