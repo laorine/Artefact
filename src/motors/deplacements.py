@@ -10,7 +10,7 @@ class Deplacements :
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
-    VITESSE_TICKS = 100
+    VITESSE_TICKS = 50
 
     DISTANCE_ENTRE_ROUES = 15.5 #(cm) A remplacer par vraie valeur
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi
@@ -129,7 +129,7 @@ class Deplacements :
 
     # Fonction qui debute un mouvement
     def debut_mvt(self, vitesse_gauche, vitesse_droite, nb_ticks_gauche, nb_ticks_droite) :
-        
+
         self.c.get_relative_encoder_ticks(self.rel)
 
         self.ticks_droite = nb_ticks_droite
