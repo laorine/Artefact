@@ -15,10 +15,12 @@ def run_calibration():
         VITESSE_TEST = int(vitesse_str)
     print(f"Utilisation de la vitesse : {VITESSE_TEST}")
 
-    # L'initialisation est maintenant A L'INTERIEUR de la fonction
     try:
+        print("coucou1")
         c = controller.Controller()
+        print("coucou2")
         c.set_motor_shutdown_timeout(20) 
+        print("coucou3")
         c.standby()
         print("Contrôleur initialisé.")
     except Exception as e:
