@@ -129,6 +129,8 @@ class Deplacements :
 
     # Fonction qui debute un mouvement
     def debut_mvt(self, vitesse_gauche, vitesse_droite, nb_ticks_gauche, nb_ticks_droite) :
+        
+        self.c.get_relative_encoder_ticks(self.rel)
 
         self.ticks_droite = nb_ticks_droite
         self.ticks_gauche = nb_ticks_gauche
