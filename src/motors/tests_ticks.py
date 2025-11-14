@@ -19,9 +19,9 @@ def run_calibration():
         print("coucou1")
         c = controller.Controller()
         print("coucou2")
-        c.set_motor_shutdown_timeout(20) 
-        print("coucou3")
         c.standby()
+        print("coucou3")
+        c.set_motor_shutdown_timeout(2) 
         print("Contrôleur initialisé.")
     except Exception as e:
         print(f"ERREUR: Impossible d'initialiser le contrôleur. {e}")
