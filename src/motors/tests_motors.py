@@ -26,9 +26,7 @@ def run_main_loop():
         print(f"[Info Odométrie] X={x:.2f}cm, Y={y:.2f}cm, Angle={angle:.2f}deg")
         last_print_time = current_time # Réinitialise le timer
     
-    # Petite pause pour ne pas utiliser 100% du CPU
-    # Cela crée une boucle à environ 100Hz (100 fois/sec)
-    time.sleep(0.1)
+    time.sleep(1)
 
 try:
     print("\nACTION: Avancer de 20 cm")
@@ -40,6 +38,7 @@ try:
     print("--- Action 'avance' terminée ---")
     (x, y, angle) = robot.get_position()
     print(f"Position finale: X={x:.2f}cm, Y={y:.2f}cm, Angle={angle:.2f}deg\n")
+    print(f"ticks_gauche :, ticks_droit : ")
     
     # Petite pause entre les actions
     time.sleep(5.0)

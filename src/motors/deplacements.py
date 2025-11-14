@@ -6,11 +6,11 @@ from math import pi, cos, sin, radians, degrees
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 1188 #120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
+    NB_TICKS_PAR_TOUR = 1188 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
-    VITESSE_TICKS = 600
+    VITESSE_TICKS = 100
 
     DISTANCE_ENTRE_ROUES = 12.0 #(cm) A remplacer par vraie valeur
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi
@@ -78,7 +78,7 @@ class Deplacements :
         if angle > 0: 
             vitesse_droit = self.VITESSE_TICKS
             vitesse_gauche = -self.VITESSE_TICKS
-        else : #sinon
+        else :
             vitesse_droit = - self.VITESSE_TICKS
             vitesse_gauche = self.VITESSE_TICKS
         
@@ -90,7 +90,7 @@ class Deplacements :
 
     #Fin action
     def standby(self):
-        self.c.standby()
+        self.c.set_motor_speed(0,0)
         self.etat = "NEUTRE"
         self.ticks_gauche = 0
         self.ticks_droite = 0
@@ -114,8 +114,7 @@ class Deplacements :
         ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
 
         #DEBUG
-        if self.etat == "TOURNE":
-            print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
+        print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
         
         if ticks_parcourus_moyen >= ticks_moyen:
             print(f"Action '{self.etat}' terminée.")
