@@ -6,13 +6,13 @@ from math import pi, cos, sin, radians, degrees
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 3850 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
+    NB_TICKS_PAR_TOUR = 3900 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
     VITESSE_TICKS = 20
 
-    DISTANCE_ENTRE_ROUES = 13.5 #(cm) A remplacer par vraie valeur
+    DISTANCE_ENTRE_ROUES = 15.5 #(cm) A remplacer par vraie valeur
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi
 
     #Initialisation de la carte moteur
