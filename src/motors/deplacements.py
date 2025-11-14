@@ -10,7 +10,7 @@ class Deplacements :
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
-    VITESSE_TICKS = 30
+    VITESSE_TICKS = 20
 
     DISTANCE_ENTRE_ROUES = 13.5 #(cm) A remplacer par vraie valeur
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi
