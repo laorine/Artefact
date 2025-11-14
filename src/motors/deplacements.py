@@ -85,6 +85,12 @@ class Deplacements :
         print(f"On tourne de {angle} degre")
         self.etat = "TOURNE"
 
+        ticks_cible_gauche = -nb_ticks
+        ticks_cible_droit = nb_ticks
+        print(f"DEBUG TOURNE: Vitesse (G,D)=({vitesse_gauche}, {vitesse_droit}) | Cible Ticks (G,D)=({ticks_cible_gauche}, {ticks_cible_droit})")
+        
+        self.debut_mvt(vitesse_gauche, vitesse_droit, ticks_cible_gauche, ticks_cible_droit)
+
         self.debut_mvt(vitesse_gauche, vitesse_droit, -nb_ticks, nb_ticks)
 
 
@@ -114,7 +120,7 @@ class Deplacements :
         ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
 
         #DEBUG
-        print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
+        #print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
         
         if ticks_parcourus_moyen >= ticks_moyen:
             print(f"Action '{self.etat}' terminée.")
