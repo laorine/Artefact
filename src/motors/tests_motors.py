@@ -15,17 +15,13 @@ except Exception as e:
 # Variable pour suivre le temps du dernier affichage
 last_print_time = time.time()
 
-def run_main_loop():
-    global last_print_time
-    
-
+def run_main_loop(current_last_time):
     current_time = time.time()
-    if current_time - last_print_time >= 1.0:
+    if current_time - current_last_time >= 1.0:
         (x, y, angle) = robot.get_position()
         print(f"[Info Odométrie] X={x:.2f}cm, Y={y:.2f}cm, Angle={angle:.2f}deg")
-        last_print_time = current_time # Réinitialise le timer
-    
-    time.sleep(1)
+        return current_time # Retourne le nouveau temps de référence
+    return current_last_time
 
 try:
     
@@ -34,7 +30,8 @@ try:
     
     while robot.is_busy():
         robot.update()
-        run_main_loop()
+        last_print_time = run_main_loop(last_print_time)
+        time.sleep(0.01)
 
     print("--- Action 'avance' terminée ---")
     (x, y, angle) = robot.get_position()
@@ -49,7 +46,8 @@ try:
     
     while robot.is_busy():
         robot.update()
-        run_main_loop()
+        last_print_time = run_main_loop(last_print_time)
+        time.sleep(0.01)
 
     print("--- Action 'tourne' terminée ---")
     (x, y, angle) = robot.get_position()
@@ -64,7 +62,8 @@ try:
     
     while robot.is_busy():
         robot.update()
-        run_main_loop()
+        last_print_time = run_main_loop(last_print_time)
+        time.sleep(0.01)
 
     print("--- Action 'avance' terminée ---")
     (x, y, angle) = robot.get_position()
@@ -79,7 +78,8 @@ try:
     
     while robot.is_busy():
         robot.update()
-        run_main_loop()
+        last_print_time = run_main_loop(last_print_time)
+        time.sleep(0.01)
 
     print("--- Action 'tourne' terminée ---")
     (x, y, angle) = robot.get_position()
