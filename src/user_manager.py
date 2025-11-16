@@ -15,6 +15,8 @@ class WebUser():
 class WebThread(threading.Thread):
     def __init__(self, web_user):
         super().__init__()
+        
+
         set_web_user(web_user)
 
     def run(self):
@@ -63,5 +65,7 @@ class UserManager:
         if not self.global_infos.is_web_controled:
             print("user action")
             self.bot.run()
+        else:
+            print("web user controle")
             
             

@@ -3,20 +3,11 @@ from flask import Flask, render_template, request, redirect, url_for, session
 from server_web.script import move_robot, position_robot
 
 
-class WebUser():
-    def __init__(self,view,notify):
-        self.view = view
-        self.notify = notify
-
-
-    def print(self,val):
-        self.notify("web","PRINT",{"value":val})
-
-
-web_user = None
+WEB_USER = None
 def set_web_user(web_user):
-    print("set web user", web_user)
-    web_user = web_user
+    global WEB_USER
+    WEB_USER = web_user
+    print("set web user", WEB_USER)
 
 
 app = Flask(__name__)
@@ -53,8 +44,8 @@ def move():
         return redirect(url_for('login'))
     direction = request.form['direction']
     # Ici on contrôle le robot
-    print(web_user)
-    web_user.print("Coucou de la part du web user")
+    print(WEB_USER)
+    WEB_USER.print("Coucou de la part du web user : "+direction)
     
     #move_robot(direction)   # appel fonction externe
     return 'Commande envoyée : ' + direction
@@ -65,7 +56,7 @@ def shutdown():
     if func is None:
         raise RuntimeError('Not running with the Werkzeug Server')
     func()
-    web_user.shutdown()
+    WEB_USER.shutdown()
 
 
     return 'Server shutting down...'

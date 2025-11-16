@@ -63,7 +63,7 @@ class Manager:
 
         while self.global_infos.is_running:
             #time.sleep(1)
-            print("coucou")
+            print("new manager step ")
             self.user_manager.run()
 
             self.event_manager.run()
