@@ -10,6 +10,7 @@ CAMERA_NUM = 0
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 5
 FOCAL = 1237
+CX0=370  #abscisse au centre de la caméra (potentielement à déterminer plus précisément)
 
 class Camera:
 
@@ -73,8 +74,14 @@ class Camera:
             p = np.linalg.norm(c[1] - c[2])
             self.dist = (ms*FOCAL)/p
             print(self.dist)
-            print(cx)
-            print(cy)
+
+            #permet de trouver l'abscisse au centre
+            #print(cx)  
+            #print(cy)
+
+            a=cx-CX0
+            self.angle = numpy.arcsin(a/FOCAL)
+            print(self.angle)
                 
         if not RET:
             self.last_frame = []
