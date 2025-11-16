@@ -5,12 +5,11 @@ import time
 import cv2
 
 
-from manage import *
-from process_manager import *
+from manager.main_manager import *
+from manager.process_manager import *
 
 
-
-
+# A mettre ailleurs plus tard
 class CameraCaptureThread(threading.Thread):
     def __init__(self, frame_queue, stop_event):
         super().__init__()
@@ -32,7 +31,7 @@ class CameraCaptureThread(threading.Thread):
             self.frame_queue.put(frame)
         self.cap.release()
 
-
+# A mettre ailleurs plus tard
 class TelemetryCaptureThread(threading.Thread):
     def __init__(self, frame_queue, stop_event):
         super().__init__()
@@ -46,26 +45,19 @@ class TelemetryCaptureThread(threading.Thread):
             #self.frame_queue.put(data)
 
 
+def queue_empty(queue):
+    """Vide les queues pour éviter les blocages"""
+    while not queue.empty():
+        try:
+            queue.get_nowait()
+        except queue.Empty:
+            break
+
 def main():
 
-    # Il vaut mieux que maxsize=1 non ? 
+    # Configuration des threads
     frame_queue = queue.Queue(maxsize=1)
-
     infos_queue = queue.Queue(maxsize=5)
-
-
-
-    # USER
-
-    # MANAGER
-
-    # COMPUTER
-
-    # CAMERA
-
-    # TELEMETRIE
-
-
 
     stop_event = threading.Event()
 
@@ -85,15 +77,10 @@ def main():
         print("Arrêt demandé")
 
 
-    stop_event.set()
+    stop_event.set()    # Arret des threads
     print("set stop")
 
-    def queue_empty(queue):
-        while not queue.empty():
-            try:
-                queue.get_nowait()
-            except queue.Empty:
-                break
+    
     # On vide toutes les queues pour éviter les problèmes
     queue_empty(frame_queue)
     queue_empty(infos_queue)

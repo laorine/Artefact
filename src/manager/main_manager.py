@@ -3,20 +3,20 @@ import queue
 import threading
 
 
-import user_manager
-import event_manager
-import process_manager
+import manager.user_manager as user_manager
+import manager.event_manager as event_manager
+import manager.process_manager as process_manager
 
 
 
 
 
-INIT_CONTROL = True
+INIT_WEB = True
 
 class GlobalInfos:
     def __init__(self):
         self.is_running = True
-        self.is_web_controled = INIT_CONTROL
+        self.is_web_controled = INIT_WEB
 
 
 
