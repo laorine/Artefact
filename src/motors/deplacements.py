@@ -6,14 +6,14 @@ from math import pi, cos, sin, radians, degrees
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 3900 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
+    NB_TICKS_PAR_TOUR = 3850 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe
     DIAMETRE = 6.3 #(cm) A preciser avec tests
-    CIRCONFERANCE_ROUE = DIAMETRE * pi
-    NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
-    VITESSE_TICKS = 20
+    CIRCONFERANCE_ROUE = DIAMETRE * pi # environ 19.8 cm
+    NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 194.52
+    VITESSE_TICKS = 50
 
-    DISTANCE_ENTRE_ROUES = 15.5 #(cm) A remplacer par vraie valeur
-    DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi
+    DISTANCE_ENTRE_ROUES = 16 #(cm) A preciser
+    DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi # environ 50.3 cm
 
     #Initialisation de la carte moteur
     def __init__ (self) :
@@ -66,7 +66,7 @@ class Deplacements :
 
         self.debut_mvt(vitesse, vitesse, nb_ticks, nb_ticks)
 
-    # angle en degre -> tourne
+    # angle en degre
     def tourne(self, angle : float) :
         if self.etat != "NEUTRE" :
             print("Action 'tourne' ignorée (déjà en mouvement)")
@@ -84,12 +84,6 @@ class Deplacements :
         
         print(f"On tourne de {angle} degre")
         self.etat = "TOURNE"
-
-        ticks_cible_gauche = -nb_ticks
-        ticks_cible_droit = nb_ticks
-        print(f"DEBUG TOURNE: Vitesse (G,D)=({vitesse_gauche}, {vitesse_droit}) | Cible Ticks (G,D)=({ticks_cible_gauche}, {ticks_cible_droit})")
-        
-        self.debut_mvt(vitesse_gauche, vitesse_droit, ticks_cible_gauche, ticks_cible_droit)
 
         self.debut_mvt(vitesse_gauche, vitesse_droit, -nb_ticks, nb_ticks)
 
@@ -130,7 +124,7 @@ class Deplacements :
     # Fonction qui debute un mouvement
     def debut_mvt(self, vitesse_gauche, vitesse_droite, nb_ticks_gauche, nb_ticks_droite) :
 
-        self.c.get_relative_encoder_ticks(self.rel)
+        self.c.get_relative_encoder_ticks(self.rel)#on reinitialise le nb de ticks relatif
 
         self.ticks_droite = nb_ticks_droite
         self.ticks_gauche = nb_ticks_gauche
