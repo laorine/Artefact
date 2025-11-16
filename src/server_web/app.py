@@ -44,22 +44,18 @@ def move():
         return redirect(url_for('login'))
     direction = request.form['direction']
     # Ici on contrôle le robot
-    print(WEB_USER)
-    WEB_USER.print("Coucou de la part du web user : "+direction)
+    WEB_USER.print(direction)
     
-    #move_robot(direction)   # appel fonction externe
+    #WEB_USER.move_robot(direction)   # appel fonction externe
     return 'Commande envoyée : ' + direction
 
-@app.route('/shutdown', methods=['POST'])
-def shutdown():
-    func = request.environ.get('werkzeug.server.shutdown')
-    if func is None:
-        raise RuntimeError('Not running with the Werkzeug Server')
-    func()
-    WEB_USER.shutdown()
-
-
-    return 'Server shutting down...'
+@app.route('/switch', methods=['POST'])
+def switch():
+    if not session.get('authentifie'):
+        return redirect(url_for('login'))
+    
+    WEB_USER.switch()
+    return 'Changement d\'utilisateur'
 
 
 # retour de position 

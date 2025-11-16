@@ -13,6 +13,21 @@ function sendCommand(direction) {
   });
 }
 
+function switch_user() {
+  fetch('/switch', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: ''
+  })
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById('status').textContent = data;
+  })
+  .catch(err => {
+    document.getElementById('status').textContent = 'Erreur d’envoi';
+  });
+}
+
 
 function updatePosition() {
   fetch('/position')
