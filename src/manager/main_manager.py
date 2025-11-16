@@ -44,7 +44,7 @@ class SharedView:
 
 class Manager:
     def __init__(self):
-        self.event_queue = queue.Queue()  # size min > 2
+        self.event_queue = queue.Queue(maxsize=5)  # size min > 2
         self.data_queue = queue.Queue() # max size
         self.global_infos = GlobalInfos()
         self.shared_view = SharedView()

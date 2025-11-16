@@ -1,7 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 
-from server_web.script import move_robot, position_robot
-
 
 WEB_USER = None
 def set_web_user(web_user):
@@ -63,7 +61,7 @@ from flask import jsonify
 
 @app.route('/position')
 def position():
-    return jsonify({"pos":position_robot,"user":WEB_USER.get_user()})
+    return jsonify({"user":WEB_USER.get_user()})
 
 
 if __name__ == "__main__":
