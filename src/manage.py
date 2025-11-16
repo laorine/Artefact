@@ -1,43 +1,78 @@
 import time
-
-class Manage:
-
-    def __init__(self,event_queue, data_queue):
-        self.is_running = False
-        self.event_queue = event_queue
-        self.data_queue = data_queue
+import queue
+import threading
 
 
-    def run(self):
+import user_manager
+import event_manager
+import process_manager
+
+
+
+
+
+INIT_CONTROL = True
+
+class GlobalInfos:
+    def __init__(self):
         self.is_running = True
-        while self.is_running:
-
-            print("manager run en attente d'events")
-            user, event, event_data = self.event_queue.get()  # bloquant en attendant un event
-
-            match event:
-
-                case "MOTORS":
-                    data = self.motors_action(event)
-                    self.data_queue.put(data)
-
-                case "PRINT":
-                    print("PRINT")
-                    print(event_data["value"])
+        self.is_web_controled = INIT_CONTROL
 
 
-                case "STOP": 
-                    print("Manager : STOP")
-                    self.is_running = False
 
-                case _ : 
-                    print("event non reconnue") 
-                    continue
+# Ce que le USER connait
+class SharedView:
+    def __init__(self):
+        self.x = 0
+        self.y = 0
+        self.angle = 0
 
-            time.sleep(0.1)
+    def fupdate(self,f):
+            x, y, angle = f(self.x,self.y,self.angle)
+            self.x = x
+            self.y = y
+            self.angle = angle
 
-    def motors_action(self,event):
-        print(event)
-        return "données à enregistrer"
+    
+    def update(self, x, y, angle):
+            self.x = x
+            self.y = y
+            self.angle = angle
+    
+    def get(self):
+        return self.x, self.y, self.angle
 
-    # ... autres fonction d'action
+class Manager:
+    def __init__(self):
+        self.event_queue = queue.Queue(maxsize=1)
+        self.data_queue = queue.Queue(maxsize=1)
+        self.global_infos = GlobalInfos()
+        self.shared_view = SharedView()
+
+
+        self.user_manager = user_manager.UserManager(self.global_infos, self.shared_view, self.event_queue)
+        self.event_manager = event_manager.EventManager(self.global_infos,self.event_queue,self.data_queue)
+        self.process_manager = process_manager.ProcessManager(self.shared_view, self.data_queue)
+
+     
+    def run(self):
+
+
+        # faire partir le thread du web 
+
+
+        while self.global_infos.is_running:
+            #time.sleep(1)
+            print("coucou")
+            self.user_manager.run()
+
+            self.event_manager.run()
+
+            self.process_manager.run()
+
+        
+
+
+
+
+        print("stop manager")
