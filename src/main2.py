@@ -34,7 +34,6 @@ class Botuser(User):
         self.nb = 0
 
     def run(self):      # on l'appelle run mais c'est plutot une étape
-        time.sleep(1)
         print(self.name + " run (notify)" + str(self.nb))
         if self.nb == 5:
             self.notify("STOP",None)
@@ -88,7 +87,7 @@ class UserThread(threading.Thread):
                 
             self.user.run()     # effectu une étape du bot
 
-            time.sleep(0.05)  # Simule durée du traitement
+            time.sleep(0.1)  # Simule durée du traitement
 
 
 class ProcessingThread(threading.Thread):
@@ -116,7 +115,7 @@ class ProcessingThread(threading.Thread):
                 if cv2.waitKey(1) & 0xFF == ord('q'):
                     self.stop_event.set()
 
-                time.sleep(0.05)  # Simule durée du traitement
+                #time.sleep(0.05)  # Simule durée du traitement
 
             except queue.Empty:
                 continue
@@ -162,7 +161,8 @@ class TelemetryCaptureThread(threading.Thread):
 
 def main():
 
-    event_queue = queue.Queue(maxsize=3)
+    # Il vaut mieux que maxsize=1 non ? 
+    event_queue = queue.Queue(maxsize=1)
 
     data_queue = queue.Queue(maxsize=3)
 
@@ -197,21 +197,38 @@ def main():
     camera_thread = CameraCaptureThread(frame_queue, stop_event)
     telemetry_thread = TelemetryCaptureThread(infos_queue, stop_event)
     
-    bot_thread.start()
     processing_thread.start()
     camera_thread.start()
     telemetry_thread.start()
+    bot_thread.start()  # On start le bot en dernier parce qu'il dirige tout
 
     manage = Manage(event_queue,data_queue)
 
     try:
 
         manage.run()
+        print("stop manager")
         
     except KeyboardInterrupt:
         print("Arrêt demandé")
 
+
     stop_event.set()
+    print("set stop")
+
+    def queue_empty(queue):
+        while not event_queue.empty():
+            try:
+                event_queue.get_nowait()
+            except queue.Empty:
+                break
+    # On vide toutes les queues pour éviter les problèmes
+    queue_empty(event_queue)
+    queue_empty(data_queue)
+    queue_empty(frame_queue)
+    queue_empty(infos_queue)
+    print("queue empty")
+
     bot_thread.join()
     print("join bot")
 

@@ -11,8 +11,8 @@ class Manage:
     def run(self):
         self.is_running = True
         while self.is_running:
-            print("manage run")
 
+            print("manager run en attente d'events")
             user, event, event_data = self.event_queue.get()  # bloquant en attendant un event
 
             match event:
@@ -34,7 +34,7 @@ class Manage:
                     print("event non reconnue") 
                     continue
 
-            time.sleep(1)
+            time.sleep(0.1)
 
     def motors_action(self,event):
         print(event)
