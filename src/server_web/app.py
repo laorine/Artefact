@@ -63,7 +63,7 @@ from flask import jsonify
 
 @app.route('/position')
 def position():
-    return jsonify(position_robot)
+    return jsonify({"pos":position_robot,"user":WEB_USER.get_user()})
 
 
 if __name__ == "__main__":

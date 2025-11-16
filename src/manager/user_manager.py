@@ -28,7 +28,7 @@ class UserManager:
 
         if global_infos.is_web_controled:
 
-            web_user = WebUser(self.shared_view,self.notify)
+            web_user = WebUser(self.global_infos,self.shared_view,self.notify)
             web_thread = WebThread(web_user)
             web_thread.start()
 
