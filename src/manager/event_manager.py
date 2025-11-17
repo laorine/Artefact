@@ -1,6 +1,9 @@
 
 import time
 
+from motors.checkwiring import check_procedure
+
+
 
 class EventManager:
     def __init__(self,global_infos,event_queue,data_queue):
@@ -25,6 +28,7 @@ class EventManager:
 
             case "SWITCH_USER":
                 print("SWITCH_USER")
+                check_procedure()
                 self.global_infos.is_web_controled = not self.global_infos.is_web_controled
 
 
