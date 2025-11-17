@@ -35,6 +35,9 @@ class Deplacements :
 
         self.rel = self.c.new_relative()
 
+        self.vitesse_droite = self.VITESSE_TICKS
+        self.vitesse_gauche = self.VITESSE_TICKS
+
         #On met les moteurs a l'arret au demarrage
         self.c.set_motor_shutdown_timeout(2)
         self.standby()
@@ -57,14 +60,16 @@ class Deplacements :
         nb_ticks = self.distance_to_ticks(distance)
 
         if distance > 0 :
-            vitesse = self.VITESSE_TICKS
+            self.vitesse_droite = self.VITESSE_TICKS
+            self.vitesse_gauche = self.VITESSE_TICKS
         else :
-            vitesse = - self.VITESSE_TICKS
+            self.vitesse_droite = -self.VITESSE_TICKS
+            self.vitesse_gauche = -self.VITESSE_TICKS
         
         print(f"On avance de {distance} cm")
         self.etat = "AVANCE"
 
-        self.debut_mvt(vitesse, vitesse, nb_ticks, nb_ticks)
+        self.debut_mvt(nb_ticks, nb_ticks)
 
     # angle en degre
     def tourne(self, angle : float) :
@@ -76,16 +81,16 @@ class Deplacements :
 
         #Si on tourne a gauche (sens trigo, angle positif) roue droite positif et gauche negatif
         if angle > 0: 
-            vitesse_droit = self.VITESSE_TICKS
-            vitesse_gauche = -self.VITESSE_TICKS
+            self.vitesse_droit = self.VITESSE_TICKS
+            self.vitesse_gauche = -self.VITESSE_TICKS
         else :
-            vitesse_droit = - self.VITESSE_TICKS
-            vitesse_gauche = self.VITESSE_TICKS
+            self.vitesse_droit = - self.VITESSE_TICKS
+            self.vitesse_gauche = self.VITESSE_TICKS
         
         print(f"On tourne de {angle} degre")
         self.etat = "TOURNE"
 
-        self.debut_mvt(vitesse_gauche, vitesse_droit, -nb_ticks, nb_ticks)
+        self.debut_mvt(-nb_ticks, nb_ticks)
 
 
     #Fin action
@@ -115,8 +120,10 @@ class Deplacements :
 
         #DEBUG
         #print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
-        if abs(ticks_parcourus_moyen) < 5000 :
-            self.VITESSE_TICKS = 10
+        if abs(ticks_parcourus_moyen) < 5000  and abs(self.vitesse_droit) == self.VITESSE_TICKS:
+            self.vitesse_gauche = (self.vitesse_gauche *10)/ self.VITESSE_TICKS # on garde le signe et on met a 10
+            self.vitesse_droite = (self.vitesse_droite *10)/ self.VITESSE_TICKS # on garde le signe et on met a 10
+            self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
 
         if ticks_parcourus_moyen >= ticks_moyen:
             print(f"Action '{self.etat}' terminée.")
