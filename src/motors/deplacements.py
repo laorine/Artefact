@@ -6,14 +6,14 @@ from math import pi, cos, sin, radians, degrees
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 3080 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3850)
+    NB_TICKS_PAR_TOUR = 3623 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3850)
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi # environ 19.8 cm
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 155.55
     VITESSE_TICKS = 40
 
-    DISTANCE_ENTRE_ROUES = 10.8 #(cm) A preciser
-    DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi # environ 33.9 cm
+    DISTANCE_ENTRE_ROUES = 15 #(cm) A preciser
+    DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi # environ 46.9 cm
 
     #Initialisation de la carte moteur
     def __init__ (self) :
@@ -120,7 +120,7 @@ class Deplacements :
 
         #DEBUG
         #print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
-        if abs(ticks_parcourus_moyen) < 5000  and abs(self.vitesse_droite) == self.VITESSE_TICKS:
+        if (ticks_moyen - ticks_parcourus_moyen) < 5000  and abs(self.vitesse_droite) == self.VITESSE_TICKS:
             self.vitesse_gauche = int((self.vitesse_gauche *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
             self.vitesse_droite = int((self.vitesse_droite *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
             self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
