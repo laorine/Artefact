@@ -2,7 +2,7 @@
 
 from controller import *
 import time
-from math import pi, cos, sin, radians, degrees
+from math import pi, cos, sin, radians, degrees, copysign
 
 class Deplacements :
 
@@ -117,9 +117,41 @@ class Deplacements :
 
         ticks_parcourus_moyen = (abs(self.ticks_parcourus_gauche) + abs(self.ticks_parcourus_droite)) / 2.0
         ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
+        ticks_restants = ticks_moyen - ticks_parcourus_moyen
 
-        #DEBUG
-        #print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
+        # Si erreur_sync > 0 la gauche est en avance
+        erreur_sync = abs(self.ticks_parcourus_gauche) - abs(self.ticks_parcourus_droite)
+
+        # Kp = Force de la correction. 
+        # Si ton robot oscille gauche/droite, baisse à 0.2
+        # S'il ne se corrige pas assez vite, monte à 0.8
+        Kp = 0.5 
+        correction = int(erreur_sync * Kp)
+
+        VITESSE_MIN = 15 # augmente si n'atteint pas cible
+
+        SEUIL_FREINAGE = 2000 # augmente si depasse cible
+
+        vitesse_base = self.VITESSE_TICKS
+
+        if ticks_restants < SEUIL_FREINAGE:
+            # On ralentit progressivement
+            ratio = ticks_restants / SEUIL_FREINAGE
+            vitesse_base = int(VITESSE_MIN + (self.VITESSE_TICKS - VITESSE_MIN) * ratio)
+            
+
+        val_g = vitesse_base - correction
+        val_d = vitesse_base + correction
+        
+        # On s'assure que la vitesse ne tombe pas sous 0 à cause d'une trop grosse correction
+        val_g = max(0, val_g)
+        val_d = max(0, val_d)
+
+        #on garde le signe
+        #self.vitesse_gauche = int(copysign(val_g, self.ticks_gauche))
+        #self.vitesse_droite = int(copysign(val_d, self.ticks_droite))
+        #self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
+
         if (ticks_moyen - ticks_parcourus_moyen) < 5000  and abs(self.vitesse_droite) == self.VITESSE_TICKS:
             self.vitesse_gauche = int((self.vitesse_gauche *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
             self.vitesse_droite = int((self.vitesse_droite *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
@@ -127,6 +159,8 @@ class Deplacements :
 
         if ticks_parcourus_moyen >= ticks_moyen:
             print(f"Action '{self.etat}' terminée.")
+            print(f"ticks voulu g : {self.ticks_gauche}, d : {self.ticks_droite}")
+            print(f"ticks reels g : {self.ticks_parcourus_gauche}, d : {self.ticks_parcourus_droite}")
             self.standby()
             self.VITESSE_TICKS = 40
     
