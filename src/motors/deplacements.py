@@ -121,8 +121,8 @@ class Deplacements :
         #DEBUG
         #print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
         if abs(ticks_parcourus_moyen) < 5000  and abs(self.vitesse_droite) == self.VITESSE_TICKS:
-            self.vitesse_gauche = (self.vitesse_gauche *10)/ self.VITESSE_TICKS # on garde le signe et on met a 10
-            self.vitesse_droite = (self.vitesse_droite *10)/ self.VITESSE_TICKS # on garde le signe et on met a 10
+            self.vitesse_gauche = int((self.vitesse_gauche *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
+            self.vitesse_droite = int((self.vitesse_droite *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
             self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
 
         if ticks_parcourus_moyen >= ticks_moyen:
