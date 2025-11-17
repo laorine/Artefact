@@ -132,7 +132,7 @@ class Deplacements :
     
 
     # Fonction qui debute un mouvement
-    def debut_mvt(self, vitesse_gauche, vitesse_droite, nb_ticks_gauche, nb_ticks_droite) :
+    def debut_mvt(self, nb_ticks_gauche, nb_ticks_droite) :
 
         self.c.get_relative_encoder_ticks(self.rel)#on reinitialise le nb de ticks relatif
 
@@ -142,7 +142,7 @@ class Deplacements :
         self.ticks_parcourus_droite = 0
         self.ticks_parcourus_gauche = 0
 
-        self.c.set_motor_speed(vitesse_gauche, vitesse_droite)
+        self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
     
     def update_deplacement(self):
         try :
