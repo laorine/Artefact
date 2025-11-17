@@ -25,8 +25,8 @@ def run_main_loop(current_last_time):
 
 try:
     
-    print("\nACTION: Avancer de 10 cm")
-    robot.avance(10)
+    print("\nACTION: Avancer de 100 cm")
+    robot.avance(100)
     
     while robot.is_busy():
         robot.update()
@@ -41,8 +41,8 @@ try:
     time.sleep(5.0)
     last_print_time = time.time() 
 
-    print("ACTION: Tourner de 90 degrés.")
-    robot.tourne(90)
+    print("ACTION: Tourner de 360 degrés.")
+    robot.tourne(360)
     
     while robot.is_busy():
         robot.update()
@@ -57,8 +57,8 @@ try:
     time.sleep(5.0)
     last_print_time = time.time() 
 
-    print("\nACTION: Avancer de -10 cm")
-    robot.avance(-10)
+    print("\nACTION: Avancer de -100 cm")
+    robot.avance(-100)
     
     while robot.is_busy():
         robot.update()
@@ -73,8 +73,8 @@ try:
     time.sleep(5.0)
     last_print_time = time.time() 
 
-    print("ACTION: Tourner de -90 degrés.")
-    robot.tourne(-90)
+    print("ACTION: Tourner de -360 degrés.")
+    robot.tourne(-360)
     
     while robot.is_busy():
         robot.update()
