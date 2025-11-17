@@ -115,7 +115,7 @@ class Deplacements :
 
         #DEBUG
         #print(f"DEBUG: parcourus_moyen={ticks_parcourus_moyen:.2f} / ticks_moyen={ticks_moyen:.2f}  (g={self.ticks_parcourus_gauche}, d={self.ticks_parcourus_droite})")
-        if abs(ticks_parcourus_moyen) < 4000 :
+        if abs(ticks_parcourus_moyen) < 5000 :
             self.VITESSE_TICKS = 10
 
         if ticks_parcourus_moyen >= ticks_moyen:
