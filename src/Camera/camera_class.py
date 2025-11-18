@@ -7,6 +7,9 @@ import cv2.aruco as aruco
 
 CAMERA_NUM = 0
 ID=[]
+DIST=[]
+ANGLE1=[]
+ANGLE2=[]
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 10
 FOCAL = 1237
@@ -54,6 +57,9 @@ class Camera:
 
     def grab(self):
         global ID
+        global DIST
+        global ANGLE1
+        global ANGLE2
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
             RET, frame = self.camera.read()
@@ -87,10 +93,11 @@ class Camera:
                     R,_=cv2.Rodrigues(rvec)
                     cam_pos=-R.T @ tvec
                     self.dist = float(np.linalg.norm(tvec))
+                    DIST=self.dist
                     print("distance =",self.dist)
-                    print("X=",cam_pos[0])
-                    print("Y (sans doute hauteur)=",cam_pos[1])
-                    print("Z=",cam_pos[2])
+                    #print("X=",cam_pos[0])
+                    #print("Y (sans doute hauteur)=",cam_pos[1])
+                    #print("Z=",cam_pos[2])
                     v = cam_pos
                     norm_v = np.linalg.norm(v)
 
@@ -101,6 +108,7 @@ class Camera:
                         self.angle2 = float(np.degrees(angle_rad))
                     else:
                         self.angle2 = 0.0
+                    ANGLE2=self.angle2
                     print("angle compliqué =", self.angle2)
                     """
                     R,_ = cv2.Rodrigues(rvec)
@@ -132,6 +140,7 @@ class Camera:
 
             a=cx-CX0
             b=np.arcsin(a/FOCAL)
+            ANGLE1=self.angle1
             self.angle1 = np.degrees(b)
 
             print("angle facile =",self.angle1)
