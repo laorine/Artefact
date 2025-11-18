@@ -1,6 +1,6 @@
 #! /usr/bin/env python3
 
-from controller import *
+from motors.controller import *
 import time
 from math import pi, cos, sin, radians, degrees, copysign
 

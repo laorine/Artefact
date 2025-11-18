@@ -1,13 +1,13 @@
 #! /usr/bin/env python3
 
-import deplacements
+from motors.deplacements import *
 import time
 from math import pi
 
 print("Tests moteurs ")
 
 try:
-    robot = deplacements.Deplacements()
+    robot = Deplacements()
 
     print(f"\nValeurs actuelles : Ticks={robot.NB_TICKS_PAR_TOUR}, Ecartement={robot.DISTANCE_ENTRE_ROUES}")
 

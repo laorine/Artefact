@@ -1,0 +1,135 @@
+import numpy as np
+import cv2
+import cv2.aruco as aruco
+
+# Gestion de la caméra
+
+
+CAMERA_NUM = 0
+
+MARKER_SIZE_MIN = 2
+MARKER_SIZE_MAX = 10
+FOCAL = 1237
+CX0=370  #abscisse au centre de la caméra (potentielement à déterminer plus précisément)
+
+
+
+class Camera:
+
+    #ouverture de camera - si name=0, on utilise la caméra par défaut 
+    def __init__(self,name = CAMERA_NUM):
+        self.active = False
+        self.last_frame = []
+        self.camera = cv2.VideoCapture(name)
+        self.width = self.camera.get(cv2.CAP_PROP_FRAME_WIDTH)   #normalement width/2 ~ CX0
+        self.height = self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
+        self.fps = self.camera.get(cv2.CAP_PROP_FPS)
+
+        self.dist = 0
+        #print('Camera ' + str(name) + ' opened ' + str(self.width)+'x'+str(self.height)+'@'+str(self.fps) )
+        self.angle=0
+
+        self.arucoDict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
+        self.arucoParams = cv2.aruco.DetectorParameters_create()
+         
+       
+
+        self.camMatrix=np.array([[FOCAL,0,self.width/2],[0,FOCAL,self.height/2],[0,0,1]])
+        self.distCoeffs=np.zeros(5)
+
+        
+
+        
+
+        
+    def stop(self):
+        self.camera.release()
+        cv2.destroyAllWindows()
+
+
+    #affichage de l'image -  uniquement pour vos tests sous bureau linux/win/osx ...
+    def show_frame(self):
+        if len(self.last_frame)>0:
+            cv2.imshow("Live", self.last_frame)
+            self.last_frame = []
+
+    def grab(self):
+
+        # lire plusieurs fois pour vider le buffer
+        for _ in range(5):  
+            RET, frame = self.camera.read()
+            if frame is None : return 
+            #detection des marqueurs pour une image
+            (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, self.arucoDict, parameters=self.arucoParams)
+        #	for i, corner in enumerate(corners):
+        #       c = corner[0]
+        #       cx = int((c[0][0] + c[2][0]) / 2.0)
+        #       cy = int((c[0][1] + c[2][1]) / 2.0)
+                #cv2.circle(frame, (cx, cy), 5, (0, 255, 0), -1)
+                #cv2.putText(frame, f"ID {ids[i][0]}", (cx + 10, cy),
+                #           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
+        print(ids)
+
+        if ids is not None:
+            for id in ids:
+                if id[0] in [1,2,3,4]:
+                    ms = MARKER_SIZE_MAX
+                else:
+                    ms = MARKER_SIZE_MIN
+            print(ms)
+            print(10**(-2))
+            rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, ms*(10**(-2)),self.camMatrix,self.distCoeffs)
+            for rvec, tvec in zip(rvecs,tvecs):
+                rvec=rvec.reshape(3)
+                tvec=tvec.reshape(3)
+
+                R,_=cv2.Rodrigues(rvec)
+                cam_pos=-R.T @ tvec
+
+                print("X=",cam_pos[0])
+                
+        for corner in corners:
+            c = corner[0]
+            cx = int((c[0][0] + c[2][0]) / 2.0)
+            cy = int((c[0][1] + c[2][1]) / 2.0)
+            p = np.linalg.norm(c[1] - c[2])
+            self.dist = (ms*FOCAL)/p
+            print(self.dist)
+
+            #permet de trouver l'abscisse au centre
+            #print(cx)  
+            #print(cy)
+
+            #a=cx-CX0
+            #self.angle = numpy.arcsin(a/FOCAL)
+            #print(self.angle)
+                
+        if not RET:
+            self.last_frame = []
+            return False
+
+        self.last_frame = frame
+        return True
+
+    def start(self):
+        self.active = True
+        while self.active:
+            ok = self.grab()
+            if not ok:
+                print('No frame, aborting')
+                break
+
+            #self.show_frame()  (la cam ne marche pas )
+
+            KEY = cv2.waitKey(1)  # wait for key press (ne marche plus si la cam est activé )
+            if KEY == ord("q"):
+                self.active = False
+  
+
+
+
+#test
+if __name__ == '__main__':
+    camera = Camera()
+    camera.start()
+    camera.stop()

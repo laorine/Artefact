@@ -13,12 +13,27 @@ function sendCommand(direction) {
   });
 }
 
+function switch_user() {
+  fetch('/switch', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: ''
+  })
+  .then(response => response.text())
+  .then(data => {
+    document.getElementById('status').textContent = data;
+  })
+  .catch(err => {
+    document.getElementById('status').textContent = 'Erreur d’envoi';
+  });
+}
+
 
 function updatePosition() {
   fetch('/position')
     .then(response => response.json())
     .then(data => {
-      document.getElementById('posx').textContent = data.x;
+      /* document.getElementById('posx').textContent = data.x;
       document.getElementById('posy').textContent = data.y;
 
       // data.x, data.y doivent être des coordonnées polaires ou cartésiennes adaptées
@@ -36,7 +51,11 @@ function updatePosition() {
       
       let robotPos = document.getElementById('robotPos');
       robotPos.setAttribute('cx', data.x);
-      robotPos.setAttribute('cy', data.y);
+      robotPos.setAttribute('cy', data.y); */
+      let color = 'red';
+      if (data.user) { color = 'green';} else { color = 'red';}
+
+      document.getElementById('switch_button').style.backgroundColor = color;
     });
 }
 
