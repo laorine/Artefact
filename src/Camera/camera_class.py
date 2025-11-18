@@ -27,7 +27,8 @@ class Camera:
 
         self.dist = 0
         #print('Camera ' + str(name) + ' opened ' + str(self.width)+'x'+str(self.height)+'@'+str(self.fps) )
-        self.angle=0
+        self.angle1=0
+        self.angle2=0
 
         self.arucoDict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
@@ -86,10 +87,24 @@ class Camera:
 
                     R,_=cv2.Rodrigues(rvec)
                     cam_pos=-R.T @ tvec
-
+                    self.dist = float(np.linalg.norm(tvec))
+                    print("distance =",self.dist)
                     print("X=",cam_pos[0])
                     print("Y (sans doute hauteur)=",cam_pos[1])
                     print("Z=",cam_pos[2])
+                    v = cam_pos
+                    norm_v = np.linalg.norm(v)
+
+                    if norm_v > 0:
+                        cos_angle = v[2] / norm_v
+                        cos_angle = np.clip(cos_angle, -1, 1)
+                        angle_rad = np.arccos(cos_angle)
+                        self.angle2 = float(np.degrees(angle_rad))
+                    else:
+                        self.angle2 = 0.0
+                    print("angle compliqué =", self.angle2)
+
+                    #possibilité de calculer angle facile ici
 
                 
         for k in range (0,len(corners)):
@@ -97,16 +112,18 @@ class Camera:
             cx = int((c[0][0] + c[2][0]) / 2.0)
             cy = int((c[0][1] + c[2][1]) / 2.0)
             p = np.linalg.norm(c[1] - c[2])
-            self.dist = (ms[k]*FOCAL)/p
-            print(self.dist)
+            #self.dist = (mss[k]*FOCAL)/p
+            #print(self.dist)
 
             #permet de trouver l'abscisse au centre
             #print(cx)  
             #print(cy)
 
-            #a=cx-CX0
-            #self.angle = numpy.arcsin(a/FOCAL)
-            #print(self.angle)
+            a=cx-CX0
+            b=np.arcsin(a/FOCAL)
+            self.angle1 = np.degrees(b)
+
+            print("angle facile =",self.angle1)
                 
         if not RET:
             self.last_frame = []
