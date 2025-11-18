@@ -13,5 +13,5 @@ class WebUser(User):
     def switch(self):
         self.add_event("SWITCH_USER",None)
 
-    def move(self,direction):
-        self.add_event("MOVE",direction)
+    def move(self,dist):
+        self.add_event("MOVE",dist)
