@@ -38,9 +38,7 @@ class Camera:
         self.camMatrix=np.array([[FOCAL,0,self.width/2],[0,FOCAL,self.height/2],[0,0,1]])
         self.distCoeffs=np.zeros(5)
 
-        
-        global CX0
-        CX0=self.width/2
+
 
         
     def stop(self):
