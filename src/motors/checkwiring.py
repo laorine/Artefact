@@ -1,10 +1,10 @@
 #! /usr/bin/env python3
 
-import motors.controller
+import controller
 import time
 
 
-def check_move(c: motors.controller.Controller, left: bool):
+def check_move(c: controller.Controller, left: bool):
     side, other_side, idx, oidx = "left", "right", 0, 1
     if not left:
         side, other_side, idx, oidx = other_side, side, oidx, idx
@@ -45,12 +45,8 @@ def check_procedure():
     print(
         "Wheels will move forward (left then right), and encoder values will be checked"
     )
-    c = motors.controller.Controller()
+    c = controller.Controller()
     c.set_motor_shutdown_timeout(2)
-    c.standby()
-    time.sleep(0.1)
-    c.set_raw_motor_speed((0,50))
-    time.sleep(0.5)
     c.standby()
     time.sleep(0.1)
     check_move(c, True)
