@@ -39,8 +39,8 @@ class Camera:
         self.distCoeffs=np.zeros(5)
 
         
-
-        
+        global CX0
+        CX0=self.width/2
 
         
     def stop(self):
