@@ -3,6 +3,7 @@ import time
 
 from motors.deplacements import Deplacements
 import traceback
+from threading import Lock
 
 
 class EventManager:
@@ -12,6 +13,8 @@ class EventManager:
         self.data_queue = data_queue
 
         self.robot = Deplacements()
+
+        self.robot_lock = Lock()
 
 
     def run(self):
@@ -50,17 +53,15 @@ class EventManager:
             case _ : 
                 print("event non reconnue") 
 
-    def boucle_attente(self):
-        """Boucle attente et affichage"""
-        try:
-            while self.robot.is_busy():
-                self.robot.update()
-                time.sleep(0.01)
-                
-        except Exception as e:
-            print(f"CRASH PENDANT LE MOUVEMENT : {e}")
-            traceback.print_exc()
-            self.robot.standby()
+    def run_action(self):
+        with self.robot_lock: 
+            try:
+                while self.robot.is_busy():
+                    self.robot.update()
+                    time.sleep(0.01)
+            except Exception as e:
+                print(f"ERREUR MOTEUR : La boucle d'action a été interrompue par une exception : {e}")
+                self.robot.standby()
                 
                 
 
@@ -70,7 +71,8 @@ class EventManager:
         try:
             dist = float(event_data)
 
-            self.robot.avance(dist)
+            with self.robot_lock:
+             self.robot.avance(dist)
     
             self.boucle_attente()
 
@@ -87,7 +89,8 @@ class EventManager:
         try:
             deg = float(event_data)
 
-            self.robot.tourne(deg)
+            with self.robot_lock:
+             self.robot.tourne(deg)
                 
             self.boucle_attente()
 

@@ -1,6 +1,6 @@
 #! /usr/bin/env python3
 
-from controller import *
+from motors.controller import *
 import time
 from math import pi, cos, sin, radians, degrees, copysign
 
@@ -48,7 +48,7 @@ class Deplacements :
         self.vitesse_gauche = self.VITESSE_TICKS
 
         #On met les moteurs a l'arret au demarrage
-        self.c.set_motor_shutdown_timeout(2)
+        self.c.set_motor_shutdown_timeout(5)
         self.standby()
         print("Moteurs initialisé.")
     
