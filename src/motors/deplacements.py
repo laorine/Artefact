@@ -130,7 +130,7 @@ class Deplacements :
 
         VITESSE_MIN = 5 # augmente si n'atteint pas cible
 
-        SEUIL_FREINAGE = 4000 # augmente si depasse cible
+        SEUIL_FREINAGE = 3500 # augmente si depasse cible
 
         vitesse_base = self.VITESSE_TICKS
 
