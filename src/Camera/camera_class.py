@@ -6,7 +6,7 @@ import cv2.aruco as aruco
 
 
 CAMERA_NUM = 0
-global ID=[]
+ID=[]
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 10
 FOCAL = 1237
@@ -54,7 +54,7 @@ class Camera:
             self.last_frame = []
 
     def grab(self):
-
+        global ID
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
             RET, frame = self.camera.read()
