@@ -16,6 +16,7 @@ class BotUser(User):
         for _ in range(4):
             self.add_event("MOVE",30)
             self.add_event("TURN",90)
+        self.add_event("SWITCH_USER", None)
             
 
     #    #print("bot is thinking")

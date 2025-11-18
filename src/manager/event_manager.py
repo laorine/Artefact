@@ -1,11 +1,8 @@
 
 import time
 
-from motors.checkwiring import check_procedure
 from motors.deplacements import Deplacements
-from motors.tests_motors import run_main_loop
-
-
+import traceback
 
 
 class EventManager:
@@ -28,7 +25,7 @@ class EventManager:
                 self.data_queue.put(data)
 
             case "TURN":
-                data = self.turn(event_data)
+                data = self.turn(float(event_data))
                 self.data_queue.put(data)
 
 
@@ -52,6 +49,26 @@ class EventManager:
 
             case _ : 
                 print("event non reconnue") 
+
+    def boucle_attente(self):
+        """Boucle attente et affichage"""
+        last_print_time = time.time()
+        
+        try:
+            while self.robot.is_busy():
+                #Mise à jour du PID et de la position
+                self.robot.update()
+                current_time = time.time()
+                """if current_time - last_print_time > 3.0:
+                    pos = self.robot.get_position()
+                    print(f"[Suivi] X={pos[0]:.1f}, Y={pos[1]:.1f}, Angle={pos[2]:.1f}°")
+                    last_print_time = current_time"""
+                
+                time.sleep(0.01)
+                
+        except Exception as e:
+            print(f"ERREUR PENDANT LE MOUVEMENT : {e}")
+            self.robot.standby()
                 
 
     def move(self,event_data):
@@ -60,34 +77,32 @@ class EventManager:
         dist = event_data   #pour les tests 
         try:
 
-            self.robot.avance(dist)
+            self.robot.avance(float(dist))
     
-            while self.robot.is_busy():
-                self.robot.update()
-                last_print_time = run_main_loop(last_print_time)
-                time.sleep(0.01)
-            #check_procedure()
-        except:
+            self.boucle_attente()
 
-            print("PROBLEMES DE MOTEURS")
+        except Exception as e:
+
+            print(f"ERREUR INITIALISATION MOVE : {e}")
+            traceback.print_exc()
 
         return "data_move"
     
     def turn(self,event_data):
         print(event_data)
 
+
         deg = event_data   #pour les tests 
+
         try:
 
             self.robot.tourne(deg)
                 
-            while self.robot.is_busy():
-                self.robot.update()
-                last_print_time = run_main_loop(last_print_time)
-                time.sleep(0.01)
+            self.boucle_attente()
 
-        except:
+        except Exception as e:
 
-            print("PROBLEMES DE MOTEURS")
+            print(f"ERREUR INITIALISATION TURN : {e}")
+            traceback.print_exc()
 
         return "data_move"
