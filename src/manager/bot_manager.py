@@ -28,5 +28,5 @@ class BotThread(threading.Thread):
                 
                 self.global_infos.set_nb_events(len(events))
                 for event in events:
-                    print("push event", event)
+                    print("BOT MANAGER : push event", event)
                     self.event_queue.put(event) # Publication des events

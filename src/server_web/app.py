@@ -42,9 +42,9 @@ def create_server(webthread):
         
         # Ici on contrôle le robot
 
-        dist = 30
+        print("SERVEUR WEB : direction choisi ",direction)
 
-        webthread.do(webthread.user.move,dist) 
+        webthread.do(webthread.user.move,direction) 
         
         return 'Commande envoyée : ' + direction
 

@@ -25,7 +25,7 @@ class ProcessManager(threading.Thread):
 
             try:
                 data = self.data_queue.get_nowait()
-                print(data)
+                print("PROCESS MANAGER : ",data)
 
                 #print(self.global_infos.get_nb_events())
                 self.global_infos.set_nb_events(self.global_infos.get_nb_events() -1)

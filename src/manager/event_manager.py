@@ -1,9 +1,12 @@
 
 import time
 
-from motors.deplacements import Deplacements
-import traceback
-from threading import Lock
+
+ACTIVE_ROBOT_IMPORT = True
+
+if ACTIVE_ROBOT_IMPORT:
+    from motors.deplacements import Deplacements
+    from threading import Lock
 
 
 class EventManager:
@@ -12,9 +15,17 @@ class EventManager:
         self.event_queue = event_queue
         self.data_queue = data_queue
 
-        self.robot = Deplacements()
+        if ACTIVE_ROBOT_IMPORT:
+            self.robot = Deplacements()
+            self.robot_lock = Lock()
 
-        self.robot_lock = Lock()
+    def run_action(self):
+        try:
+            while self.robot.is_busy():
+                    self.robot.update()
+                    time.sleep(0.01)
+        except Exception as e:
+            print("ERREUR de moteur",e)
 
 
     def run(self):
@@ -52,21 +63,11 @@ class EventManager:
 
             case _ : 
                 print("event non reconnue") 
-
-    def run_action(self):
-        with self.robot_lock: 
-            try:
-                while self.robot.is_busy():
-                    self.robot.update()
-                    time.sleep(0.01)
-            except Exception as e:
-                print(f"ERREUR MOTEUR : La boucle d'action a été interrompue par une exception : {e}")
-                self.robot.standby()
                 
                 
 
     def move(self,event_data):
-        print(event_data)
+        print("EVENT MANAGER : MOVE ",event_data)
 
         try:
             dist = float(event_data)
@@ -74,17 +75,16 @@ class EventManager:
             with self.robot_lock:
              self.robot.avance(dist)
     
-            self.boucle_attente()
+            self.run_action()
 
         except Exception as e:
 
             print(f"ERREUR INITIALISATION MOVE : {e}")
-            traceback.print_exc()
 
         return "data_move"
     
     def turn(self,event_data):
-        print(event_data)
+        print("EVENT MANAGER : TURN",event_data)
 
         try:
             deg = float(event_data)
@@ -92,11 +92,11 @@ class EventManager:
             with self.robot_lock:
              self.robot.tourne(deg)
                 
-            self.boucle_attente()
+            self.run_action()
 
         except Exception as e:
 
             print(f"ERREUR INITIALISATION TURN : {e}")
-            traceback.print_exc()
+    
 
         return "data_turn"
