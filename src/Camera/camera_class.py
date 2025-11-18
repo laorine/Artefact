@@ -85,6 +85,7 @@ class Camera:
                     rvec=rvec.reshape(3)
                     tvec=tvec.reshape(3)
 
+"""
                     R,_=cv2.Rodrigues(rvec)
                     cam_pos=-R.T @ tvec
                     self.dist = float(np.linalg.norm(tvec))
@@ -102,6 +103,18 @@ class Camera:
                         self.angle2 = float(np.degrees(angle_rad))
                     else:
                         self.angle2 = 0.0
+                    print("angle compliqué =", self.angle2)"""
+                    
+                    R,_ = cv2.Rodrigues(rvec)
+                    marker_normal = R[:,2]     # vecteur normal du marqueur dans le repère caméra
+                    v = tvec                   # vecteur caméra -> marqueur
+                    v_norm = np.linalg.norm(v)
+                    if v_norm > 0:
+                        cosang = (marker_normal @ (v / v_norm))
+                        cosang = np.clip(cosang, -1.0, 1.0)
+                        self.angle2 = np.degrees(np.arccos(cosang))
+                    else:
+                        self.angle2 = 0
                     print("angle compliqué =", self.angle2)
 
                     #possibilité de calculer angle facile ici
