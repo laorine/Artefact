@@ -47,6 +47,8 @@ class Deplacements :
         self.vitesse_droite = self.VITESSE_TICKS
         self.vitesse_gauche = self.VITESSE_TICKS
 
+        self.stop_requested = False
+
         #On met les moteurs a l'arret au demarrage
         self.c.set_motor_shutdown_timeout(5)
         self.standby()
@@ -158,6 +160,11 @@ class Deplacements :
         self.ticks_droite = 0
         self.ticks_parcourus_gauche = 0
         self.ticks_parcourus_droite = 0
+
+    def request_stop(self):
+
+        self.stop_requested = True
+        print("Demande d'arrêt souple enregistrée.")
     
     def get_position(self):
         return (self.x, self.y, self.angle)
@@ -167,6 +174,12 @@ class Deplacements :
     
     def update(self):
         (nv_g,nv_d) = self.update_deplacement()
+
+        if self.stop_requested:
+            print("Arrêt souple effectué par request_stop.")
+            self.standby()
+            self.stop_requested = False # Réinitialiser le flag
+            return
 
         #Si on ne bouge pas on ne fait rien tout  adeja ete mis a jour
         if self.etat == "NEUTRE" or self.etat == "MANUEL":
