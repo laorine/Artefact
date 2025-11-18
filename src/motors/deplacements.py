@@ -6,7 +6,7 @@ from math import pi, cos, sin, radians, degrees, copysign
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 2684 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3850)
+    NB_TICKS_PAR_TOUR = 2800 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3850)
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi # environ 19.8 cm
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 155.55
@@ -130,7 +130,7 @@ class Deplacements :
 
         VITESSE_MIN = 10 # augmente si n'atteint pas cible
 
-        SEUIL_FREINAGE = 3000 # augmente si depasse cible
+        SEUIL_FREINAGE = 4000 # augmente si depasse cible
 
         vitesse_base = self.VITESSE_TICKS
 
