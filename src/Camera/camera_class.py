@@ -8,7 +8,7 @@ import cv2.aruco as aruco
 CAMERA_NUM = 0
 
 MARKER_SIZE_MIN = 2
-MARKER_SIZE_MAX = 5
+MARKER_SIZE_MAX = 10
 FOCAL = 1237
 CX0=370  #abscisse au centre de la caméra (potentielement à déterminer plus précisément)
 
@@ -25,6 +25,7 @@ class Camera:
 
         self.dist = 0
         #print('Camera ' + str(name) + ' opened ' + str(self.width)+'x'+str(self.height)+'@'+str(self.fps) )
+        self.angle=0
 
         self.arucoDict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
