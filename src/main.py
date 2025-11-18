@@ -4,7 +4,8 @@ import queue
 import cv2
 
 
-from users.user import WebServer, BotThread
+from manager.bot_manager import BotThread
+from manager.web_manager import WebServer
 from manager.event_manager import EventManager
 from manager.process_manager import ProcessManager
 
