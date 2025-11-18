@@ -1,6 +1,6 @@
 #! /usr/bin/env python3
 
-from controller import *
+from motors.controller import *
 import time
 from math import pi, cos, sin, radians, degrees, copysign
 
@@ -12,7 +12,10 @@ class Deplacements :
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 155.55
     VITESSE_TICKS = 40
 
-    DISTANCE_ENTRE_ROUES = 15 #(cm) A preciser
+    VITESSE_MANUEL_LIN = 20
+    VITESSE_MANUEL_T = 10
+
+    DISTANCE_ENTRE_ROUES = 14.9 #(cm) A preciser
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi # environ 46.9 cm
 
     #Initialisation de la carte moteur
@@ -24,7 +27,13 @@ class Deplacements :
         self.x = 0 #cm
         self.y = 0 #cm
         self.angle=0 #degre
-        self.etat = "NEUTRE" # NEUTRE, AVANCE, TOURNE
+        self.etat = "NEUTRE" # NEUTRE, AVANCE, TOURNE, MANUEL
+
+        #Pour mode manuel
+        self.btn_avance = False
+        self.btn_recule = False
+        self.btn_gauche = False
+        self.btn_droite = False
 
         #objectif d'un deplacement
         self.ticks_gauche = 0
@@ -53,7 +62,7 @@ class Deplacements :
 
     # distance (cm) -> avance en ligne droite
     def avance(self, distance : float) :
-        if self.etat != "NEUTRE" :
+        if self.etat != "NEUTRE" and self.etat != "MANUEL" :
             print("Action 'avance' ignorée (déjà en mouvement)")
             return
         
@@ -70,10 +79,11 @@ class Deplacements :
         self.etat = "AVANCE"
 
         self.debut_mvt(nb_ticks, nb_ticks)
+    
 
     # angle en degre
     def tourne(self, angle : float) :
-        if self.etat != "NEUTRE" :
+        if self.etat != "NEUTRE" and self.etat != "MANUEL":
             print("Action 'tourne' ignorée (déjà en mouvement)")
             return
         
@@ -92,11 +102,58 @@ class Deplacements :
 
         self.debut_mvt(-nb_ticks, nb_ticks)
 
+    #Pour manuel
+    def commande_avance(self, actif: bool):
+        self.btn_avance = actif
+        self._appliquer_commande_manuel()
+
+    def commande_recule(self, actif: bool):
+        self.btn_recule = actif
+        self._appliquer_commande_manuel()
+
+    def commande_gauche(self, actif: bool):
+        self.btn_gauche = actif
+        self._appliquer_commande_manuel()
+
+    def commande_droite(self, actif: bool):
+        self.btn_droite = actif
+        self._appliquer_commande_manuel()
+
+    def _appliquer_commande_manuel(self):
+        if self.etat != "MANUEL":
+            self.etat = "MANUEL"
+        
+        # Si aucun bouton n'est appuyé, on repasse en standby
+        if not any([self.btn_avance, self.btn_recule, self.btn_gauche, self.btn_droite]):
+            self.standby()
+            return
+
+        v_lin = 0
+        if self.btn_avance: v_lin += self.VITESSE_MANUEL_LIN
+        if self.btn_recule: v_lin -= self.VITESSE_MANUEL_LIN
+
+        v_rot = 0
+        if self.btn_gauche: v_rot += self.VITESSE_MANUEL_ROT
+        if self.btn_droite: v_rot -= self.VITESSE_MANUEL_ROT
+
+        # Mix
+        cmd_gauche = v_lin - v_rot
+        cmd_droite = v_lin + v_rot
+        
+        self.vitesse_gauche = int(cmd_gauche)
+        self.vitesse_droite = int(cmd_droite)
+
+        self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
+
 
     #Fin action
     def standby(self):
         self.c.set_motor_speed(0,0)
         self.etat = "NEUTRE"
+        self.btn_avance = False
+        self.btn_recule = False
+        self.btn_gauche = False
+        self.btn_droite = False
         self.ticks_gauche = 0
         self.ticks_droite = 0
         self.ticks_parcourus_gauche = 0
@@ -112,7 +169,7 @@ class Deplacements :
         (nv_g,nv_d) = self.update_deplacement()
 
         #Si on ne bouge pas on ne fait rien tout  adeja ete mis a jour
-        if self.etat == "NEUTRE":
+        if self.etat == "NEUTRE" or self.etat == "MANUEL":
             return
 
         ticks_parcourus_moyen = (abs(self.ticks_parcourus_gauche) + abs(self.ticks_parcourus_droite)) / 2.0
