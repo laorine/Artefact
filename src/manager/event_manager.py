@@ -19,8 +19,10 @@ class EventManager:
 
         match event:
 
-            case "MOTORS":
-                data = motors_action(event)
+            case "MOVE":
+                data = motors_action(event_data)
+                self.data_queue.put("data_move")
+
 
             case "PRINT":
                 print("PRINT")
@@ -45,6 +47,12 @@ class EventManager:
                 print("event non reconnue") 
                 
 
-def motors_action(event):
-        print(event)
+def motors_action(event_data):
+        print(event_data)
+        try:
+            check_procedure()
+
+        except:
+            print("PROBLEMES DE MOTEURS")
+
         return "données à enregistrer"
