@@ -34,8 +34,6 @@ def move_robot (dir):
                 robot.update()
                 last_print_time = run_main_loop(last_print_time)
                 time.sleep(0.01)
-            # Petite pause entre les actions
-            time.sleep(2.0)
             last_print_time = time.time() 
 
         case 'gauche': 
@@ -47,7 +45,6 @@ def move_robot (dir):
                 robot.update()
                 last_print_time = run_main_loop(last_print_time)
                 time.sleep(0.01)
-            time.sleep(2.0)
             last_print_time = time.time() 
 
         case 'droite': 
@@ -59,7 +56,6 @@ def move_robot (dir):
                 robot.update()
                 last_print_time = run_main_loop(last_print_time)
                 time.sleep(0.01)
-            time.sleep(2.0)
             last_print_time = time.time() 
 
         case 'arriere': 
@@ -71,5 +67,4 @@ def move_robot (dir):
                 robot.update()
                 last_print_time = run_main_loop(last_print_time)
                 time.sleep(0.01)
-            time.sleep(2.0)
             last_print_time = time.time()
