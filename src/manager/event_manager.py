@@ -2,7 +2,7 @@
 import time
 
 
-ACTIVE_ROBOT_IMPORT = False
+ACTIVE_ROBOT_IMPORT = True
 
 if ACTIVE_ROBOT_IMPORT:
     from motors.checkwiring import check_procedure
