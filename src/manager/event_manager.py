@@ -25,7 +25,7 @@ class EventManager:
                 self.data_queue.put(data)
 
             case "TURN":
-                data = self.turn(float(event_data))
+                data = self.turn(event_data)
                 self.data_queue.put(data)
 
 
@@ -52,32 +52,25 @@ class EventManager:
 
     def boucle_attente(self):
         """Boucle attente et affichage"""
-        last_print_time = time.time()
-        
         try:
             while self.robot.is_busy():
-                #Mise à jour du PID et de la position
                 self.robot.update()
-                current_time = time.time()
-                """if current_time - last_print_time > 3.0:
-                    pos = self.robot.get_position()
-                    print(f"[Suivi] X={pos[0]:.1f}, Y={pos[1]:.1f}, Angle={pos[2]:.1f}°")
-                    last_print_time = current_time"""
-                
                 time.sleep(0.01)
                 
         except Exception as e:
-            print(f"ERREUR PENDANT LE MOUVEMENT : {e}")
+            print(f"CRASH PENDANT LE MOUVEMENT : {e}")
+            traceback.print_exc()
             self.robot.standby()
+                
                 
 
     def move(self,event_data):
         print(event_data)
 
-        dist = event_data   #pour les tests 
         try:
+            dist = float(event_data)
 
-            self.robot.avance(float(dist))
+            self.robot.avance(dist)
     
             self.boucle_attente()
 
@@ -91,10 +84,8 @@ class EventManager:
     def turn(self,event_data):
         print(event_data)
 
-
-        deg = event_data   #pour les tests 
-
         try:
+            deg = float(event_data)
 
             self.robot.tourne(deg)
                 
@@ -105,4 +96,4 @@ class EventManager:
             print(f"ERREUR INITIALISATION TURN : {e}")
             traceback.print_exc()
 
-        return "data_move"
+        return "data_turn"

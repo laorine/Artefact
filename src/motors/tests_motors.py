@@ -1,6 +1,6 @@
 #! /usr/bin/env python3
 
-from motors.deplacements import *
+from deplacements import *
 import time
 from math import pi
 
