@@ -20,12 +20,13 @@ class EventManager:
             self.robot_lock = Lock()
 
     def run_action(self):
-        try:
-            while self.robot.is_busy():
+        with self.robot_lock:
+            try:
+                while self.robot.is_busy():
                     self.robot.update()
                     time.sleep(0.01)
-        except Exception as e:
-            print("ERREUR de moteur",e)
+            except Exception as e:
+                print("ERREUR de moteur",e)
 
 
     def run(self):
