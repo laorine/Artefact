@@ -25,16 +25,21 @@ class EventManager:
             case "PRINT":
                 print("PRINT")
                 print(event_data["value"])
+                self.data_queue.put("data_print")
+
 
             case "SWITCH_USER":
                 print("SWITCH_USER")
-                check_procedure()
-                self.global_infos.is_web_controled = not self.global_infos.is_web_controled
+                #check_procedure()
+                self.global_infos.switch_web_controled()
 
+                self.data_queue.put("data_switch")
 
             case "STOP":
                 print("STOP")
-                self.global_infos.is_running = False
+                self.global_infos.set_is_running(False)
+                self.data_queue.put("data_stop")
+
 
             case _ : 
                 print("event non reconnue") 

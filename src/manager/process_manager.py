@@ -1,17 +1,33 @@
-import queue
 
-class ProcessManager:
-    def __init__(self,shared_view,data_queue):
+
+import threading
+import queue
+import time
+
+class ProcessManager(threading.Thread):
+    def __init__(self,global_infos, shared_view,data_queue,frame_queue,infos_queue,stop_event):
+        super().__init__()
         self.data_queue = data_queue
+        self.frame_queue = frame_queue
+        self.infos_queue = infos_queue
+
+        self.stop_event = stop_event
+
+        self.global_infos = global_infos
         self.shared_view = shared_view
 
 
 
     def run(self):
+        while not self.stop_event.is_set():
+            #print("process in process")
+            #time.sleep(0.5)
 
-        try:
+            try:
+                data = self.data_queue.get_nowait()
+                print(data)
 
-            data = self.data_queue.get_nowait()
-            print(data)
-        except queue.Empty:
-            pass
+                #print(self.global_infos.get_nb_events())
+                self.global_infos.set_nb_events(self.global_infos.get_nb_events() -1)
+            except queue.Empty:
+                pass

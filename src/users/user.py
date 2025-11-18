@@ -12,7 +12,7 @@ class User:
         self.events.append((self.name,event,data))
     
     def send_events(self): 
-        print("event sent by "+ self.name)
+        #print("event sent by "+ self.name , self.events)
         events = self.events
         self.events = []    # réinitialisation de la liste (à voir si saugarde) 
         return events
@@ -22,10 +22,20 @@ class BotUser(User):
 
     def __init__(self, view):
         super().__init__("bot", view)
+
+        self.nb = 0
     
     def think(self):
-        print("bot is thinking")
-        time.sleep(3)
+        #print("bot is thinking")
+        time.sleep(1)
+        if self.nb == 5:
+             self.add_event("SWITCH_USER",None)
+             self.nb = 0
+        else:
+            self.add_event("PRINT",{"value":self.nb})
+            self.nb +=1
+
+        
 
 
 class BotThread(threading.Thread): 
@@ -41,16 +51,16 @@ class BotThread(threading.Thread):
 
     def run(self):
         while not self.stop_event.is_set():
+            #print(self.global_infos.get_nb_events())
 
             # gérer les erreurs d'event ici ?
 
-            if self.global_infos.nb_events == 0 and not self.global_infos.is_web_controled:
-                time.sleep(1)
-                print("user "+self.user.name +"is thinking")
+            if self.global_infos.get_nb_events() == 0 and not self.global_infos.get_is_web_controled():
+                #print("user "+self.user.name +"is thinking")
                 self.user.think()
                 events = self.user.send_events()
                 
-                self.global_infos.nb_events = len(events)
+                self.global_infos.set_nb_events(len(events))
                 for event in events:
                     self.event_queue.put(event) # Publication des events
 
@@ -102,14 +112,15 @@ class WebServer(threading.Thread):
         print("fin web")
 
     def do(self,fonction,*args,**kwargs):      # Attention ICI (Est ce bien fait ?)
-        if self.global_infos.nb_events == 0 and self.global_infos.is_web_controled:
+        #if self.global_infos.get_nb_events() == 0 : #and self.global_infos.get_is_web_controled(): # On laisse la web faire ce qu'il veut 
 
             fonction(*args,**kwargs)
 
             events = self.user.send_events()
 
-            self.global_infos.nb_events = len(events)
+            self.global_infos.set_nb_events(len(events))
             for event in events:
+                print("push event", event)
                 self.event_queue.put(event) # Publication des events
 
 
@@ -123,7 +134,7 @@ class WebServer(threading.Thread):
         @self.app.route('/login', methods=['GET', 'POST'])
         def login():
             if request.method == 'POST':
-                if request.form['password'] == WebServer.PASSWORD:
+                if request.form['password'] == self.PASSWORD:
                     session['authentifie'] = True
                     return redirect(url_for('index'))
                 return render_template('login.html', erreur="Mot de passe incorrect")
@@ -165,7 +176,7 @@ class WebServer(threading.Thread):
         # retour de position 
         @self.app.route('/position')
         def position():
-            return jsonify({"user":self.global_infos.is_web_controled})
+            return jsonify({"user":self.global_infos.get_is_web_controled()})
 
 
 

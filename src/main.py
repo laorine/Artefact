@@ -4,8 +4,10 @@ import queue
 import cv2
 
 
-from manager.main_manager import *
-from manager.process_manager import *
+from users.user import WebServer, BotThread
+from manager.event_manager import EventManager
+from manager.process_manager import ProcessManager
+
 
 
 # A mettre ailleurs plus tard
@@ -44,6 +46,65 @@ class TelemetryCaptureThread(threading.Thread):
             #self.frame_queue.put(data)
 
 
+INIT_WEB = True
+
+class GlobalInfos:
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.is_running = True
+        self.is_web_controled = INIT_WEB
+        self.nb_events = 0
+
+    def set_nb_events(self, value):
+        with self.lock:
+            self.nb_events = value
+
+
+    def get_is_running(self):
+        with self.lock:
+            return self.is_running
+        
+    def set_is_running(self,bool):
+        with self.lock:
+            self.is_running = bool
+
+    def get_nb_events(self):
+        with self.lock:
+            return self.nb_events
+        
+    def get_is_web_controled(self):
+        with self.lock:
+            return self.is_web_controled
+        
+    def switch_web_controled(self):
+        with self.lock:
+            self.is_web_controled = not self.is_web_controled
+
+
+
+# Ce que le USER connait
+class SharedView:
+    def __init__(self):
+        self.x = 0
+        self.y = 0
+        self.angle = 0
+
+    def fupdate(self,f):
+            x, y, angle = f(self.x,self.y,self.angle)
+            self.x = x
+            self.y = y
+            self.angle = angle
+
+    
+    def update(self, x, y, angle):
+            self.x = x
+            self.y = y
+            self.angle = angle
+    
+    def get(self):
+        return self.x, self.y, self.angle
+
+
 def queue_empty(queue):
     """Vide les queues pour éviter les blocages"""
     while not queue.empty():
@@ -55,23 +116,39 @@ def queue_empty(queue):
 def main():
 
     # Configuration des threads
+    event_queue = queue.Queue(maxsize=5)  # size min > 2
+    data_queue = queue.Queue(maxsize=5) # max size
     frame_queue = queue.Queue(maxsize=1)
     infos_queue = queue.Queue(maxsize=5)
 
     stop_event = threading.Event()
 
+    global_infos = GlobalInfos()
+    shared_view = SharedView()
 
+
+    bot_manager = BotThread(global_infos, shared_view, event_queue, stop_event)
+    web_manager = WebServer(global_infos, shared_view, event_queue)
+
+    event_manager = EventManager(global_infos,event_queue,data_queue)
+
+    process_manager = ProcessManager(global_infos, shared_view, data_queue,frame_queue,infos_queue,stop_event)
     camera_thread = CameraCaptureThread(frame_queue, stop_event)
     telemetry_thread = TelemetryCaptureThread(infos_queue, stop_event)
     
+    bot_manager.start()
+    web_manager.start()
+
+    process_manager.start()
     camera_thread.start()
     telemetry_thread.start()
 
-    manager = Manager()
+    
 
     try:
-        manager.run()
-        
+        while global_infos.get_is_running():
+            event_manager.run()
+
     except KeyboardInterrupt:
         print("Arrêt demandé")
 
@@ -81,6 +158,8 @@ def main():
 
     
     # On vide toutes les queues pour éviter les problèmes
+    queue_empty(event_queue)
+    queue_empty(data_queue)
     queue_empty(frame_queue)
     queue_empty(infos_queue)
     print("queue empty")
