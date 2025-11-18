@@ -5,12 +5,14 @@ import cv2.aruco as aruco
 # Gestion de la caméra
 
 
-CAMERA_NUM = 0
+CAMERA_NUM = 1
 
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 10
 FOCAL = 1237
 CX0=370  #abscisse au centre de la caméra (potentielement à déterminer plus précisément)
+
+
 
 class Camera:
 
@@ -19,7 +21,7 @@ class Camera:
         self.active = False
         self.last_frame = []
         self.camera = cv2.VideoCapture(name)
-        self.width = self.camera.get(cv2.CAP_PROP_FRAME_WIDTH)
+        self.width = self.camera.get(cv2.CAP_PROP_FRAME_WIDTH)   #normalement width/2 ~ CX0
         self.height = self.camera.get(cv2.CAP_PROP_FRAME_HEIGHT)
         self.fps = self.camera.get(cv2.CAP_PROP_FPS)
 
@@ -29,6 +31,13 @@ class Camera:
 
         self.arucoDict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
+         
+       
+
+        camMatrix=np.array([[FOCAL,0,self.width/2],[0,FOCAL,self.height/2],[0,0,1]])
+        distCoeffs=np.zeros(5)
+
+        
 
         
 
@@ -67,6 +76,16 @@ class Camera:
                     ms = MARKER_SIZE_MAX
                 else:
                     ms = MARKER_SIZE_MIN
+            
+            rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, ms*(10^(-2)),camMatrix,distCoeffs)
+            for rvec, tvec in zip(rvecs,tvecs):
+                rvec=rvec.reshape(3)
+                tvec=tvec.reshape(3)
+
+                R,_=cv2.Rodrigues(rvec)
+                cam_pos=-R.T @ tvec
+
+                print("X=",cam_pos[0])
                 
         for corner in corners:
             c = corner[0]
@@ -80,9 +99,9 @@ class Camera:
             #print(cx)  
             #print(cy)
 
-            a=cx-CX0
-            self.angle = numpy.arcsin(a/FOCAL)
-            print(self.angle)
+            #a=cx-CX0
+            #self.angle = numpy.arcsin(a/FOCAL)
+            #print(self.angle)
                 
         if not RET:
             self.last_frame = []
