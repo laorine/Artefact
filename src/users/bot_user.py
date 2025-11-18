@@ -13,9 +13,9 @@ class BotUser(User):
     
     def think(self):
 
-        for _ in range(4):
-            self.add_event("MOVE",30)
-            self.add_event("TURN",90)
+        for _ in range(2):
+            self.add_event("MOVE",15)
+            self.add_event("TURN",45)
         self.add_event("SWITCH_USER",None)
         
             

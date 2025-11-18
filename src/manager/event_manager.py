@@ -2,14 +2,10 @@
 import time
 
 
-ACTIVE_ROBOT_IMPORT = True
+ACTIVE_ROBOT_IMPORT = False
 
 if ACTIVE_ROBOT_IMPORT:
-    from motors.checkwiring import check_procedure
     from motors.deplacements import Deplacements
-    from motors.tests_motors import run_main_loop
-
-
 
 
 class EventManager:
@@ -20,6 +16,14 @@ class EventManager:
 
         if ACTIVE_ROBOT_IMPORT:
             self.robot = Deplacements()
+
+    def run_action(self):
+        try:
+            while self.robot.is_busy():
+                    self.robot.update()
+                    time.sleep(0.01)
+        except Exception as e:
+            print("ERREUR de moteur",e)
 
 
     def run(self):
@@ -60,20 +64,15 @@ class EventManager:
                 
 
     def move(self,event_data):
-        print(event_data)
-        time.sleep(1)
-
+        print("EVENT MANAGER : MOVE ",event_data)
 
         dist = event_data   #pour les tests 
         try:
 
             self.robot.avance(dist)
+            self.run_action()
     
-            while self.robot.is_busy():
-                self.robot.update()
-                last_print_time = run_main_loop(last_print_time)
-                time.sleep(0.01)
-            #check_procedure()
+            
         except:
 
             print("PROBLEMES DE MOTEURS")
@@ -81,21 +80,17 @@ class EventManager:
         return "data_move"
     
     def turn(self,event_data):
-        print(event_data)
-        time.sleep(1)
+        print("EVENT MANAGER : TURN",event_data)
 
         deg = event_data   #pour les tests 
         try:
 
             self.robot.tourne(deg)
                 
-            while self.robot.is_busy():
-                self.robot.update()
-                last_print_time = run_main_loop(last_print_time)
-                time.sleep(0.01)
+            self.run_action()
 
         except:
 
             print("PROBLEMES DE MOTEURS")
 
-        return "data_move"
+        return "data_turn"
