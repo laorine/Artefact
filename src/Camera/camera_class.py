@@ -6,7 +6,7 @@ import cv2.aruco as aruco
 
 
 CAMERA_NUM = 0
-global ID=None
+global ID=[]
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 10
 FOCAL = 1237
