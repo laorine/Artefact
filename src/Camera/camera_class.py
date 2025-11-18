@@ -129,7 +129,7 @@ class Camera:
             #print(self.dist)
 
             #permet de trouver l'abscisse au centre
-            #print(cx)  
+            print("cx=",cx)  
             #print(cy)
 
             a=cx-CX0
