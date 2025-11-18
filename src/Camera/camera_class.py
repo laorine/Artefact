@@ -34,8 +34,8 @@ class Camera:
          
        
 
-        camMatrix=np.array([[FOCAL,0,self.width/2],[0,FOCAL,self.height/2],[0,0,1]])
-        distCoeffs=np.zeros(5)
+        self.camMatrix=np.array([[FOCAL,0,self.width/2],[0,FOCAL,self.height/2],[0,0,1]])
+        self.distCoeffs=np.zeros(5)
 
         
 
@@ -77,7 +77,7 @@ class Camera:
                 else:
                     ms = MARKER_SIZE_MIN
             
-            rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, ms*(10^(-2)),camMatrix,distCoeffs)
+            rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, ms*(10^(-2)),self.camMatrix,self.distCoeffs)
             for rvec, tvec in zip(rvecs,tvecs):
                 rvec=rvec.reshape(3)
                 tvec=tvec.reshape(3)
