@@ -128,9 +128,9 @@ class Deplacements :
         Kp = 0.5 
         correction = int(erreur_sync * Kp)
 
-        VITESSE_MIN = 15 # augmente si n'atteint pas cible
+        VITESSE_MIN = 20 # augmente si n'atteint pas cible
 
-        SEUIL_FREINAGE = 2000 # augmente si depasse cible
+        SEUIL_FREINAGE = 3000 # augmente si depasse cible
 
         vitesse_base = self.VITESSE_TICKS
 
