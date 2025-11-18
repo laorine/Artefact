@@ -12,7 +12,7 @@ class Deplacements :
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 155.55
     VITESSE_TICKS = 40
 
-    DISTANCE_ENTRE_ROUES = 15.5 #(cm) A preciser
+    DISTANCE_ENTRE_ROUES = 15.7 #(cm) A preciser
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi # environ 46.9 cm
 
     #Initialisation de la carte moteur
@@ -130,7 +130,7 @@ class Deplacements :
 
         VITESSE_MIN = 10 # augmente si n'atteint pas cible
 
-        SEUIL_FREINAGE = 4000 # augmente si depasse cible
+        SEUIL_FREINAGE = 4500 # augmente si depasse cible
 
         vitesse_base = self.VITESSE_TICKS
 
