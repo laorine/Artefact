@@ -6,7 +6,7 @@ from math import pi, cos, sin, radians, degrees, copysign
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 3623 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3850)
+    NB_TICKS_PAR_TOUR = 2684 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3850)
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi # environ 19.8 cm
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 155.55
@@ -152,10 +152,6 @@ class Deplacements :
         self.vitesse_droite = int(copysign(val_d, self.ticks_droite))
         self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
 
-        #if (ticks_moyen - ticks_parcourus_moyen) < 5000  and abs(self.vitesse_droite) == self.VITESSE_TICKS:
-            #self.vitesse_gauche = int((self.vitesse_gauche *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
-            #self.vitesse_droite = int((self.vitesse_droite *10)/ self.VITESSE_TICKS) # on garde le signe et on met a 10
-            #self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
 
         if ticks_parcourus_moyen >= ticks_moyen:
             print(f"Action '{self.etat}' terminée.")
