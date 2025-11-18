@@ -6,7 +6,7 @@ import cv2.aruco as aruco
 
 
 CAMERA_NUM = 0
-
+global ID=None
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 10
 FOCAL = 1237
@@ -68,6 +68,7 @@ class Camera:
                 #cv2.circle(frame, (cx, cy), 5, (0, 255, 0), -1)
                 #cv2.putText(frame, f"ID {ids[i][0]}", (cx + 10, cy),
                 #           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
+            ID=ids
         print(ids)
 
         if ids is not None:
@@ -87,6 +88,9 @@ class Camera:
                     cam_pos=-R.T @ tvec
 
                     print("X=",cam_pos[0])
+                    print("Y (sans doute hauteur)=",cam_pos[1])
+                    print("Z=",cam_pos[2])
+
                 
         for k in range (0,len(corners)):
             c = corners[k][0]
