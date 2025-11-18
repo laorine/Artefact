@@ -76,7 +76,8 @@ class Camera:
                     ms = MARKER_SIZE_MAX
                 else:
                     ms = MARKER_SIZE_MIN
-            print(ms*(10^(-2)))
+            print(ms)
+            print(10^(-2))
             rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, ms*(10^(-2)),self.camMatrix,self.distCoeffs)
             for rvec, tvec in zip(rvecs,tvecs):
                 rvec=rvec.reshape(3)
