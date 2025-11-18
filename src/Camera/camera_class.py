@@ -71,29 +71,29 @@ class Camera:
         print(ids)
 
         if ids is not None:
-            for id in ids:
-                if id[0] in [1,2,3,4]:
-                    ms = MARKER_SIZE_MAX
+            mss=np.zeros(len(ids))
+            for i in range (0,len(ids)):
+                if ids[i][0] in [1,2,3,4]:
+                    mss[i] = MARKER_SIZE_MAX
                 else:
-                    ms = MARKER_SIZE_MIN
-            print(ms)
-            print(10**(-2))
-            rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, ms*(10**(-2)),self.camMatrix,self.distCoeffs)
-            for rvec, tvec in zip(rvecs,tvecs):
-                rvec=rvec.reshape(3)
-                tvec=tvec.reshape(3)
+                    mss[i] = MARKER_SIZE_MIN
 
-                R,_=cv2.Rodrigues(rvec)
-                cam_pos=-R.T @ tvec
+                rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, mss[i],self.camMatrix,self.distCoeffs)
+                for rvec, tvec in zip(rvecs,tvecs):
+                    rvec=rvec.reshape(3)
+                    tvec=tvec.reshape(3)
 
-                print("X=",cam_pos[0])
+                    R,_=cv2.Rodrigues(rvec)
+                    cam_pos=-R.T @ tvec
+
+                    print("X=",cam_pos[0])
                 
-        for corner in corners:
-            c = corner[0]
+        for k in range (0,len(corners)):
+            c = corners[k][0]
             cx = int((c[0][0] + c[2][0]) / 2.0)
             cy = int((c[0][1] + c[2][1]) / 2.0)
             p = np.linalg.norm(c[1] - c[2])
-            self.dist = (ms*FOCAL)/p
+            self.dist = (ms[k]*FOCAL)/p
             print(self.dist)
 
             #permet de trouver l'abscisse au centre
