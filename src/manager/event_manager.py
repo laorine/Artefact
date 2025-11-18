@@ -1,9 +1,13 @@
 
 import time
 
-from motors.checkwiring import check_procedure
-from motors.deplacements import Deplacements
-from motors.tests_motors import run_main_loop
+
+ACTIVE_ROBOT_IMPORT = False
+
+if ACTIVE_ROBOT_IMPORT:
+    from motors.checkwiring import check_procedure
+    from motors.deplacements import Deplacements
+    from motors.tests_motors import run_main_loop
 
 
 
@@ -14,7 +18,8 @@ class EventManager:
         self.event_queue = event_queue
         self.data_queue = data_queue
 
-        self.robot = Deplacements()
+        if ACTIVE_ROBOT_IMPORT:
+            self.robot = Deplacements()
 
 
     def run(self):
@@ -56,6 +61,8 @@ class EventManager:
 
     def move(self,event_data):
         print(event_data)
+        time.sleep(1)
+
 
         dist = event_data   #pour les tests 
         try:
@@ -75,6 +82,7 @@ class EventManager:
     
     def turn(self,event_data):
         print(event_data)
+        time.sleep(1)
 
         deg = event_data   #pour les tests 
         try:
