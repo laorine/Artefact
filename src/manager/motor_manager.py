@@ -42,7 +42,7 @@ class MotorThread(threading.Thread):
         self.local_ticks_gauche = 0
         self.local_ticks_droit = 0
 
-        self.c.set_motor_shutdown_timeout(1)
+        self.c.set_motor_shutdown_timeout(0.5)
 
 
     def run(self):
@@ -52,7 +52,7 @@ class MotorThread(threading.Thread):
             vitesse_gauche, vitesse_droite = self.data_motors.get_vitesse()
             print("vitesse gauche",vitesse_gauche,"vitesse droite",vitesse_droite)
 
-            self.c.set_motor_speed(vitesse_gauche, vitesse_droite)
+            self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
 
             if vitesse_gauche != 0 and vitesse_droite != 0:
 
@@ -72,7 +72,7 @@ class MotorThread(threading.Thread):
                 self.local_ticks_gauche = 0
                 self.local_ticks_droit = 0
                 self.c.get_relative_encoder_ticks(self.rel)
-                self.c.set_motor_shutdown_timeout(1)
+                self.c.set_motor_shutdown_timeout(0.5)
 
 
 
