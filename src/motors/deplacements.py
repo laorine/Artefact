@@ -126,7 +126,7 @@ class Deplacements :
         # Si ton robot oscille gauche/droite, baisse à 0.2
         # S'il ne se corrige pas assez vite, monte à 0.8
         Kp = 0.5 
-        correction = int(erreur_sync * Kp)
+        #correction = int(erreur_sync * Kp)
 
         VITESSE_MIN = 15 # augmente si n'atteint pas cible
 
@@ -141,20 +141,20 @@ class Deplacements :
             
         print("vitesse base",vitesse_base)
 
-        val_g = vitesse_base - correction
-        val_d = vitesse_base + correction
-
-        print("val g",val_g)
-        print("val d",val_d)
+       # val_g = vitesse_base - correction
+       # val_d = vitesse_base + correction
+        
+       # print("val g",val_g)
+        #print("val d",val_d)
 
         
         # On s'assure que la vitesse ne tombe pas sous 0 à cause d'une trop grosse correction
-        val_g = max(0, val_g)
-        val_d = max(0, val_d)
+        #val_g = max(0, val_g)
+        #val_d = max(0, val_d)
 
         #on garde le signe
-        self.vitesse_gauche = int(copysign(val_g, self.ticks_gauche))
-        self.vitesse_droite = int(copysign(val_d, self.ticks_droite))
+        self.vitesse_gauche = int(copysign(vitesse_base, self.ticks_gauche))
+        self.vitesse_droite = int(copysign(vitesse_base, self.ticks_droite))
 
         print("vitesse droite",self.vitesse_droite)
         print("vitesse gauche",self.vitesse_gauche)
