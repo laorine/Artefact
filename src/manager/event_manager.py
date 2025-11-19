@@ -24,6 +24,8 @@ class EventManager:
             while self.robot.is_busy():
                     self.robot.update()
                     time.sleep(0.01)
+            time.sleep(1)
+
         except Exception as e:
             print("ERREUR de moteur",e)
 
@@ -33,7 +35,6 @@ class EventManager:
     def run(self):
 
         name, event, event_data = self.event_queue.get()
-        time.sleep(1)
 
         match event:
 
