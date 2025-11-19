@@ -45,7 +45,7 @@
         color: white;
         border: none;
         border-radius: 8px;
-        background-color: red;
+        background-color: green;
         cursor: pointer;
         transition: background-color 0.2s, transform 0.1s;
       }
@@ -247,7 +247,7 @@
           </button>
           <div></div>
         </div>
-        <button id="toggleBtn">OFF</button>
+        <button id="toggleBtn">ON</button>
       </div>
 
       <div class="bloc" id="bloc3">
@@ -332,7 +332,7 @@
 
       // Bouton ON_OFF
       const btn = document.getElementById("toggleBtn");
-      let isOn = false;
+      let isOn = true;
 
       btn.addEventListener("click", () => {
         isOn = !isOn;
