@@ -51,8 +51,8 @@ class EventManager:
                 self.data_queue.put("data_stop")
 
             case "TEST":
-                    print(">> BOUTON TEST RECU")
-                    self.deplacements.avance(10)
+                    print("BOUTON TEST RECU")
+                    self.deplacements.tourne(20)
                     self.data_queue.put("test_finished")
 
 

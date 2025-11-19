@@ -74,6 +74,7 @@ class MotorThread(threading.Thread):
 
             else:
                 self.c.set_motor_shutdown_timeout(0.1)
+                print("coucou")
                 self.data_motors.set_ticks(self.local_ticks_gauche,self.local_ticks_droit)
                 self.local_ticks_gauche = 0
                 self.local_ticks_droit = 0
