@@ -118,7 +118,7 @@ class Deplacements :
         ticks_parcourus_moyen = (abs(self.ticks_parcourus_gauche) + abs(self.ticks_parcourus_droite)) / 2.0
         ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
         ticks_restants = ticks_moyen - ticks_parcourus_moyen
-        """
+        
         # Si erreur_sync > 0 la gauche est en avance
         erreur_sync = abs(self.ticks_parcourus_gauche) - abs(self.ticks_parcourus_droite)
 
@@ -157,7 +157,7 @@ class Deplacements :
         self.vitesse_droite = int(copysign(val_d, self.ticks_droite))
 
         print("vitesse droite",self.vitesse_droite)
-        print("vitesse gauche",self.vitesse_gauche)"""
+        print("vitesse gauche",self.vitesse_gauche)
         #self.vitesse_gauche = int(copysign(self.VITESSE_TICKS, self.ticks_gauche))
         #self.vitesse_droite = int(copysign(self.VITESSE_TICKS, self.ticks_droite))
 
