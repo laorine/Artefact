@@ -215,19 +215,35 @@
         <div id="controls">
           <div></div>
           <button id="up">
-            <img src="/" alt="Avant" width="40" />
+            <img
+              src="{{ url_for('static', filename='arrows/up-arrow.png') }}"
+              alt="Avant"
+              width="40"
+            />
           </button>
           <div></div>
           <button id="left">
-            <img src="arrows/left-arrow.png" alt="Gauche" width="40" />
+            <img
+              src="{{ url_for('static', filename='arrows/left-arrow.png') }}"
+              alt="Gauche"
+              width="40"
+            />
           </button>
           <button id="stop">STOP</button>
           <button id="right">
-            <img src="arrows/right-arrow.png" alt="Droite" width="40" />
+            <img
+              src="{{ url_for('static', filename='arrows/right-arrow.png') }}"
+              alt="Droite"
+              width="40"
+            />
           </button>
           <div></div>
           <button id="down">
-            <img src="arrows/down-arrow.png" alt="Arrière" width="40" />
+            <img
+              src="{{ url_for('static', filename='arrows/down-arrow.png') }}"
+              alt="Arrière"
+              width="40"
+            />
           </button>
           <div></div>
         </div>
