@@ -133,6 +133,7 @@ class Deplacements :
         SEUIL_FREINAGE = 2500 # augmente si depasse cible
 
         vitesse_base = self.VITESSE_TICKS
+        print(vitesse_base)
 
         if ticks_restants < SEUIL_FREINAGE:
             # On ralentit progressivement
@@ -142,6 +143,10 @@ class Deplacements :
 
         val_g = vitesse_base - correction
         val_d = vitesse_base + correction
+
+        print(val_g)
+        print(val_d)
+
         
         # On s'assure que la vitesse ne tombe pas sous 0 à cause d'une trop grosse correction
         val_g = max(0, val_g)
@@ -150,6 +155,10 @@ class Deplacements :
         #on garde le signe
         self.vitesse_gauche = int(copysign(val_g, self.ticks_gauche))
         self.vitesse_droite = int(copysign(val_d, self.ticks_droite))
+
+        print(self.vitesse_droite)
+        print(self.vitesse_gauche)
+
         self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
 
 
