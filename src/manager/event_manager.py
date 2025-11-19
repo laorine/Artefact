@@ -59,7 +59,7 @@ class EventManager:
         try:
             if is_active:
                 print("set vitesse avance ")    
-                self.data_motors.set_vitesse(40,40)
+                self.data_motors.set_vitesse(10,10)
             else:
                 print("set vitesse stop")    
                 self.data_motors.set_vitesse(0,0)
