@@ -55,7 +55,7 @@ class MotorThread(threading.Thread):
 
                 # code des motors à mettre
 
-                self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
+                self.c.set_motor_speed(vitesse_gauche, vitesse_droite)
 
 
                 # ticks provenant des roue 
