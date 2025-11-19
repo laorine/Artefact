@@ -67,12 +67,12 @@ class MotorThread(threading.Thread):
                 self.local_ticks_droit += ticks_droite
 
             else:
-
+                self.c.set_motor_shutdown_timeout(0.5)
                 self.data_motors.set_ticks(self.local_ticks_gauche,self.local_ticks_droit)
                 self.local_ticks_gauche = 0
                 self.local_ticks_droit = 0
                 self.c.get_relative_encoder_ticks(self.rel)
-                self.c.set_motor_shutdown_timeout(0.9)
+                
 
 
 
