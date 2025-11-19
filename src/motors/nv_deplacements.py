@@ -28,7 +28,9 @@ class Deplacements:
     def avance(self, distance_cm):
         ticks_cible = abs(self.distance_to_ticks(distance_cm))
         sens = 1 if distance_cm >= 0 else -1
-        start_g, start_d = self.md.get_ticks()
+        self.md.set_ticks(0, 0)
+        time.sleep(0.1) 
+        start_g, start_d = 0, 0
         
         print(f"TEST AVANCE DE {distance_cm}cm ({ticks_cible} ticks)")
 
@@ -55,7 +57,9 @@ class Deplacements:
 
     def tourne(self, angle):
         ticks_cible = abs(self.angle_to_ticks(angle))
-        start_g, start_d = self.md.get_ticks()
+        self.md.set_ticks(0, 0)
+        time.sleep(0.1) 
+        start_g, start_d = 0, 0
         
         print(f"TEST ANGLE DE {angle}cm ({ticks_cible} ticks)")
 
