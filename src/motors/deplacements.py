@@ -158,8 +158,8 @@ class Deplacements :
 
         print("vitesse droite",self.vitesse_droite)
         print("vitesse gauche",self.vitesse_gauche)"""
-        self.vitesse_gauche = int(copysign(self.VITESSE_TICKS, self.ticks_gauche))
-        self.vitesse_droite = int(copysign(self.VITESSE_TICKS, self.ticks_droite))
+        #self.vitesse_gauche = int(copysign(self.VITESSE_TICKS, self.ticks_gauche))
+        #self.vitesse_droite = int(copysign(self.VITESSE_TICKS, self.ticks_droite))
 
 
         self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
