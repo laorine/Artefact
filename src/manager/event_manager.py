@@ -14,7 +14,6 @@ class EventManager:
         self.event_queue = event_queue
         self.data_queue = data_queue
 
-        self.motor_thread = threading.Thread(target=self.run_action)
 
         if ACTIVE_ROBOT_IMPORT:
             self.robot = Deplacements()
@@ -78,8 +77,10 @@ class EventManager:
 
             print("appel du thread move")
 
-            self.motor_thread.start()
-            self.motor_thread.join()
+            thread = threading.Thread(target=self.run_action)
+
+            thread.start()
+            thread.join()
             #self.run_action()
     
             
@@ -99,9 +100,9 @@ class EventManager:
 
             print("appel du thread turn")
 
-
-            self.motor_thread.start()
-            self.motor_thread.join()
+            thread = threading.Thread(target=self.run_action)
+            thread.start()
+            thread.join()
 
                 
             #self.run_action()
