@@ -11,27 +11,6 @@ from manager.process_manager import ProcessManager
 
 
 
-# A mettre ailleurs plus tard
-class CameraCaptureThread(threading.Thread):
-    def __init__(self, frame_queue, stop_event):
-        super().__init__()
-        self.frame_queue = frame_queue
-        self.stop_event = stop_event
-        self.cap = cv2.VideoCapture(0)
-
-    def run(self):
-        while not self.stop_event.is_set():
-            ret, frame = self.cap.read()
-            if not ret:
-                continue
-            # Vider la queue pour ne garder que la frame la plus récente
-            while not self.frame_queue.empty():
-                try:
-                    self.frame_queue.get_nowait()
-                except queue.Empty:
-                    break
-            self.frame_queue.put(frame)
-        self.cap.release()
 
 # A mettre ailleurs plus tard
 class TelemetryCaptureThread(threading.Thread):
@@ -134,14 +113,12 @@ def main():
     event_manager = EventManager(global_infos,event_queue,data_queue)
 
     process_manager = ProcessManager(global_infos, shared_view, data_queue,frame_queue,infos_queue,stop_event)
-    camera_thread = CameraCaptureThread(frame_queue, stop_event)
     telemetry_thread = TelemetryCaptureThread(infos_queue, stop_event)
     
     bot_manager.start()
     web_manager.start()
 
     process_manager.start()
-    camera_thread.start()
     telemetry_thread.start()
 
     
@@ -166,8 +143,6 @@ def main():
     print("queue empty")
 
 
-    camera_thread.join()
-    print("join camera")
 
     telemetry_thread.join()
     print("join telemetry")

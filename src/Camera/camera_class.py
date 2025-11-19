@@ -2,18 +2,19 @@ import numpy as np
 import cv2
 import cv2.aruco as aruco
 
+import threading
+import queue
+
+
 # Gestion de la caméra
 
 
 CAMERA_NUM = 0
-ID=[]
-DIST=[]
-ANGLE1=[]
-ANGLE2=[]
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 10
 FOCAL = 1237
 CX0=370  #abscisse au centre de la caméra (potentielement à déterminer plus précisément)
+
 
 
 
@@ -56,10 +57,11 @@ class Camera:
             self.last_frame = []
 
     def grab(self):
-        global ID
-        global DIST
-        global ANGLE1
-        global ANGLE2
+
+
+        DIST = []
+        ANGLE1 = []
+        ANGLE2 = []
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
             RET, frame = self.camera.read()
@@ -73,7 +75,6 @@ class Camera:
                 #cv2.circle(frame, (cx, cy), 5, (0, 255, 0), -1)
                 #cv2.putText(frame, f"ID {ids[i][0]}", (cx + 10, cy),
                 #           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
-            ID=ids
         print(ids)
 
         if ids is not None:
@@ -152,20 +153,89 @@ class Camera:
         self.last_frame = frame
         return True
 
+
+
+    def detecte(self):
+
+        dist_list = []
+        angle1_list = []
+        angle2_list = []
+        # lire plusieurs fois pour vider le buffer
+        for _ in range(5):  
+            RET, frame = self.camera.read()
+            if frame is None : raise Exception # A voir pour l'exception
+
+
+            #detection des marqueurs pour une image
+            (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, self.arucoDict, parameters=self.arucoParams)
+        
+        if ids is not None:
+            mss=np.zeros(len(ids))
+            for i in range (0,len(ids)):
+                if ids[i][0] in [1,2,3,4]:
+                    mss[i] = MARKER_SIZE_MAX
+                else:
+                    mss[i] = MARKER_SIZE_MIN
+
+                rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, mss[i],self.camMatrix,self.distCoeffs)
+                for rvec, tvec in zip(rvecs,tvecs):
+                    rvec=rvec.reshape(3)
+                    tvec=tvec.reshape(3)
+
+
+                    R,_=cv2.Rodrigues(rvec)
+                    cam_pos=-R.T @ tvec
+                    self.dist = float(np.linalg.norm(tvec))
+                    dist_list.append(self.dist)
+                    print("distance =",self.dist)
+                    
+                    v = cam_pos
+                    norm_v = np.linalg.norm(v)
+
+                    if norm_v > 0:
+                        cos_angle = v[2] / norm_v
+                        cos_angle = np.clip(cos_angle, -1, 1)
+                        angle_rad = np.arccos(cos_angle)
+                        self.angle2 = float(np.degrees(angle_rad))
+                    else:
+                        self.angle2 = 0.0
+                    angle2_list.append(self.angle2)
+                    print("angle compliqué =", self.angle2)
+
+                
+        for k in range (0,len(corners)):
+            c = corners[k][0]
+            cx = int((c[0][0] + c[2][0]) / 2.0)
+            cy = int((c[0][1] + c[2][1]) / 2.0)
+            p = np.linalg.norm(c[1] - c[2])
+
+            a=cx-CX0
+            b=np.arcsin(a/FOCAL)
+            angle1_list.append(self.angle1)
+            self.angle1 = np.degrees(b)
+
+            print("angle facile =",self.angle1)
+                
+
+        self.last_frame = frame
+        return (ids,angle1_list,angle2_list,dist_list)
+
+
     def start(self):
         self.active = True
         while self.active:
-            ok = self.grab()
-            if not ok:
-                print('No frame, aborting')
-                break
+            #ok = self.grab()
+            #if not ok:
+            #    print('No frame, aborting')
+            #    break
+
+            print(self.detecte())
 
             #self.show_frame()  (la cam ne marche pas )
 
             KEY = cv2.waitKey(1)  # wait for key press (ne marche plus si la cam est activé )
             if KEY == ord("q"):
-                self.active = False
-  
+                self.active = False  
 
 
 
