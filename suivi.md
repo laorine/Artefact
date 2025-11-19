@@ -335,7 +335,7 @@ Clément : connexion de la rasberyPi au wifi
 Jeanne : modification des paramètres de la caméra + premiers tests détection balises
 Baptiste : fin schémas découpe
 Laorine :
-Louay :
+Louay : Manipulation des boutons et commandes
 Clément : reflexion sur l'architecture
 
 #### À prévoir pour la prochaine séance
@@ -348,7 +348,7 @@ Clément : reflexion sur l'architecture
 Jeanne : detection balise ok + début de la détermination de la distance (estimation de la focale)
 Baptiste : remédiation des problèmes de découpes
 Laorine : premiers tests de moteurs avec la carte
-Louay :
+Louay : Premiers essaies de communication avec Flask et interface login
 Clément :
 
 
@@ -361,7 +361,7 @@ Clément :
 Jeanne : détermination de la distance ok + détermination de l'angle entre l'axe optique de la caméra et la position du marqueur/balise (angle 1) ok
 Baptiste : 
 Laorine :
-Louay :
+Louay : Mise en place baterrie et schéma de cercle
 Clément :
 
 PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
@@ -375,7 +375,7 @@ PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
 Jeanne : détermination de l'angle entre la normale au marqueur et la position de la caméra (angle 2) ok + tests pour vérifier que toutes les mesures sont ok
 Baptiste : 
 Laorine :
-Louay :
+Louay : Essaies de finalisation de communication de l'interface avec le serveur
 Clément :
 
 **A compléter ...*
