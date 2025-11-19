@@ -365,7 +365,7 @@ Louay :
 Clément :
 
 PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
-![alt text](image.png)
+![alt text](image-1.png)
 
 #### À prévoir pour la prochaine séance
 
