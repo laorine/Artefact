@@ -5,7 +5,7 @@ from controller import Controller
 
 class DeplacementsLocal:
     # --- CONSTANTES ---
-    NB_TICKS_PAR_TOUR = 3500 
+    NB_TICKS_PAR_TOUR = 3800 
     DIAMETRE = 6.3 
     CIRCONFERANCE_ROUE = DIAMETRE * pi 
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
@@ -15,6 +15,10 @@ class DeplacementsLocal:
     
     VITESSE_LIN = 40
     VITESSE_T = 35
+    VITESSE_MIN = 10
+    VITESSE_MAX = 40
+
+    KP = 0.5
 
     def __init__(self):
         self.c = Controller()
@@ -33,14 +37,12 @@ class DeplacementsLocal:
         return self.distance_to_ticks(distance)
     
     def reset_encoders(self):
-        """Remet les compteurs internes à 0 et vide le buffer hardware"""
         self.c.get_relative_encoder_ticks(self.rel)
         self.ticks_g_total = 0
         self.ticks_d_total = 0
         time.sleep(0.1)
 
     def update_encoders(self):
-        """Lit le hardware et met à jour les totaux"""
         dg, dd = self.c.get_relative_encoder_ticks(self.rel)
         self.ticks_g_total += dg
         self.ticks_d_total += dd
@@ -55,9 +57,6 @@ class DeplacementsLocal:
         
         print(f"AVANCE DE {distance_cm}cm ({ticks_cible} ticks)")
 
-        vitesse = self.VITESSE_LIN * sens
-        self.c.set_raw_motor_speed(vitesse, vitesse)
-
         while True:
             curr_g, curr_d = self.update_encoders()
             
@@ -70,6 +69,17 @@ class DeplacementsLocal:
 
             if moyenne >= ticks_cible:
                 break
+
+            erreur = delta_g - delta_d
+
+            correction = erreur * self.KP
+            vg = self.VITESSE_LIN - correction
+            vd = self.VITESSE_LIN + correction
+
+            vg = max(self.VITESSE_MIN, min(vg, self.VITESSE_MAX))
+            vd = max(self.VITESSE_MIN, min(vd, self.VITESSE_MAX))
+
+            self.c.set_raw_motor_speed(int(vg * sens), int(vd * sens))
             
             time.sleep(0.05)
 
