@@ -1,8 +1,11 @@
 
 import time
+import threading
 
-from motors.checkwiring import check_procedure
+ACTIVE_ROBOT_IMPORT = True
 
+if ACTIVE_ROBOT_IMPORT:
+    from motors.deplacements import Deplacements
 
 
 class EventManager:
@@ -12,6 +15,23 @@ class EventManager:
         self.data_queue = data_queue
 
 
+        if ACTIVE_ROBOT_IMPORT:
+            self.robot = Deplacements()
+
+    def run_action(self):
+        print("run action")
+        try:
+            while self.robot.is_busy():
+                    self.robot.update()
+                    time.sleep(0.01)
+            time.sleep(2)
+            print("fin thread")
+
+        except Exception as e:
+            print("ERREUR de moteur",e)
+
+    
+
 
     def run(self):
 
@@ -20,8 +40,12 @@ class EventManager:
         match event:
 
             case "MOVE":
-                data = motors_action(event_data)
-                self.data_queue.put("data_move")
+                data = self.move(event_data)
+                self.data_queue.put(data)
+
+            case "TURN":
+                data = self.turn(event_data)
+                self.data_queue.put(data)
 
 
             case "PRINT":
@@ -32,7 +56,6 @@ class EventManager:
 
             case "SWITCH_USER":
                 print("SWITCH_USER")
-                #check_procedure()
                 self.global_infos.switch_web_controled()
 
                 self.data_queue.put("data_switch")
@@ -47,12 +70,48 @@ class EventManager:
                 print("event non reconnue") 
                 
 
-def motors_action(event_data):
-        print(event_data)
+    def move(self,event_data):
+        print("EVENT MANAGER : MOVE ",event_data)
+
+        dist = event_data   #pour les tests 
         try:
-            check_procedure()
 
-        except:
-            print("PROBLEMES DE MOTEURS")
+            self.robot.avance(dist)
 
-        return "données à enregistrer"
+            print("appel du thread move")
+
+            thread = threading.Thread(target=self.run_action)
+
+            thread.start()
+            thread.join()
+            #self.run_action()
+    
+            
+        except Exception as e :
+
+            print("PROBLEMES DE MOTEURS MOVE",e)
+
+        return "data_move"
+    
+    def turn(self,event_data):
+        print("EVENT MANAGER : TURN",event_data)
+
+        deg = event_data   #pour les tests 
+        try:
+
+            self.robot.tourne(deg)
+
+            print("appel du thread turn")
+
+            thread = threading.Thread(target=self.run_action)
+            thread.start()
+            thread.join()
+
+                
+            #self.run_action()
+
+        except Exception as e:
+
+            print("PROBLEMES DE MOTEURS TURN ", e)
+
+        return "data_turn"

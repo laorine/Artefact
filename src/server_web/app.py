@@ -41,6 +41,9 @@ def create_server(webthread):
         direction = request.form['direction']
         
         # Ici on contrôle le robot
+
+        print("SERVEUR WEB : direction choisi ",direction)
+
         webthread.do(webthread.user.move,direction) 
         
         return 'Commande envoyée : ' + direction

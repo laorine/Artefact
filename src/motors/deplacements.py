@@ -12,7 +12,7 @@ class Deplacements :
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 155.55
     VITESSE_TICKS = 40
 
-    DISTANCE_ENTRE_ROUES = 15.5 #(cm) A preciser
+    DISTANCE_ENTRE_ROUES = 14 #(cm) A preciser
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi # environ 46.9 cm
 
     #Initialisation de la carte moteur
@@ -39,7 +39,7 @@ class Deplacements :
         self.vitesse_gauche = self.VITESSE_TICKS
 
         #On met les moteurs a l'arret au demarrage
-        self.c.set_motor_shutdown_timeout(2)
+        self.c.set_motor_shutdown_timeout(5)
         self.standby()
         print("Moteurs initialisé.")
     
@@ -96,6 +96,7 @@ class Deplacements :
     #Fin action
     def standby(self):
         self.c.set_motor_speed(0,0)
+        self.c.set_motor_shutdown_timeout(1)
         self.etat = "NEUTRE"
         self.ticks_gauche = 0
         self.ticks_droite = 0
@@ -118,7 +119,7 @@ class Deplacements :
         ticks_parcourus_moyen = (abs(self.ticks_parcourus_gauche) + abs(self.ticks_parcourus_droite)) / 2.0
         ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
         ticks_restants = ticks_moyen - ticks_parcourus_moyen
-
+        
         # Si erreur_sync > 0 la gauche est en avance
         erreur_sync = abs(self.ticks_parcourus_gauche) - abs(self.ticks_parcourus_droite)
 
@@ -126,7 +127,7 @@ class Deplacements :
         # Si ton robot oscille gauche/droite, baisse à 0.2
         # S'il ne se corrige pas assez vite, monte à 0.8
         Kp = 0.5 
-        correction = int(erreur_sync * Kp)
+        #correction = int(erreur_sync * Kp)
 
         VITESSE_MIN = 15 # augmente si n'atteint pas cible
 
@@ -139,17 +140,29 @@ class Deplacements :
             ratio = ticks_restants / SEUIL_FREINAGE
             vitesse_base = int(VITESSE_MIN + (self.VITESSE_TICKS - VITESSE_MIN) * ratio)
             
+        print("vitesse base",vitesse_base)
 
-        val_g = vitesse_base - correction
-        val_d = vitesse_base + correction
+       # val_g = vitesse_base - correction
+       # val_d = vitesse_base + correction
+        
+       # print("val g",val_g)
+        #print("val d",val_d)
+
         
         # On s'assure que la vitesse ne tombe pas sous 0 à cause d'une trop grosse correction
-        val_g = max(0, val_g)
-        val_d = max(0, val_d)
+        #val_g = max(0, val_g)
+        #val_d = max(0, val_d)
 
         #on garde le signe
-        self.vitesse_gauche = int(copysign(val_g, self.ticks_gauche))
-        self.vitesse_droite = int(copysign(val_d, self.ticks_droite))
+        self.vitesse_gauche = int(copysign(vitesse_base, self.ticks_gauche))
+        self.vitesse_droite = int(copysign(vitesse_base, self.ticks_droite))
+
+        print("vitesse droite",self.vitesse_droite)
+        print("vitesse gauche",self.vitesse_gauche)
+        #self.vitesse_gauche = int(copysign(self.VITESSE_TICKS, self.ticks_gauche))
+        #self.vitesse_droite = int(copysign(self.VITESSE_TICKS, self.ticks_droite))
+
+
         self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
 
 

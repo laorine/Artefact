@@ -27,7 +27,7 @@ class WebServer(threading.Thread):
         print("fin web")
 
     def do(self,fonction,*args,**kwargs):      # Attention ICI (Est ce bien fait ?)
-        #if self.global_infos.get_nb_events() == 0 : #and self.global_infos.get_is_web_controled(): # On laisse la web faire ce qu'il veut 
+        if self.global_infos.get_nb_events() == 0 : #and self.global_infos.get_is_web_controled(): # On laisse la web faire ce qu'il veut 
 
             fonction(*args,**kwargs)
 
@@ -35,7 +35,7 @@ class WebServer(threading.Thread):
 
             self.global_infos.set_nb_events(len(events))
             for event in events:
-                print("push event", event)
+                print("WEB MANAGER : push event", event)
                 self.event_queue.put(event) # Publication des events
 
 

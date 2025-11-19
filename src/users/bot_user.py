@@ -12,11 +12,19 @@ class BotUser(User):
         self.nb = 0
     
     def think(self):
-        #print("bot is thinking")
-        time.sleep(1)
-        if self.nb == 5:
-             self.add_event("SWITCH_USER",None)
-             self.nb = 0
-        else:
-            self.add_event("PRINT",{"value":self.nb})
-            self.nb +=1
+
+        for _ in range(2):
+            self.add_event("MOVE",15)
+            self.add_event("TURN",45)
+        self.add_event("SWITCH_USER",None)
+        
+            
+
+    #    #print("bot is thinking")
+    #    time.sleep(1)
+    #    if self.nb == 5:
+    #         self.add_event("SWITCH_USER",None)
+    #         self.nb = 0
+    #    else:
+    #        self.add_event("PRINT",{"value":self.nb})
+    #        self.nb +=1
