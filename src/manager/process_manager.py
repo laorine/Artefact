@@ -40,7 +40,7 @@ class ProcessManager(threading.Thread):
                 #print(self.global_infos.get_nb_events())
                 self.global_infos.set_nb_events(self.global_infos.get_nb_events() -1)
             except queue.Empty:
-                pass
+                print("pas de data")
 
 
             # --- Gestion camera --- 
