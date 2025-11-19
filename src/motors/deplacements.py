@@ -96,6 +96,7 @@ class Deplacements :
     #Fin action
     def standby(self):
         self.c.set_motor_speed(0,0)
+        self.c.set_motor_shutdown_timeout(0.1)
         self.etat = "NEUTRE"
         self.ticks_gauche = 0
         self.ticks_droite = 0
