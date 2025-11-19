@@ -65,24 +65,46 @@ class GlobalInfos:
 # Ce que le USER connait
 class SharedView:
     def __init__(self):
-        self.x = 0
-        self.y = 0
-        self.angle = 0
+        self.lock = threading.Lock()
 
-    def fupdate(self,f):
-            x, y, angle = f(self.x,self.y,self.angle)
-            self.x = x
-            self.y = y
-            self.angle = angle
+        self.id_list = []
+        self.angle1_list = []
+        self.angle2_list = []
+        self.dist_list = []
 
-    
-    def update(self, x, y, angle):
-            self.x = x
-            self.y = y
-            self.angle = angle
-    
-    def get(self):
-        return self.x, self.y, self.angle
+    def get_id_list(self):
+        with self.lock:
+            return self.id_list
+
+    def set_id_list(self, id_list):
+        with self.lock:
+            self.id_list = id_list
+
+    def get_angle1_list(self):
+        with self.lock:
+            return self.angle1_list
+
+    def set_angle1_list(self, angle1_list):
+        with self.lock:
+            self.angle1_list = angle1_list
+        
+    def get_angle2_list(self):
+        with self.lock:
+            return self.angle2_list
+        
+    def set_angle2_list(self, angle2_list):
+        with self.lock:
+            self.angle2_list = angle2_list
+        
+    def get_dist_list(self):
+        with self.lock:
+            return self.dist_list
+        
+    def set_dist_list(self, dist_list):
+        with self.lock:
+            self.dist_list = dist_list
+
+
 
 
 def queue_empty(queue):
