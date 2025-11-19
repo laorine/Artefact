@@ -5,12 +5,12 @@ from controller import Controller
 
 class DeplacementsLocal:
     # --- CONSTANTES ---
-    NB_TICKS_PAR_TOUR = 3700 
+    NB_TICKS_PAR_TOUR = 3600 
     DIAMETRE = 6.3 
     CIRCONFERANCE_ROUE = DIAMETRE * pi 
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
     
-    DISTANCE_ENTRE_ROUES = 16
+    DISTANCE_ENTRE_ROUES = 15.5
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
     VITESSE_LIN = 40
