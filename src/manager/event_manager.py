@@ -2,35 +2,16 @@
 import time
 import threading
 
-ACTIVE_ROBOT_IMPORT = True
 
-if ACTIVE_ROBOT_IMPORT:
-    from motors.deplacements import Deplacements
 
 
 class EventManager:
-    def __init__(self,global_infos,event_queue,data_queue):
+    def __init__(self,data_motors,global_infos,event_queue,data_queue):
         self.global_infos = global_infos
         self.event_queue = event_queue
         self.data_queue = data_queue
 
-
-        if ACTIVE_ROBOT_IMPORT:
-            self.robot = Deplacements()
-
-    def run_action(self):
-        print("run action")
-        try:
-            while self.robot.is_busy():
-                    self.robot.update()
-                    time.sleep(0.01)
-            time.sleep(2)
-            print("fin thread")
-
-        except Exception as e:
-            print("ERREUR de moteur",e)
-
-    
+        self.data_motors = data_motors    
 
 
     def run(self):
@@ -63,7 +44,9 @@ class EventManager:
 
             case "STOP":
                 print("STOP")
-                self.global_infos.set_is_running(False)
+                #self.global_infos.set_is_running(False)
+                self.data_motors.set_vitesse(0,0)
+
                 self.data_queue.put("data_stop")
 
 
@@ -74,19 +57,14 @@ class EventManager:
     def move(self,event_data):
         print("EVENT MANAGER : MOVE ",event_data)
 
-        dist = event_data   #pour les tests 
+
+        signe = event_data   #pour les tests 
+        vitesse = 30
+
         try:
+            print("set vitesse move ")    
+            self.data_motors.set_vitesse(signe*vitesse,signe*vitesse)
 
-            self.robot.avance(dist)
-
-            print("appel du thread move")
-
-            thread = threading.Thread(target=self.run_action)
-
-            thread.start()
-            thread.join()
-            #self.run_action()
-    
             
         except Exception as e :
 
@@ -97,16 +75,12 @@ class EventManager:
     def turn(self,event_data):
         print("EVENT MANAGER : TURN",event_data)
 
-        deg = event_data   #pour les tests 
+        signe = event_data   #pour les tests 
+        vitesse = 20
         try:
 
-            self.robot.tourne(deg)
-
-            print("appel du thread turn")
-
-            thread = threading.Thread(target=self.run_action)
-            thread.start()
-            thread.join()
+            print("set vitesse turn ")    
+            self.data_motors.set_vitesse(-signe*vitesse,signe*vitesse)
 
                 
             #self.run_action()

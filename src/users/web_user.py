@@ -14,18 +14,21 @@ class WebUser(User):
         self.add_event("SWITCH_USER",None)
 
     def move(self,direction):
-        dist = 15 # dist par defaut
-        deg = 45
+        #dist = 15 # dist par defaut
+        #deg = 45
         match direction:
             case "avant":
-                self.add_event("MOVE",dist)
+                self.add_event("MOVE",1)
             case "arriere":
-                self.add_event("MOVE",-dist)
+                self.add_event("MOVE",-1)
 
             case "droite":
-                self.add_event("TURN",-deg)
+                self.add_event("TURN",-1)
 
             case "gauche":
-                self.add_event("TURN",deg)
+                self.add_event("TURN",1)
+
+            case "STOP":
+                self.add_event("STOP",None)
             
             

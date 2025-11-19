@@ -39,7 +39,8 @@ def create_server(webthread):
         if not session.get('authentifie'):
             return redirect(url_for('login'))
         direction = request.form['direction']
-        
+
+
         # Ici on contrôle le robot
 
         print("SERVEUR WEB : direction choisi ",direction)

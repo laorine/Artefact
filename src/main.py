@@ -9,6 +9,8 @@ from manager.web_manager import WebServer
 from manager.event_manager import EventManager
 from manager.process_manager import ProcessManager
 
+from manager.motor_manager import MotorData, MotorThread
+
 
 
 
@@ -132,11 +134,18 @@ def main():
     bot_manager = BotThread(global_infos, shared_view, event_queue, stop_event)
     web_manager = WebServer(global_infos, shared_view, event_queue)
 
-    event_manager = EventManager(global_infos,event_queue,data_queue)
+    data_motors = MotorData()
+
+    motors_thread = MotorThread(data_motors,stop_event)
+
+
+    event_manager = EventManager(data_motors,global_infos,event_queue,data_queue)
 
     process_manager = ProcessManager(global_infos, shared_view, data_queue,frame_queue,infos_queue,stop_event)
     telemetry_thread = TelemetryCaptureThread(infos_queue, stop_event)
     
+    motors_thread.start()
+
     bot_manager.start()
     web_manager.start()
 
@@ -166,8 +175,15 @@ def main():
 
 
 
+    motors_thread.join()
+
+    bot_manager.join()
+    web_manager.join()
+
+    process_manager.join()
+    camera_thread.join()
     telemetry_thread.join()
-    print("join telemetry")
+
     print("Threads terminés proprement.")
 
 if __name__ == "__main__":
