@@ -218,6 +218,10 @@ class Camera:
                 
 
         self.last_frame = frame
+        if ids is None : 
+            ids = [] 
+        else: 
+            ids = ids[0]
         return (ids,angle1_list,angle2_list,dist_list)
 
 
