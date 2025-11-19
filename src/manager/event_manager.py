@@ -1,7 +1,7 @@
 
 import time
 import threading
-from motors.nv_deplacements2 import *
+from motors.nv_deplacements import *
 
 
 

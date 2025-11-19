@@ -1,6 +1,5 @@
 from math import pi
 import time
-# On importe directement le contrôleur hardware
 from controller import Controller 
 
 class DeplacementsLocal:
@@ -117,7 +116,7 @@ class DeplacementsLocal:
 
         self.c.set_raw_motor_speed(0, 0)
         print("Rotation fini")
-
+"""
 if __name__ == "__main__":
     
     robot = DeplacementsLocal()
@@ -132,4 +131,4 @@ if __name__ == "__main__":
         robot.tourne(-360) # Tourne de 90 deg
     except KeyboardInterrupt:
         robot.c.set_raw_motor_speed(0, 0)
-        print("Arrêt d'urgence")
+        print("Arrêt d'urgence")"""
