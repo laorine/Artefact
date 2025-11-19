@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <style>
+      body {
+        margin: 0;
+      }
+      .container {
+        display: flex;
+        height: 100vh;
+      }
+      .bloc {
+        flex: 1;
+        border: 1px solid #ccc;
+        padding: 20px;
+        overflow: hidden;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(135deg, #dae2f8, #d6a4a4);
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      video {
+        border: 3px solid #444;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      #toggleBtn {
+        display: block;
+        margin: 0 auto 20px auto;
+        padding: 12px 28px;
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        background-color: red;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s;
+      }
+
+      #toggleBtn:hover {
+        transform: scale(1.05);
+      }
+
+      #toggleBtn:active {
+        transform: scale(0.95);
+      }
+      #message {
+        font-size: 18px;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      #controls {
+        display: grid;
+        grid-template-columns: 100px 100px 100px;
+        grid-template-rows: 100px 100px 100px;
+        gap: 15px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      #controls button {
+        font-size: 18px;
+        padding: 15px;
+        border: 2px solid #444;
+        border-radius: 8px;
+        background-color: #f0f0f0;
+        cursor: pointer;
+        transition: background-color 0.1s, transform 0.1s;
+      }
+
+      #controls button:hover {
+        transform: scale(1.05);
+      }
+
+      #controls button:active {
+        transform: scale(1.05);
+      }
+      #controls button.active {
+        background-color: #007bff;
+        color: white;
+      }
+      .battery {
+        padding: 10px 20px 10px 10px;
+        width: auto;
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        position: relative;
+        display: inline-block;
+        background: transparent;
+        border-radius: 4px;
+        white-space: nowrap; /* empêche la dernière barre de passer à la ligne */
+        box-sizing: content-box;
+      }
+
+      .battery:after {
+        content: "";
+        top: 30px;
+        right: 6px;
+        height: 20px;
+        width: 7px;
+        position: absolute;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 1px;
+      }
+
+      .bar {
+        cursor: default; /* non cliquable */
+        display: inline-block;
+        width: 0;
+        padding: 14px;
+        height: 30px;
+        margin-right: 4px;
+        box-sizing: content-box;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: transparent;
+        transition: background 300ms ease, transform 200ms ease;
+        border-radius: 2px;
+      }
+
+      .bar.active {
+        background: linear-gradient(#78e08f, #3ddc84);
+        border-color: rgba(0, 0, 0, 0.15);
+        box-shadow: inset 0 -2px 6px rgba(0, 0, 0, 0.25);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="bloc" id="bloc1">
+        <h1>Interface Mini-voiture</h1>
+
+        <p>
+          Position X: <span id="posx">0</span> | Y: <span id="posy">0</span>
+        </p>
+
+        <svg
+          id="zone"
+          width="400"
+          height="400"
+          viewBox="0 0 200 200"
+          style="border: 1px solid #ccc"
+        >
+          <circle
+            cx="100"
+            cy="100"
+            r="90"
+            fill="#f0f0f0"
+            stroke="#000"
+            stroke-width="2"
+          />
+
+          <path
+            d="M100 100 L190 100 A90 90 0 0 1 164.64 164.64 Z"
+            fill="#cce5ff"
+          />
+          <path
+            d="M100 100 L164.64 164.64 A90 90 0 0 1 100 190 Z"
+            fill="#99ccff"
+          />
+          <path
+            d="M100 100 L100 190 A90 90 0 0 1 35.36 164.64 Z"
+            fill="#66b2ff"
+          />
+          <path
+            d="M100 100 L35.36 164.64 A90 90 0 0 1 10 100 Z"
+            fill="#3399ff"
+          />
+          <path
+            d="M100 100 L10 100 A90 90 0 0 1 35.36 35.36 Z"
+            fill="#007fff"
+          />
+          <path
+            d="M100 100 L35.36 35.36 A90 90 0 0 1 100 10 Z"
+            fill="#005fcc"
+          />
+          <path
+            d="M100 100 L100 10 A90 90 0 0 1 164.64 35.36 Z"
+            fill="#004999"
+          />
+          <path
+            d="M100 100 L164.64 35.36 A90 90 0 0 1 190 100 Z"
+            fill="#003366"
+          />
+
+          <circle
+            id="robotPos"
+            cx="100"
+            cy="100"
+            r="8"
+            fill="red"
+            stroke="black"
+            stroke-width="2"
+          />
+        </svg>
+      </div>
+
+      <div class="bloc" id="bloc2">
+        <div id="message"></div>
+
+        <div id="controls">
+          <div></div>
+          <button id="up">
+            <img src="/web/arrows/up-arrow.png" alt="Avant" width="40" />
+          </button>
+          <div></div>
+          <button id="left">
+            <img src="arrows/left-arrow.png" alt="Gauche" width="40" />
+          </button>
+          <button id="stop">STOP</button>
+          <button id="right">
+            <img src="arrows/right-arrow.png" alt="Droite" width="40" />
+          </button>
+          <div></div>
+          <button id="down">
+            <img src="arrows/down-arrow.png" alt="Arrière" width="40" />
+          </button>
+          <div></div>
+        </div>
+        <button id="toggleBtn">OFF</button>
+      </div>
+
+      <div class="bloc" id="bloc3">
+        <canvas id="myChart" width="800" height="400"></canvas>
+        <h2>Battery Progress Bar</h2>
+        <p>Niveau batterie : x%</p>
+        
+        <div id="batteryContainer" style="margin: 20px 0">
+          <div class="battery">
+            <div class="bar" data-power="10"></div>
+            <div class="bar" data-power="20"></div>
+            <div class="bar" data-power="30"></div>
+            <div class="bar" data-power="40"></div>
+            <div class="bar" data-power="50"></div>
+            <div class="bar" data-power="60"></div>
+            <div class="bar" data-power="70"></div>
+            <div class="bar" data-power="80"></div>
+            <div class="bar" data-power="90"></div>
+            <div class="bar" data-power="100"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Déclaration des bouton
+      const buttons = {
+        up: document.getElementById("up"),
+        down: document.getElementById("down"),
+        left: document.getElementById("left"),
+        right: document.getElementById("right"),
+        stop: document.getElementById("stop"),
+      };
+
+      buttons.up.addEventListener("click", () => sendCommand("Avant"));
+      buttons.down.addEventListener("click", () => sendCommand("Arrière"));
+      buttons.left.addEventListener("click", () => sendCommand("Gauche"));
+      buttons.right.addEventListener("click", () => sendCommand("Droite"));
+      buttons.stop.addEventListener("click", () => sendCommand("Stop"));
+
+      const keys = {};
+      document.addEventListener("keydown", (event) => {
+        keys[event.key] = true;
+        changeretat();
+      });
+      document.addEventListener("keyup", (event) => {
+        keys[event.key] = false;
+        changeretat();
+      });
+
+      // Les commandes envoyées par les boutons
+      function changeretat() {
+        if (keys["ArrowUp"] && keys["ArrowRight"]) {
+          sendCommand("Avancer + Droite");
+          senddirection("Avancer_Droite");
+        } else if (keys["ArrowUp"] && keys["ArrowLeft"]) {
+          sendCommand("Avancer + Gauche");
+          senddirection("Avancer_Gauche");
+        } else if (keys["ArrowDown"] && keys["ArrowRight"]) {
+          sendCommand("Reculer + Droite");
+          senddirection("Reculer_Droite");
+        } else if (keys["ArrowDown"] && keys["ArrowLeft"]) {
+          sendCommand("Reculer + Gauche");
+          senddirection("Reculer_Gauche");
+        } else if (keys["ArrowUp"]) {
+          sendCommand("Avancer");
+          senddirection("Avancer");
+        } else if (keys["ArrowDown"]) {
+          sendCommand("Reculer");
+          senddirection("Reculer");
+        } else if (keys["ArrowLeft"]) {
+          sendCommand("Gauche");
+          senddirection("Gauche");
+        } else if (keys["ArrowRight"]) {
+          sendCommand("Droite");
+          senddirection("Droite");
+        } else {
+          sendCommand("Stop");
+          senddirection("Stop");
+        }
+      }
+
+
+      // Bouton ON_OFF
+      const btn = document.getElementById("toggleBtn");
+      let isOn = false;
+
+      btn.addEventListener("click", () => {
+        isOn = !isOn;
+
+        if (isOn) {
+          btn.textContent = "ON";
+          btn.style.backgroundColor = "green";
+        } else {
+          btn.textContent = "OFF";
+          btn.style.backgroundColor = "red";
+        }
+        onToggle(isOn);
+      });
+      
+      function onToggle(state) {
+        if (state) {
+          sendetat("ON");
+        } else {
+          sendetat("OFF");
+        }
+      }
+
+
+      // Mise à jour des couleurs des boutons
+      function updateButtonColors() {
+        const msg = document.getElementById("message").textContent;
+
+        for (const key in buttons) {
+          buttons[key].classList.remove("active");
+        }
+
+        if (msg.includes("Avant") || msg.includes("Avancer")) {
+          buttons.up.classList.add("active");
+        }
+        if (msg.includes("Arrière") || msg.includes("Reculer")) {
+          buttons.down.classList.add("active");
+        }
+        if (msg.includes("Gauche")) {
+          buttons.left.classList.add("active");
+        }
+        if (msg.includes("Droite")) {
+          buttons.right.classList.add("active");
+        }
+        if (msg.includes("Stop")) {
+          buttons.stop.classList.add("active");
+        }
+      }
+
+      const originalSendCommand = sendCommand;
+      sendCommand = function (command) {
+        originalSendCommand(command);
+        updateButtonColors();
+      };
+
+      
+      // Affihcage batterie
+      function battery(charge) {
+        var index = 0;
+        $(".battery .bar").each(function () {
+          var power = Math.round(charge / 10);
+          if (index != power) {
+            $(this).addClass("active");
+            index++;
+          } else {
+            $(this).removeClass("active");
+          }
+        });
+      }
+
+      battery(90);
+
+
+
+      // Affichage position sur le cercle 
+      /**
+       * Fonction universelle pour mettre à jour la position du robot
+       * @param {number} x - Coordonnée X (-150 à +150)
+       * @param {number} y - Coordonnée Y (-150 à +150)
+       */
+      function pos(x, y) {
+        let maxRadius = 150; // plage X/Y
+
+        // Limiter les valeurs aux bornes
+        if (x > maxRadius) x = maxRadius;
+        if (x < -maxRadius) x = -maxRadius;
+        if (y > maxRadius) y = maxRadius;
+        if (y < -maxRadius) y = -maxRadius;
+
+        // Affichage
+        document.getElementById("posx").textContent = x;
+        document.getElementById("posy").textContent = y;
+
+        // Calcul SVG
+        let scale = 90 / maxRadius; // facteur pour que le robot reste dans le cercle
+        let svgX = 100 + x * scale;
+        let svgY = 100 - y * scale; // inversion Y pour SVG
+
+        let robot = document.getElementById("robotPos");
+        robot.setAttribute("cx", svgX);
+        robot.setAttribute("cy", svgY);
+      }
+
+      pos(-150, 50);
+      // Listes initialement vides
+      const dates = [];
+      const values = [];
+
+      // Création du graphique
+      const ctx = document.getElementById("myChart").getContext("2d");
+      const myChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: dates,
+          datasets: [
+            {
+              label: "Valeur de w",
+              data: values,
+              borderColor: "rgba(75, 192, 192, 1)",
+              backgroundColor: "rgba(75, 192, 192, 0.2)",
+              fill: true,
+              tension: 0.4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          scales: {
+            x: { title: { display: true, text: "Temps" } },
+            y: { title: { display: true, text: "Valeur w" } },
+          },
+        },
+      });
+
+      // Fonction pour ajouter des points et mettre à jour le graphique
+      function add(t, w) {
+        dates.push(t);
+        values.push(w);
+        myChart.update();
+      }
+
+      // Exemple : ajout automatique toutes les 2 secondes (à remplacer par tes données)
+      setInterval(() => {
+        const now = new Date().toLocaleTimeString();
+        const w = Math.random() * 10; // ici tu mettras tes données du serveur
+        add(now, w);
+      }, 2000);
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      document.addEventListener("keydown", function (event) {
+        if (
+          ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(
+            event.key
+          )
+        ) {
+          event.preventDefault();
+        }
+        keys[event.key] = true;
+        changeretat();
+      });
+
+
+      // Enlever le scroll
+      document.addEventListener("keyup", function (event) {
+        if (
+          ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(
+            event.key
+          )
+        ) {
+          event.preventDefault();
+        }
+
+        keys[event.key] = false;
+        changeretat();
+      });
+      
+      
+      // Les fonctions de communication
+
+      function sendCommand(command) {
+        const msg = document.getElementById("message");
+        msg.textContent = command;
+      }
+
+      function senddirection(command) {
+        fetch("/move", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "direction=" + command,
+        }).catch((err) => console.error("Erreur envoi direction:", err));
+      }
+
+      function sendetat(command) {
+        fetch("/switch", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "etat=" + command,
+        }).catch((err) => console.error("Erreur envoi etat:", err));
+      }
+
+
+      // data.position
+
+
+    </script>
+  </body>
+</html>
