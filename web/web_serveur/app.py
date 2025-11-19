@@ -1,6 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 
-from server_web.script import move_robot, position_robot
+#from server_web.script import move_robot, position_robot
+
+from web_serveur.view import view
 
 app = Flask(__name__)
 app.secret_key = 'le_mot_de_passe_secret_a_changer'
@@ -21,7 +23,7 @@ def login():
 def index():
     if not session.get('authentifie'):
         return redirect(url_for('login'))
-    return render_template('index.html')
+    return render_template('interfacev0.html')
 
 @app.route('/logout')
 def logout():
@@ -35,17 +37,21 @@ def move():
     if not session.get('authentifie'):
         return redirect(url_for('login'))
     direction = request.form['direction']
+
+    view["direction"] = direction
+
+    print("server",direction)
     # Ici on contrôle le robot
-    move_robot(direction)   # appel fonction externe
+    #move_robot(direction)   # appel fonction externe
     return 'Commande envoyée : ' + direction
 
 @app.route('/etat', methods=['POST'])
-def move():
+def etat():
     if not session.get('authentifie'):
         return redirect(url_for('login'))
     etat = request.form['etat']
     # Ici on contrôle le robot
-    changermode(etat)   # appel fonction externe
+    #changermode(etat)   # appel fonction externe
     return 'Commande envoyée : ' + etat
 
 
@@ -55,7 +61,7 @@ from flask import jsonify
 
 @app.route('/position')
 def position():
-    return jsonify(position_robot)
+    return jsonify(view)
 
 
 if __name__ == "__main__":
