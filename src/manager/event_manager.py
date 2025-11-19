@@ -2,10 +2,7 @@
 import time
 import threading
 
-ACTIVE_ROBOT_IMPORT = True
 
-if ACTIVE_ROBOT_IMPORT:
-    from motors.deplacements import Deplacements
 
 
 class EventManager:
@@ -14,26 +11,7 @@ class EventManager:
         self.event_queue = event_queue
         self.data_queue = data_queue
 
-        self.data_motors = data_motors
-
-
-
-        if ACTIVE_ROBOT_IMPORT:
-            self.robot = Deplacements()
-
-    def run_action(self):
-        print("run action")
-        try:
-            while self.robot.is_busy():
-                    self.robot.update()
-                    time.sleep(0.01)
-            time.sleep(2)
-            print("fin thread")
-
-        except Exception as e:
-            print("ERREUR de moteur",e)
-
-    
+        self.data_motors = data_motors    
 
 
     def run(self):
@@ -101,10 +79,6 @@ class EventManager:
             self.robot.tourne(deg)
 
             print("appel du thread turn")
-
-            thread = threading.Thread(target=self.run_action)
-            thread.start()
-            thread.join()
 
                 
             #self.run_action()
