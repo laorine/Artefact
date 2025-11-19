@@ -42,8 +42,6 @@ class MotorThread(threading.Thread):
         self.local_ticks_gauche = 0
         self.local_ticks_droit = 0
 
-        self.c.set_motor_shutdown_timeout(0.9)
-
 
     def run(self):
         while not self.stop_event.is_set():
@@ -55,6 +53,7 @@ class MotorThread(threading.Thread):
             self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
 
             if vitesse_gauche != 0 and vitesse_droite != 0:
+                self.c.set_motor_shutdown_timeout(2)
 
                 # code des motors à mettre
 
@@ -67,7 +66,7 @@ class MotorThread(threading.Thread):
                 self.local_ticks_droit += ticks_droite
 
             else:
-                self.c.set_motor_shutdown_timeout(0.2)
+                self.c.set_motor_shutdown_timeout(0.1)
                 self.data_motors.set_ticks(self.local_ticks_gauche,self.local_ticks_droit)
                 self.local_ticks_gauche = 0
                 self.local_ticks_droit = 0
