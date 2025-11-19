@@ -215,7 +215,7 @@
         <div id="controls">
           <div></div>
           <button id="up">
-            <img src="/web/arrows/up-arrow.png" alt="Avant" width="40" />
+            <img src="/" alt="Avant" width="40" />
           </button>
           <div></div>
           <button id="left">
@@ -280,6 +280,8 @@
         ArrowLeft: false,
         ArrowRight: false,
       };
+
+      let lastKeysState = { ...keys }; // copie initiale
 
       document.addEventListener("keydown", (event) => {
         keys[event.key] = true;
@@ -453,13 +455,24 @@
       };
 
       function senddirection(keysState) {
+        // convertir en string pour comparaison simple
+        const current = JSON.stringify(keysState);
+        const previous = JSON.stringify(lastKeysState);
+
+        if (current === previous) {
+          return; // rien n'a changé ⇒ on n’envoie pas
+        }
+
+        // mise à jour de l’état précédent
+        lastKeysState = { ...keysState };
+
+        // envoyer si changement
         fetch("/move", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(keysState), // on envoie le JSON complet
+          body: current,
         }).catch((err) => console.error("Erreur envoi direction:", err));
       }
-
       function sendetat(command) {
         fetch("/etat", {
           method: "POST",
