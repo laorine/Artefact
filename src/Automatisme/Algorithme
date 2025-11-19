@@ -1,0 +1,237 @@
+from Camera import ID, DIST, ANGLE1
+from motors import *
+from API import maj_position, capture, drapeaux_a_capturer
+
+# ==========================
+# CONSTANTES
+# ==========================
+
+d_visibilité = 10      #cm à compléter = Distance à avancer pour voir avec certitude un drapeau (face ou côté)
+d1 = 15                #cm à compléter = Distance à la balise 1 ou 3 pour déterminer avec certitude s'il y a un drapeau aux secteurs extrêmes
+d2 = 20                #cm à compléter = Distance à la balise 2 pour être sûr qu'il y a ou non un drapeau dans le secteur juxtaposé
+d3 = 30                #cm à compléter = Distance à avancer vers le milieu du secteur suivant pour être sûr qu'il y a ou non un drapeau
+d_capture = 25         #cm = distance de capture (~20 cm)
+theta = 30             #° ouverture angulaire
+omega = 4              #° on est bien aligné
+
+# Intervalles angulaires des secteurs — À AJUSTER selon la carte réelle
+SECTEUR_A = (90, 45)
+SECTEUR_B = (45, 0)
+SECTEUR_C = (0, -45)
+SECTEUR_D = (-45, -90)
+
+# Mémoire locale des drapeaux détectés
+DRAPEAUX_VUS = {}
+
+
+#Fonctions auxiliaires
+
+def reduire_liste(elements, valeur_a_supprimer):
+    """
+    Retourne une nouvelle liste à partir des trois éléments fournis en supprimant
+    l'élément non désiré. Soulève ValueError si les préconditions ne sont pas
+    respectées.
+    """
+    if len(elements) != 3:
+        raise ValueError("La liste doit contenir exactement 3 éléments.")
+    nouvelle_liste = list(elements)
+    try:
+        nouvelle_liste.remove(valeur_a_supprimer)
+    except ValueError as exc:
+        raise ValueError("L'élément à supprimer n'est pas présent dans la liste.") from exc
+    if len(nouvelle_liste) != 2:
+        raise ValueError("La suppression n'a pas abouti à une liste de 2 éléments.")
+    return nouvelle_liste
+
+
+def get_index(value):
+    try:
+        return ID.index(value)
+    except ValueError:
+        return None
+
+
+def memoriser_drapeaux():
+    """Enregistre tous les drapeaux numérotés déjà vus."""
+    for i, val in enumerate(ID):
+        if val >= 4:
+            DRAPEAUX_VUS[val] = {
+                "angle": ANGLE1[i],
+                "dist": DIST[i]
+            }
+
+## Il faudra en déterminer la position des drapeaux sur le cercle grâce aux roues
+
+
+def secteur_depuis_angle(angle):
+    if SECTEUR_A[0] <= angle <= SECTEUR_A[1]:
+        return "A"
+    if SECTEUR_B[0] <= angle <= SECTEUR_B[1]:
+        return "B"
+    if SECTEUR_C[0] <= angle <= SECTEUR_C[1]:
+        return "C"
+    if SECTEUR_D[0] <= angle <= SECTEUR_D[1]:
+        return "D"
+    return None
+
+
+# Code
+
+def approche_drapeau(num, dist_cible):
+    idefix = get_index(num)
+    if index is None:
+        return
+    tourne(ANGLE1[idefix])
+    while DIST[idefix] > dist_cible:
+        avance(10)
+        idefix = get_index(num)
+        if idefix is None:
+            return
+        tourne(ANGLE1[idefix])
+
+
+def oriente_drapeau(num):
+    while num not in ID:
+        tourne(theta)
+
+
+def cherche_drapeau_dans_secteur(angle_min, angle_max):
+    """
+    Cherche un drapeau numéroté dans un secteur donné.
+        On tourne dans le secteur et dès qu'un drapeau numéroté apparaît, on le renvoie.
+        Si rien trouvé après balayage : None.
+    """
+
+    # Balayage sur l'intervalle angulaire
+    delta = abs(angle_max - angle_min)
+    steps = int(delta / theta) + 2
+
+    for rotation in range(steps):
+        # On regarde tous les IDs détectés
+        for i, val in enumerate(ID):
+            if val >= 4 and angle_min <= ANGLE1[i] <= angle_max:
+                return val
+
+        tourne(theta)
+
+    return None
+
+
+
+def capturer_drapeau_complet(id):
+    idx = get_index(id)
+    if idx is None:
+        return
+    tourne(ANGLE1[idx])
+    while DIST[idx] > d_capture:
+        avance(10)
+        idx = get_index(id)
+        if idx is None:
+            return
+        tourne(ANGLE1[idx])
+
+    memoriser_drapeaux()
+    info = DRAPEAUX_VUS[id]
+    sector = secteur_depuis_angle(info["angle"])
+    in_or_out = ???
+    capture(id, sector, in_or_out)
+    tourne(360)
+
+
+def capturer_drapeau_central():
+    while not ID:  #Tant que tu ne vois pas de drapeau
+        avance(d_visibilité) 
+
+    if 0 in ID:
+
+        index = get_index(0)
+        angle = ANGLE1[index]
+
+        if angle > 0 :
+            view.position_initiale = "C"
+            
+            oriente_drapeau(3)
+            approche_drapeau(3, d1)
+            tourne(-theta)
+
+
+            while not ID :
+                tourne(-theta)
+            
+            capturer_drapeau_complet(ID[0])
+
+        else :
+             view.position_initiale = "B"
+
+             oriente_drapeau(1)
+             approche_drapeau(1, d1)
+             tourne(+theta)
+
+             while not ID :
+                tourne(+theta)
+            
+             capturer_drapeau_complet(ID[0])
+
+    else :
+
+        id  = ID[0]
+        
+        pas = 360 / theta
+        for rotation in range(pas):
+            if not balise1_vue and 1 in ID:
+                balise1_vue = True
+                index = get_index(1)
+                distance_b1 = DIST[1]
+            if not balise3_vue and 3 in ID:
+                balise3_vue = True
+                index = get_index(3)
+                distance_b3 = DIST[3]
+            if balise1_vue and balise3_vue:
+                break
+            tourner_angle(theta)
+    
+        if balise1_vue and not balise3_vue:
+            view.position_initiale = "B"
+        if balise3_vue and not balise1_vue:
+            view.position_initiale = "C"
+        if balise1_vue and balise3_vue:
+            view.position_initiale = "B" if distance_b1 < distance_b3 else view.position_initiale = "C"
+
+        capturer_drapeau_complet(id)
+
+
+
+def capturer_drapeau_cible(id, secteur, in_or_out):
+    memoriser_drapeaux()
+
+    if id in DRAPEAUX_VUS:
+        capturer_drapeau_complet(id)
+        return
+
+    if secteur == "A":
+        ang = SECTEUR_A
+    elif secteur == "B":
+        ang = SECTEUR_B
+    elif secteur == "C":
+        ang = SECTEUR_C
+    else:
+        ang = SECTEUR_D
+
+    drap = cherche_drapeau_dans_secteur(*ang)
+    if drap is not None:
+        capturer_drapeau_complet(drap)
+
+
+def automatisation():
+    capturer_drapeau_central()
+
+    while True:
+        lst = drapeaux_a_capturer()
+        if not lst:
+            break
+
+        for mk in lst:
+            id = mk["id"]
+            secteur = mk["s"]
+            inner = mk["i"]
+            capturer_drapeau_cible(id, secteur, inner)
