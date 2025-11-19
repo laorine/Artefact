@@ -81,9 +81,9 @@ class EventManager:
             #self.run_action()
     
             
-        except:
+        except Exception as e :
 
-            print("PROBLEMES DE MOTEURS")
+            print("PROBLEMES DE MOTEURS MOVE",e)
 
         return "data_move"
     
@@ -101,8 +101,8 @@ class EventManager:
                 
             #self.run_action()
 
-        except:
+        except Exception as e:
 
-            print("PROBLEMES DE MOTEURS")
+            print("PROBLEMES DE MOTEURS TURN ", e)
 
         return "data_turn"
