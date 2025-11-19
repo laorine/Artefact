@@ -24,7 +24,8 @@ class EventManager:
             while self.robot.is_busy():
                     self.robot.update()
                     time.sleep(0.01)
-            time.sleep(1)
+            time.sleep(2)
+            print("fin thread")
 
         except Exception as e:
             print("ERREUR de moteur",e)
