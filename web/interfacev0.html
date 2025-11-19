@@ -238,6 +238,7 @@
         <canvas id="myChart" width="800" height="400"></canvas>
         <h2>Battery Progress Bar</h2>
         <p>Niveau batterie : x%</p>
+        
         <div id="batteryContainer" style="margin: 20px 0">
           <div class="battery">
             <div class="bar" data-power="10"></div>
@@ -258,6 +259,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
+      // Déclaration des bouton
       const buttons = {
         up: document.getElementById("up"),
         down: document.getElementById("down"),
@@ -265,27 +267,6 @@
         right: document.getElementById("right"),
         stop: document.getElementById("stop"),
       };
-
-      function sendCommand(command) {
-        const msg = document.getElementById("message");
-        msg.textContent = command;
-      }
-
-      function senddirection(command) {
-        fetch("/move", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: "direction=" + command,
-        }).catch((err) => console.error("Erreur envoi direction:", err));
-      }
-
-      function sendetat(command) {
-        fetch("/etat", {
-          method: "POST",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: "etat=" + command,
-        }).catch((err) => console.error("Erreur envoi etat:", err));
-      }
 
       buttons.up.addEventListener("click", () => sendCommand("Avant"));
       buttons.down.addEventListener("click", () => sendCommand("Arrière"));
@@ -302,6 +283,8 @@
         keys[event.key] = false;
         changeretat();
       });
+
+      // Les commandes envoyées par les boutons
       function changeretat() {
         if (keys["ArrowUp"] && keys["ArrowRight"]) {
           sendCommand("Avancer + Droite");
@@ -332,6 +315,9 @@
           senddirection("Stop");
         }
       }
+
+
+      // Bouton ON_OFF
       const btn = document.getElementById("toggleBtn");
       let isOn = false;
 
@@ -347,6 +333,17 @@
         }
         onToggle(isOn);
       });
+      
+      function onToggle(state) {
+        if (state) {
+          sendetat("ON");
+        } else {
+          sendetat("OFF");
+        }
+      }
+
+
+      // Mise à jour des couleurs des boutons
       function updateButtonColors() {
         const msg = document.getElementById("message").textContent;
 
@@ -377,13 +374,8 @@
         updateButtonColors();
       };
 
-      function onToggle(state) {
-        if (state) {
-          sendetat("Power_ON");
-        } else {
-          sendetat("Power_OFF");
-        }
-      }
+      
+      // Affihcage batterie
       function battery(charge) {
         var index = 0;
         $(".battery .bar").each(function () {
@@ -397,9 +389,11 @@
         });
       }
 
-      // Exemple : afficher 67%
       battery(90);
 
+
+
+      // Affichage position sur le cercle 
       /**
        * Fonction universelle pour mettre à jour la position du robot
        * @param {number} x - Coordonnée X (-150 à +150)
@@ -472,6 +466,15 @@
         const w = Math.random() * 10; // ici tu mettras tes données du serveur
         add(now, w);
       }, 2000);
+      
+      
+      
+      
+      
+      
+      
+      
+      
       document.addEventListener("keydown", function (event) {
         if (
           ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(
@@ -484,6 +487,8 @@
         changeretat();
       });
 
+
+      // Enlever le scroll
       document.addEventListener("keyup", function (event) {
         if (
           ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(
@@ -496,6 +501,30 @@
         keys[event.key] = false;
         changeretat();
       });
+      
+      
+      // Les fonctions de communication
+
+      function sendCommand(command) {
+        const msg = document.getElementById("message");
+        msg.textContent = command;
+      }
+
+      function senddirection(command) {
+        fetch("/move", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "direction=" + command,
+        }).catch((err) => console.error("Erreur envoi direction:", err));
+      }
+
+      function sendetat(command) {
+        fetch("/switch", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: "etat=" + command,
+        }).catch((err) => console.error("Erreur envoi etat:", err));
+      }
     </script>
   </body>
 </html>
