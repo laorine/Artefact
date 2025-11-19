@@ -22,7 +22,7 @@ class WebServer(threading.Thread):
 
 
     def run(self):
-        print("thread web running")
+        print("THREAD WEB running")
         self.app.run(host='0.0.0.0', port=5000)
         print("fin web")
 

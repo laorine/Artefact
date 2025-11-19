@@ -28,6 +28,7 @@ class ProcessManager(threading.Thread):
 
     def run(self):
         while not self.stop_event.is_set():
+            print("PROCESS")
         
 
 

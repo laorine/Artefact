@@ -34,6 +34,7 @@ class EventManager:
 
 
     def run(self):
+        print("EVENT")
 
         name, event, event_data = self.event_queue.get()
 
