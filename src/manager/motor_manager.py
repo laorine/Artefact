@@ -52,11 +52,12 @@ class MotorThread(threading.Thread):
             vitesse_gauche, vitesse_droite = self.data_motors.get_vitesse()
             print("vitesse gauche",vitesse_gauche,"vitesse droite",vitesse_droite)
 
+            self.c.set_motor_speed(vitesse_gauche, vitesse_droite)
+
             if vitesse_gauche != 0 and vitesse_droite != 0:
 
                 # code des motors à mettre
 
-                self.c.set_motor_speed(vitesse_gauche, vitesse_droite)
 
 
                 # ticks provenant des roue 
