@@ -54,14 +54,16 @@ class EventManager:
     def move(self,event_data):
         print("EVENT MANAGER : MOVE ",event_data)
 
+
         is_active = event_data   #pour les tests 
         try:
             if is_active:
+                print("set vitesse avance ")    
                 self.data_motors.set_vitesse(40,40)
             else:
+                print("set vitesse stop")    
                 self.data_motors.set_vitesse(0,0)
 
-            print("appel du thread move")    
 
             
         except Exception as e :
