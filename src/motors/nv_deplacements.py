@@ -9,11 +9,11 @@ class Deplacements:
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
     
 
-    DISTANCE_ENTRE_ROUES = 11
+    DISTANCE_ENTRE_ROUES = 14
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
     VITESSE_LIN = 40
-    VITESSE_T = 25
+    VITESSE_T = 35
 
     def __init__(self, motor_data):
         self.md = motor_data
