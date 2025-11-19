@@ -1,7 +1,10 @@
 
 import threading
-import time
-from motors.controller import *
+ON_RASB = True
+
+if ON_RASB:
+    from motors.controller import *
+
 
 class MotorData:
     def __init__(self):
@@ -19,6 +22,7 @@ class MotorData:
 
     def set_vitesse(self,vitesse_gauche,vitesse_droite):
         with self.lock:
+            print(vitesse_droite,vitesse_gauche)
             self.vitesse_gauche = vitesse_gauche
             self.vitesse_droite = vitesse_droite
 
@@ -41,9 +45,9 @@ class MotorThread(threading.Thread):
     def __init__(self, data_motors, stop_event):
         super().__init__()
         
-        self.c = Controller()
-
-        self.rel = self.c.new_relative()
+        if ON_RASB:
+            self.c = Controller()
+            self.rel = self.c.new_relative()
 
         self.data_motors = data_motors
         self.stop_event = stop_event
@@ -60,27 +64,38 @@ class MotorThread(threading.Thread):
 
 
     def run(self):
-        while not self.stop_event.is_set():
-            self.c.set_motor_shutdown_timeout(2)
 
-            vitesse_gauche, vitesse_droite = self.data_motors.get_vitesse()
-            print("vitesse gauche",vitesse_gauche,"vitesse droite",vitesse_droite)
+        if ON_RASB: 
+            while not self.stop_event.is_set():
 
-            if vitesse_gauche != 0 and vitesse_droite != 0:
+                
+                vitesse_gauche, vitesse_droite = self.data_motors.get_vitesse()
+                #print("vitesse gauche",vitesse_gauche,"vitesse droite",vitesse_droite)
 
-                (ticks_gauche, ticks_droite) = self.c.get_relative_encoder_ticks(self.rel)
-                self.data_motors.add_ticks(ticks_gauche, ticks_droite)
                 self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
 
-            else:
-                self.c.set_motor_shutdown_timeout(0.1)
-                print("coucou")
-                self.data_motors.set_ticks(self.local_ticks_gauche,self.local_ticks_droit)
-                self.local_ticks_gauche = 0
-                self.local_ticks_droit = 0
-                self.c.get_relative_encoder_ticks(self.rel)
-            time.sleep(0.05)
-                
+                if vitesse_gauche != 0 and vitesse_droite != 0:
+                    self.c.set_motor_shutdown_timeout(2)
+
+                    # code des motors à mettre
+
+
+
+                    # ticks provenant des roue 
+
+                    (ticks_gauche, ticks_droite) = self.c.get_relative_encoder_ticks(self.rel)
+                    self.local_ticks_gauche += ticks_gauche
+                    self.local_ticks_droit += ticks_droite
+                    #self.data_motors.add_ticks(ticks_gauche, ticks_droite)
+                    #self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
+
+                else:
+                    self.c.set_motor_shutdown_timeout(0.1)
+                    self.data_motors.set_ticks(self.local_ticks_gauche,self.local_ticks_droit)
+                    self.local_ticks_gauche = 0
+                    self.local_ticks_droit = 0
+                    self.c.get_relative_encoder_ticks(self.rel)
+                    
 
 
 

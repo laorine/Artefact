@@ -17,6 +17,8 @@ class BotThread(threading.Thread):
 
     def run(self):
         while not self.stop_event.is_set():
+            #print("BOT THREAD")
+
             #print(self.global_infos.get_nb_events())
 
             # gérer les erreurs d'event ici ?

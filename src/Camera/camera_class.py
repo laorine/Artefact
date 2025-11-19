@@ -2,15 +2,19 @@ import numpy as np
 import cv2
 import cv2.aruco as aruco
 
+import threading
+import queue
+
+
 # Gestion de la caméra
 
 
 CAMERA_NUM = 0
-
 MARKER_SIZE_MIN = 2
 MARKER_SIZE_MAX = 10
 FOCAL = 1237
 CX0=370  #abscisse au centre de la caméra (potentielement à déterminer plus précisément)
+
 
 
 
@@ -27,7 +31,8 @@ class Camera:
 
         self.dist = 0
         #print('Camera ' + str(name) + ' opened ' + str(self.width)+'x'+str(self.height)+'@'+str(self.fps) )
-        self.angle=0
+        self.angle1=0
+        self.angle2=0
 
         self.arucoDict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
@@ -37,9 +42,7 @@ class Camera:
         self.camMatrix=np.array([[FOCAL,0,self.width/2],[0,FOCAL,self.height/2],[0,0,1]])
         self.distCoeffs=np.zeros(5)
 
-        
 
-        
 
         
     def stop(self):
@@ -55,6 +58,10 @@ class Camera:
 
     def grab(self):
 
+
+        DIST = []
+        ANGLE1 = []
+        ANGLE2 = []
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
             RET, frame = self.camera.read()
@@ -68,41 +75,76 @@ class Camera:
                 #cv2.circle(frame, (cx, cy), 5, (0, 255, 0), -1)
                 #cv2.putText(frame, f"ID {ids[i][0]}", (cx + 10, cy),
                 #           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
-        print(ids)
+        #print(ids)
 
         if ids is not None:
-            for id in ids:
-                if id[0] in [1,2,3,4]:
-                    ms = MARKER_SIZE_MAX
+            mss=np.zeros(len(ids))
+            for i in range (0,len(ids)):
+                if ids[i][0] in [1,2,3,4]:
+                    mss[i] = MARKER_SIZE_MAX
                 else:
-                    ms = MARKER_SIZE_MIN
-            print(ms)
-            print(10**(-2))
-            rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, ms*(10**(-2)),self.camMatrix,self.distCoeffs)
-            for rvec, tvec in zip(rvecs,tvecs):
-                rvec=rvec.reshape(3)
-                tvec=tvec.reshape(3)
+                    mss[i] = MARKER_SIZE_MIN
 
-                R,_=cv2.Rodrigues(rvec)
-                cam_pos=-R.T @ tvec
+                rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, mss[i],self.camMatrix,self.distCoeffs)
+                for rvec, tvec in zip(rvecs,tvecs):
+                    rvec=rvec.reshape(3)
+                    tvec=tvec.reshape(3)
 
-                print("X=",cam_pos[0])
+
+                    R,_=cv2.Rodrigues(rvec)
+                    cam_pos=-R.T @ tvec
+                    self.dist = float(np.linalg.norm(tvec))
+                    DIST=self.dist
+                    print("distance =",self.dist)
+                    #print("X=",cam_pos[0])
+                    #print("Y (sans doute hauteur)=",cam_pos[1])
+                    #print("Z=",cam_pos[2])
+                    v = cam_pos
+                    norm_v = np.linalg.norm(v)
+
+                    if norm_v > 0:
+                        cos_angle = v[2] / norm_v
+                        cos_angle = np.clip(cos_angle, -1, 1)
+                        angle_rad = np.arccos(cos_angle)
+                        self.angle2 = float(np.degrees(angle_rad))
+                    else:
+                        self.angle2 = 0.0
+                    ANGLE2=self.angle2
+                    print("angle compliqué =", self.angle2)
+                    """
+                    R,_ = cv2.Rodrigues(rvec)
+                    marker_normal = R[:,2]     # vecteur normal du marqueur dans le repère caméra
+                    v = tvec                   # vecteur caméra -> marqueur
+                    v_norm = np.linalg.norm(v)
+                    if v_norm > 0:
+                        cosang = (marker_normal @ (v / v_norm))
+                        cosang = np.clip(cosang, -1.0, 1.0)
+                        self.angle2 = np.degrees(np.arccos(cosang))
+                    else:
+                        self.angle2 = 0
+                    print("angle compliqué =", self.angle2)
+"""
+                    #possibilité de calculer angle facile ici
+
                 
-        for corner in corners:
-            c = corner[0]
+        for k in range (0,len(corners)):
+            c = corners[k][0]
             cx = int((c[0][0] + c[2][0]) / 2.0)
             cy = int((c[0][1] + c[2][1]) / 2.0)
             p = np.linalg.norm(c[1] - c[2])
-            self.dist = (ms*FOCAL)/p
-            print(self.dist)
+            #self.dist = (mss[k]*FOCAL)/p
+            #print(self.dist)
 
             #permet de trouver l'abscisse au centre
-            #print(cx)  
+            print("cx=",cx)  
             #print(cy)
 
-            #a=cx-CX0
-            #self.angle = numpy.arcsin(a/FOCAL)
-            #print(self.angle)
+            a=cx-CX0
+            b=np.arcsin(a/FOCAL)
+            ANGLE1=self.angle1
+            self.angle1 = np.degrees(b)
+
+            print("angle facile =",self.angle1)
                 
         if not RET:
             self.last_frame = []
@@ -111,20 +153,97 @@ class Camera:
         self.last_frame = frame
         return True
 
+
+    def frame(self):
+        RET, frame = self.camera.read()
+        return frame
+
+    def detecte(self):
+
+        dist_list = []
+        angle1_list = []
+        angle2_list = []
+        # lire plusieurs fois pour vider le buffer
+        for _ in range(5):  
+            RET, frame = self.camera.read()
+            if frame is None : raise Exception # A voir pour l'exception
+
+
+            #detection des marqueurs pour une image
+            (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, self.arucoDict, parameters=self.arucoParams)
+        
+        if ids is not None:
+            mss=np.zeros(len(ids))
+            for i in range (0,len(ids)):
+                if ids[i][0] in [1,2,3,4]:
+                    mss[i] = MARKER_SIZE_MAX
+                else:
+                    mss[i] = MARKER_SIZE_MIN
+
+                rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, mss[i],self.camMatrix,self.distCoeffs)
+                for rvec, tvec in zip(rvecs,tvecs):
+                    rvec=rvec.reshape(3)
+                    tvec=tvec.reshape(3)
+
+
+                    R,_=cv2.Rodrigues(rvec)
+                    cam_pos=-R.T @ tvec
+                    self.dist = float(np.linalg.norm(tvec))
+                    dist_list.append(self.dist)
+                    print("distance =",self.dist)
+                    
+                    v = cam_pos
+                    norm_v = np.linalg.norm(v)
+
+                    if norm_v > 0:
+                        cos_angle = v[2] / norm_v
+                        cos_angle = np.clip(cos_angle, -1, 1)
+                        angle_rad = np.arccos(cos_angle)
+                        self.angle2 = float(np.degrees(angle_rad))
+                    else:
+                        self.angle2 = 0.0
+                    angle2_list.append(self.angle2)
+                    print("angle compliqué =", self.angle2)
+
+                
+        for k in range (0,len(corners)):
+            c = corners[k][0]
+            cx = int((c[0][0] + c[2][0]) / 2.0)
+            cy = int((c[0][1] + c[2][1]) / 2.0)
+            p = np.linalg.norm(c[1] - c[2])
+
+            a=cx-CX0
+            b=np.arcsin(a/FOCAL)
+            angle1_list.append(self.angle1)
+            self.angle1 = np.degrees(b)
+
+            print("angle facile =",self.angle1)
+                
+
+        self.last_frame = frame
+        if ids is None : 
+            ids = [] 
+        else: 
+            ids = ids[0]
+        return (ids,angle1_list,angle2_list,dist_list)
+
+
     def start(self):
         self.active = True
         while self.active:
-            ok = self.grab()
-            if not ok:
-                print('No frame, aborting')
-                break
+            #ok = self.grab()
+            #if not ok:
+            #    print('No frame, aborting')
+            #    break
+
+            #print(self.frame())
+            #print(self.detecte())
 
             #self.show_frame()  (la cam ne marche pas )
 
             KEY = cv2.waitKey(1)  # wait for key press (ne marche plus si la cam est activé )
             if KEY == ord("q"):
-                self.active = False
-  
+                self.active = False  
 
 
 

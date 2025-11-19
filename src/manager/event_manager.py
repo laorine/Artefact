@@ -1,7 +1,6 @@
 
 import time
 import threading
-from motors.nv_deplacements import *
 
 
 
@@ -17,6 +16,7 @@ class EventManager:
 
 
     def run(self):
+        print("EVENT")
 
         name, event, event_data = self.event_queue.get()
 
@@ -47,34 +47,55 @@ class EventManager:
 
                 self.data_queue.put("data_stop")
 
-            case "AVANCE":
-                dist = float(event_data)
-                print(f"COMMANDE RECUE : AVANCE de {dist} cm")
-                        
-                self.deplacements.avance(dist)
-                        
-                self.data_queue.put("avance_done")
-
-            case "ROTATION":
-                angle = float(event_data)
-                print(f"COMMANDE RECUE : ROTATION de {angle} deg")
-                    
-                self.deplacements.tourne(angle)
-                    
-                self.data_queue.put("rotation_done")
-
-            
-            case "TEST":
-                    print("BOUTON TEST RECU")
-                    self.deplacements.tourne(45)
-                    self.data_queue.put("test_finished")
-            
-
+            case "MOVE_WEB":
+                data = self.move_web(event_data)
+                self.data_queue.put("data_move_web")
 
 
             case _ : 
                 print("event non reconnue") 
+
+    def move_web(self,d):
+
+        print("MOVE WEB")
+
+        up = d["ArrowUp"]
+        down = d["ArrowDown"]
+        right = d["ArrowRight"]
+        left = d["ArrowLeft"]
+        
+
+        match (up,down,right,left):
+            case (True,False,False,False):
+                self.data_motors.set_vitesse(40,40)
+
+            case (True,False,True,False):
+                self.data_motors.set_vitesse(50,40)
+
+            case (True,False,False,True):
+                self.data_motors.set_vitesse(40,50)
+
+            case (False,True,False,False):
+                self.data_motors.set_vitesse(-40,-40)
+
+            case (False,True,True,False):
+                self.data_motors.set_vitesse(-50,-40)
+
+            case (False,True,False,True):
+                self.data_motors.set_vitesse(-40,-50)
+
+            case (False,False,True,False):
+                self.data_motors.set_vitesse(30,-30)
+
+            case (False,False,False,True):
+                self.data_motors.set_vitesse(-30,30)
+
+            case _ :
+                self.data_motors.set_vitesse(0,0)
+
+        return "data_move"
                 
+
     def move(self,event_data):
         print("EVENT MANAGER : MOVE ",event_data)
 

@@ -2,6 +2,7 @@ from API import *
 from maj_etat import *
 from Recherche import *
 
+
 def robot_main():
     # I - Démarrer la course
     while True :

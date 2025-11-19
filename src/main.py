@@ -13,27 +13,6 @@ from manager.motor_manager import MotorData, MotorThread
 
 
 
-# A mettre ailleurs plus tard
-class CameraCaptureThread(threading.Thread):
-    def __init__(self, frame_queue, stop_event):
-        super().__init__()
-        self.frame_queue = frame_queue
-        self.stop_event = stop_event
-        self.cap = cv2.VideoCapture(0)
-
-    def run(self):
-        while not self.stop_event.is_set():
-            ret, frame = self.cap.read()
-            if not ret:
-                continue
-            # Vider la queue pour ne garder que la frame la plus récente
-            while not self.frame_queue.empty():
-                try:
-                    self.frame_queue.get_nowait()
-                except queue.Empty:
-                    break
-            self.frame_queue.put(frame)
-        self.cap.release()
 
 # A mettre ailleurs plus tard
 class TelemetryCaptureThread(threading.Thread):
@@ -88,24 +67,46 @@ class GlobalInfos:
 # Ce que le USER connait
 class SharedView:
     def __init__(self):
-        self.x = 0
-        self.y = 0
-        self.angle = 0
+        self.lock = threading.Lock()
 
-    def fupdate(self,f):
-            x, y, angle = f(self.x,self.y,self.angle)
-            self.x = x
-            self.y = y
-            self.angle = angle
+        self.id_list = []
+        self.angle1_list = []
+        self.angle2_list = []
+        self.dist_list = []
 
-    
-    def update(self, x, y, angle):
-            self.x = x
-            self.y = y
-            self.angle = angle
-    
-    def get(self):
-        return self.x, self.y, self.angle
+    def get_id_list(self):
+        with self.lock:
+            return self.id_list
+
+    def set_id_list(self, id_list):
+        with self.lock:
+            self.id_list = id_list
+
+    def get_angle1_list(self):
+        with self.lock:
+            return self.angle1_list
+
+    def set_angle1_list(self, angle1_list):
+        with self.lock:
+            self.angle1_list = angle1_list
+        
+    def get_angle2_list(self):
+        with self.lock:
+            return self.angle2_list
+        
+    def set_angle2_list(self, angle2_list):
+        with self.lock:
+            self.angle2_list = angle2_list
+        
+    def get_dist_list(self):
+        with self.lock:
+            return self.dist_list
+        
+    def set_dist_list(self, dist_list):
+        with self.lock:
+            self.dist_list = dist_list
+
+
 
 
 def queue_empty(queue):
@@ -141,7 +142,6 @@ def main():
     event_manager = EventManager(data_motors,global_infos,event_queue,data_queue)
 
     process_manager = ProcessManager(global_infos, shared_view, data_queue,frame_queue,infos_queue,stop_event)
-    camera_thread = CameraCaptureThread(frame_queue, stop_event)
     telemetry_thread = TelemetryCaptureThread(infos_queue, stop_event)
     
     motors_thread.start()
@@ -150,7 +150,6 @@ def main():
     web_manager.start()
 
     process_manager.start()
-    camera_thread.start()
     telemetry_thread.start()
 
     
@@ -182,7 +181,7 @@ def main():
     web_manager.join()
 
     process_manager.join()
-    camera_thread.join()
+    #camera_thread.join()
     telemetry_thread.join()
 
     print("Threads terminés proprement.")

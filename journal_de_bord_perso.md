@@ -16,7 +16,10 @@ Louay : Interface web
 Baptiste : Liaison réseau 
 Clément : configuration RasberyPi
 
-Seance 2 : Documentation API + Choix de la forme du robot
+Seance 2 : Documentation API + Choix de la forme du robot + familiarisation avec les bibliothèques pour ouvrir la caméra + début configuration de la RasberyPi
 
 Seance 3 : Débuts code API + Schéma svg
-+ Montage moteurs etc
++ Montage moteurs etc + mise en place de Git sur tous les ordinateurs + tests moteurs + ouverture de la caméra
+
+
+

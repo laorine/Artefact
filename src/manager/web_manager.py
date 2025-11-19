@@ -1,7 +1,7 @@
 
 import threading
 
-from server_web.app import create_server
+from web_serveur.app import create_server
 from users.web_user import WebUser
 
 # Thread spécial pour le serveur web
@@ -18,11 +18,11 @@ class WebServer(threading.Thread):
 
         # --- Mise en place du serveur ---
 
-        self.app = create_server(self)
+        self.app = create_server(self)  # mettre view 
 
 
     def run(self):
-        print("thread web running")
+        print("THREAD WEB running")
         self.app.run(host='0.0.0.0', port=5000)
         print("fin web")
 
