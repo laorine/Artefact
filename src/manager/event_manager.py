@@ -1,7 +1,7 @@
 
 import time
 import threading
-from motors.nv_deplacements import *
+from motors.nv_deplacements2 import *
 
 
 
@@ -30,17 +30,14 @@ class EventManager:
                 data = self.turn(event_data)
                 self.data_queue.put(data)
 
-
             case "PRINT":
                 print("PRINT")
                 print(event_data["value"])
                 self.data_queue.put("data_print")
 
-
             case "SWITCH_USER":
                 print("SWITCH_USER")
                 self.global_infos.switch_web_controled()
-
                 self.data_queue.put("data_switch")
 
             case "STOP":
@@ -50,17 +47,34 @@ class EventManager:
 
                 self.data_queue.put("data_stop")
 
+            case "AVANCE":
+                dist = float(event_data)
+                print(f"COMMANDE RECUE : AVANCE de {dist} cm")
+                        
+                self.deplacements.avance(dist)
+                        
+                self.data_queue.put("avance_done")
+
+            case "ROTATION":
+                angle = float(event_data)
+                print(f"COMMANDE RECUE : ROTATION de {angle} deg")
+                    
+                self.deplacements.tourne(angle)
+                    
+                self.data_queue.put("rotation_done")
+
+            
             case "TEST":
                     print("BOUTON TEST RECU")
                     self.deplacements.tourne(45)
                     self.data_queue.put("test_finished")
+            
 
 
 
             case _ : 
                 print("event non reconnue") 
                 
-
     def move(self,event_data):
         print("EVENT MANAGER : MOVE ",event_data)
 
