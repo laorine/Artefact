@@ -9,10 +9,13 @@ if ACTIVE_ROBOT_IMPORT:
 
 
 class EventManager:
-    def __init__(self,global_infos,event_queue,data_queue):
+    def __init__(self,data_motors,global_infos,event_queue,data_queue):
         self.global_infos = global_infos
         self.event_queue = event_queue
         self.data_queue = data_queue
+
+        self.data_motors = data_motors
+
 
 
         if ACTIVE_ROBOT_IMPORT:
@@ -73,19 +76,15 @@ class EventManager:
     def move(self,event_data):
         print("EVENT MANAGER : MOVE ",event_data)
 
-        dist = event_data   #pour les tests 
+        is_active = event_data   #pour les tests 
         try:
+            if is_active:
+                self.data_motors.set_vitesse(40,40)
+            else:
+                self.data_motors.set_vitesse(0,0)
 
-            self.robot.avance(dist)
+            print("appel du thread move")    
 
-            print("appel du thread move")
-
-            thread = threading.Thread(target=self.run_action)
-
-            thread.start()
-            thread.join()
-            #self.run_action()
-    
             
         except Exception as e :
 

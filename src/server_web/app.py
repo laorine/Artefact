@@ -39,12 +39,20 @@ def create_server(webthread):
         if not session.get('authentifie'):
             return redirect(url_for('login'))
         direction = request.form['direction']
-        
+
+
+        is_active = True
+        if direction == "avant":
+            is_active = True
+        else:
+            is_active = False
+
+
         # Ici on contrôle le robot
 
-        print("SERVEUR WEB : direction choisi ",direction)
+        print("SERVEUR WEB : direction choisi ",is_active)
 
-        webthread.do(webthread.user.move,direction) 
+        webthread.do(webthread.user.move,is_active) 
         
         return 'Commande envoyée : ' + direction
 
