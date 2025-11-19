@@ -236,7 +236,8 @@ class Camera:
             #    print('No frame, aborting')
             #    break
 
-            print(self.detecte())
+            print(self.frame())
+            #print(self.detecte())
 
             #self.show_frame()  (la cam ne marche pas )
 

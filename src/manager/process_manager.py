@@ -44,11 +44,12 @@ class ProcessManager(threading.Thread):
 
 
             # --- Gestion camera --- 
-            print(self.camera.frame())
+            
+            #print(self.camera.frame())
 
 
-            #id_list, angle1_list, angle2_list, dist_list = self.camera.detecte()
-            #print(id_list, angle1_list, angle2_list, dist_list)
+            id_list, angle1_list, angle2_list, dist_list = self.camera.detecte()
+            print(id_list, angle1_list, angle2_list, dist_list)
                 
 
                 
