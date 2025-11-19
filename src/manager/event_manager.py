@@ -52,7 +52,7 @@ class EventManager:
 
             case "TEST":
                     print("BOUTON TEST RECU")
-                    self.deplacements.tourne(20)
+                    self.deplacements.avance(-20)
                     self.data_queue.put("test_finished")
 
 
