@@ -154,6 +154,9 @@ class Camera:
         return True
 
 
+    def frame(self):
+        RET, frame = self.camera.read()
+        return frame
 
     def detecte(self):
 
