@@ -42,7 +42,7 @@ class MotorThread(threading.Thread):
         self.local_ticks_gauche = 0
         self.local_ticks_droit = 0
 
-        self.c.set_motor_shutdown_timeout()
+        self.c.set_motor_shutdown_timeout(5)
 
 
     def run(self):
