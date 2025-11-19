@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mini-voiture</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        padding: 20px;
+        background: linear-gradient(135deg, #dae2f8, #d6a4a4);
+      }
+
+      h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      video {
+        border: 3px solid #444;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      #toggleBtn {
+        display: block;
+        margin: 0 auto 20px auto;
+        padding: 12px 28px;
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        background-color: red;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s;
+      }
+
+      #toggleBtn:hover {
+        transform: scale(1.05);
+      }
+
+      #toggleBtn:active {
+        transform: scale(0.95);
+      }
+      #message {
+        font-size: 18px;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #333;
+      }
+
+      #controls {
+        display: grid;
+        grid-template-columns: 100px 100px 100px;
+        grid-template-rows: 100px 100px 100px;
+        gap: 15px;
+        justify-content: center;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      #controls button {
+        font-size: 18px;
+        padding: 15px;
+        border: 2px solid #444;
+        border-radius: 8px;
+        background-color: #f0f0f0;
+        cursor: pointer;
+        transition: background-color 0.1s, transform 0.1s;
+      }
+
+      #controls button:hover {
+        transform: scale(1.05);
+      }
+
+      #controls button:active {
+        transform: scale(1.05);
+      }
+      #controls button.active {
+        background-color: #007bff;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Interface Mini-voiture</h1>
+
+    <video id="camera" width="320" height="240" autoplay></video>
+
+    <button id="toggleBtn">OFF</button>
+
+    <div id="message"></div>
+
+    <div id="controls">
+      <div></div>
+      <button id="up">
+        <img src="arrows/up-arrow.png" alt="Avant" width="40" />
+      </button>
+      <div></div>
+      <button id="left">
+        <img src="arrows/left-arrow.png" alt="Avant" width="40" />
+      </button>
+      <button id="stop">STOP</button>
+      <button id="right">
+        <img src="arrows/right-arrow.png" alt="Avant" width="40" />
+      </button>
+      <div></div>
+      <button id="down">
+        <img src="arrows/down-arrow.png" alt="Avant" width="40" />
+      </button>
+      <div></div>
+    </div>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>
