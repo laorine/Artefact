@@ -12,8 +12,8 @@ class Deplacements:
     DISTANCE_ENTRE_ROUES = 14.9 
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
-    VITESSE_LIN = 35
-    VITESSE_T = 20
+    VITESSE_LIN = 40
+    VITESSE_T = 25
 
     def __init__(self, motor_data):
         self.md = motor_data
