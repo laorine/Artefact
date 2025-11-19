@@ -67,28 +67,28 @@ class EventManager:
 
         match (up,down,right,left):
             case (True,False,False,False):
-                self.data_motors.set_vitesse(30,30)
+                self.data_motors.set_vitesse(40,40)
 
             case (True,False,True,False):
-                self.data_motors.set_vitesse(40,30)
+                self.data_motors.set_vitesse(50,40)
 
             case (True,False,False,True):
-                self.data_motors.set_vitesse(30,40)
+                self.data_motors.set_vitesse(40,50)
 
             case (False,True,False,False):
-                self.data_motors.set_vitesse(-30,-30)
+                self.data_motors.set_vitesse(-40,-40)
 
             case (False,True,True,False):
-                self.data_motors.set_vitesse(-40,-30)
+                self.data_motors.set_vitesse(-50,-40)
 
             case (False,True,False,True):
-                self.data_motors.set_vitesse(-30,-40)
+                self.data_motors.set_vitesse(-40,-50)
 
             case (False,False,True,False):
-                self.data_motors.set_vitesse(20,-20)
+                self.data_motors.set_vitesse(30,-30)
 
             case (False,False,False,True):
-                self.data_motors.set_vitesse(-20,20)
+                self.data_motors.set_vitesse(-30,30)
 
             case _ :
                 self.data_motors.set_vitesse(0,0)
