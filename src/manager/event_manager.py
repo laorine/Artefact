@@ -33,6 +33,7 @@ class EventManager:
     def run(self):
 
         name, event, event_data = self.event_queue.get()
+        time.sleep(1)
 
         match event:
 
