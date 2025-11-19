@@ -66,7 +66,7 @@ class MotorThread(threading.Thread):
             vitesse_gauche, vitesse_droite = self.data_motors.get_vitesse()
             print("vitesse gauche",vitesse_gauche,"vitesse droite",vitesse_droite)
 
-            if vitesse_gauche != 0 or vitesse_droite != 0:
+            if vitesse_gauche != 0 and vitesse_droite != 0:
 
                 (ticks_gauche, ticks_droite) = self.c.get_relative_encoder_ticks(self.rel)
                 self.data_motors.add_ticks(ticks_gauche, ticks_droite)

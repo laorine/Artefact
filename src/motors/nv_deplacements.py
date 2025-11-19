@@ -9,7 +9,7 @@ class Deplacements:
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
     
 
-    DISTANCE_ENTRE_ROUES = 14.9 
+    DISTANCE_ENTRE_ROUES = 12
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
     VITESSE_LIN = 40
@@ -41,6 +41,8 @@ class Deplacements:
             # Distance parcourue depuis le début de la fonction
             delta_g = abs(curr_g - start_g)
             delta_d = abs(curr_d - start_d)
+            print(f"d : {delta_d}")
+            print(f"g : {delta_g}")
             moyenne = (delta_g + delta_d) / 2.0
 
             if moyenne >= ticks_cible:
