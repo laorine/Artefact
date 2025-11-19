@@ -3,11 +3,11 @@ from flask import jsonify
 
 #from server_web.script import move_robot, position_robot
 
-from view import view
+from .view import view
 
 PASSWORD = "2593"
 
-def create_server(webthread, view):
+def create_server(webthread):
 
 
     app = Flask(__name__)
@@ -48,8 +48,6 @@ def create_server(webthread, view):
 
         if webthread is not None:
             webthread.do(webthread.user.move,data) 
-
-
 
         return 'Commande envoyée'
 

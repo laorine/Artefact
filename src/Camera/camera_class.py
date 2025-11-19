@@ -75,7 +75,7 @@ class Camera:
                 #cv2.circle(frame, (cx, cy), 5, (0, 255, 0), -1)
                 #cv2.putText(frame, f"ID {ids[i][0]}", (cx + 10, cy),
                 #           cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 0, 0), 2)
-        print(ids)
+        #print(ids)
 
         if ids is not None:
             mss=np.zeros(len(ids))
@@ -236,7 +236,7 @@ class Camera:
             #    print('No frame, aborting')
             #    break
 
-            print(self.frame())
+            #print(self.frame())
             #print(self.detecte())
 
             #self.show_frame()  (la cam ne marche pas )

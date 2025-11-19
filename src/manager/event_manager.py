@@ -3,8 +3,6 @@ import time
 import threading
 
 
-
-
 class EventManager:
     def __init__(self,data_motors,global_infos,event_queue,data_queue):
         self.global_infos = global_infos
@@ -49,9 +47,53 @@ class EventManager:
 
                 self.data_queue.put("data_stop")
 
+            case "MOVE_WEB":
+                data = self.move_web(event_data)
+                self.data_queue.put("data_move_web")
+
 
             case _ : 
                 print("event non reconnue") 
+
+    def move_web(self,d):
+
+        print("MOVE WEB")
+
+        up = d["ArrowUp"]
+        down = d["ArrowDown"]
+        right = d["ArrowRight"]
+        left = d["ArrowLeft"]
+        
+
+        match (up,down,right,left):
+            case (True,False,False,False):
+                self.data_motors.set_vitesse(30,30)
+
+            case (True,False,True,False):
+                self.data_motors.set_vitesse(40,30)
+
+            case (True,False,False,True):
+                self.data_motors.set_vitesse(30,40)
+
+            case (False,True,False,False):
+                self.data_motors.set_vitesse(-30,-30)
+
+            case (False,True,True,False):
+                self.data_motors.set_vitesse(-40,-30)
+
+            case (False,True,False,True):
+                self.data_motors.set_vitesse(-30,-40)
+
+            case (False,False,True,False):
+                self.data_motors.set_vitesse(20,-20)
+
+            case (False,False,False,True):
+                self.data_motors.set_vitesse(-20,20)
+
+            case _ :
+                self.data_motors.set_vitesse(0,0)
+
+        return "data_move"
                 
 
     def move(self,event_data):

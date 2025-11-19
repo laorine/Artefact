@@ -16,6 +16,10 @@ class WebUser(User):
     def move(self,direction):
         #dist = 15 # dist par defaut
         #deg = 45
+
+        self.add_event("MOVE_WEB",direction)
+
+        """"
         match direction:
             case "avant":
                 self.add_event("MOVE",1)
@@ -29,6 +33,9 @@ class WebUser(User):
                 self.add_event("TURN",1)
 
             case "STOP":
-                self.add_event("STOP",None)
+                self.add_event("STOP",None)"""
+
+
+                
             
             

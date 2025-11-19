@@ -181,7 +181,7 @@ def main():
     web_manager.join()
 
     process_manager.join()
-    camera_thread.join()
+    #camera_thread.join()
     telemetry_thread.join()
 
     print("Threads terminés proprement.")
