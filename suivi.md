@@ -306,7 +306,8 @@ La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
 ### TH 3-4
 
 #### Pendant la séance
-Jeanne, Baptiste : Design du robot, prise de mesure et premiers plans
+Jeanne: familiarisation avec les bibliothèques pour ouvrir la caméra
+Baptiste, Jeanne : Design du robot, prise de mesure et premiers plans
 Clément, Laorine : Mise en place de l'OS PI Lite 64 et configuration Git pour chacun des membres
 Louay : Documention et essaies pour l'interface web
 
@@ -318,11 +319,12 @@ Documentaions réseau + web
 ### TH 5-6
 
 #### Pendant la séance
-Jeanne :
-Baptiste : 
-Laorine :
-Louay :
-Clément :
+Tout le monde : mise en place de Git sur tous les ordinateurs
+Jeanne :ouverture de la caméra
+Baptiste : Débuts code API + Schéma svg
+Laorine : tests moteurs
+Louay : développement web
+Clément : connexion de la rasberyPi au wifi
 
 #### À prévoir pour la prochaine séance
 
@@ -330,11 +332,11 @@ Clément :
 ### TH 7-8
 
 #### Pendant la séance
-Jeanne :
-Baptiste : 
+Jeanne : modification des paramètres de la caméra + premiers tests détection balises
+Baptiste : fin schémas découpe
 Laorine :
-Louay :
-Clément :
+Louay : Manipulation des boutons et commandes
+Clément : reflexion sur l'architecture
 
 #### À prévoir pour la prochaine séance
 
@@ -343,11 +345,12 @@ Clément :
 ### TH 9-10
 
 #### Pendant la séance
-Jeanne :
-Baptiste : 
-Laorine :
-Louay :
+Jeanne : detection balise ok + début de la détermination de la distance (estimation de la focale)
+Baptiste : remédiation des problèmes de découpes
+Laorine : premiers tests de moteurs avec la carte
+Louay : Premiers essaies de communication avec Flask et interface login
 Clément :
+
 
 #### À prévoir pour la prochaine séance
 
@@ -355,13 +358,24 @@ Clément :
 ### TH 11-12
 
 #### Pendant la séance
-Jeanne :
+Jeanne : détermination de la distance ok + détermination de l'angle entre l'axe optique de la caméra et la position du marqueur/balise (angle 1) ok
 Baptiste : 
 Laorine :
-Louay :
+Louay : Mise en place baterrie et schéma de cercle
 Clément :
+
+PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
+![alt text](image-1.png)
 
 #### À prévoir pour la prochaine séance
 
+### TH 12-13
+
+#### Pendant la séance
+Jeanne : détermination de l'angle entre la normale au marqueur et la position de la caméra (angle 2) ok + tests pour vérifier que toutes les mesures sont ok
+Baptiste : 
+Laorine :
+Louay : Essaies de finalisation de communication de l'interface avec le serveur
+Clément :
 
 **A compléter ...*
