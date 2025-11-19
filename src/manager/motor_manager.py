@@ -22,7 +22,7 @@ class MotorData:
             self.vitesse_droite = vitesse_droite
 
 
-    def set_tick(self,ticks_gauche,ticks_droit):
+    def set_ticks(self,ticks_gauche,ticks_droit):
         with self.lock:
             self.ticks_gauche = ticks_gauche
             self.ticks_droit = ticks_droit
