@@ -30,5 +30,8 @@ class WebUser(User):
 
             case "STOP":
                 self.add_event("STOP",None)
+
+            case "TEST":
+                self.add_event("TEST",None)
             
             

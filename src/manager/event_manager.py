@@ -1,6 +1,7 @@
 
 import time
 import threading
+from motors.nv_deplacements import *
 
 
 
@@ -11,7 +12,8 @@ class EventManager:
         self.event_queue = event_queue
         self.data_queue = data_queue
 
-        self.data_motors = data_motors    
+        self.data_motors = data_motors  
+        self.deplacements = Deplacements(data_motors)  
 
 
     def run(self):
@@ -47,6 +49,11 @@ class EventManager:
                 self.data_motors.set_vitesse(0,0)
 
                 self.data_queue.put("data_stop")
+
+            case "TEST":
+                print("TEST")
+                self.deplacements.avance(10)
+
 
 
             case _ : 

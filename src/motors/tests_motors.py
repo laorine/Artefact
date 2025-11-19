@@ -3,11 +3,12 @@
 from motors.deplacements import *
 import time
 from math import pi
+from manager.motor_manager import *
 
 print("Tests moteurs ")
-
+data_motors = MotorData()
 try:
-    robot = Deplacements()
+    robot = Deplacements(data_motors)
 
     print(f"\nValeurs actuelles : Ticks={robot.NB_TICKS_PAR_TOUR}, Ecartement={robot.DISTANCE_ENTRE_ROUES}")
 

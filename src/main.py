@@ -134,7 +134,7 @@ def main():
     web_manager = WebServer(global_infos, shared_view, event_queue)
 
     data_motors = MotorData()
-
+    
     motors_thread = MotorThread(data_motors,stop_event)
 
 

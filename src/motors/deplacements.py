@@ -3,44 +3,48 @@
 from motors.controller import *
 import time
 from math import pi, cos, sin, radians, degrees, copysign
+from manager.bot_manager import *
+
 
 class Deplacements :
 
-    NB_TICKS_PAR_TOUR = 2684 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3850)
+    NB_TICKS_PAR_TOUR = 2800 #theorie : 120=nb tour axe moteur par tour de roue * 8=nb impulsions pour chaque tour d'axe (3830)
     DIAMETRE = 6.3 #(cm) A preciser avec tests
     CIRCONFERANCE_ROUE = DIAMETRE * pi # environ 19.8 cm
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE # environ 155.55
     VITESSE_TICKS = 40
 
-    DISTANCE_ENTRE_ROUES = 14 #(cm) A preciser
+    DISTANCE_ENTRE_ROUES = 14.9 #(cm) A preciser
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi # environ 46.9 cm
 
     #Initialisation de la carte moteur
-    def __init__ (self) :
+    def __init__ (self, data_motors) :
         print("Initialisation du contrôleur moteur...")
-        self.c = Controller()
+        #self.c = Controller()
+
+        self.dm = data_motors
 
         #On initialise la position
-        self.x = 0 #cm
+        """self.x = 0 #cm
         self.y = 0 #cm
         self.angle=0 #degre
-        self.etat = "NEUTRE" # NEUTRE, AVANCE, TOURNE
+        self.etat = "NEUTRE" # NEUTRE, AVANCE, TOURNE"""
 
         #objectif d'un deplacement
-        self.ticks_gauche = 0
-        self.ticks_droite = 0
-        #deja parcourru lors d'un deplacement
+        #self.ticks_gauche = 0
+        #self.ticks_droite = 0
+        """#deja parcourru lors d'un deplacement
         self.ticks_parcourus_gauche = 0
-        self.ticks_parcourus_droite = 0
+        self.ticks_parcourus_droite = 0"""
 
-        self.rel = self.c.new_relative()
+        #self.rel = self.c.new_relative()
 
-        self.vitesse_droite = self.VITESSE_TICKS
-        self.vitesse_gauche = self.VITESSE_TICKS
+        #self.vitesse_droite = data_motors.vitesse_droite
+        ##self.vitesse_gauche = data_motors.vitesse_gauche
 
         #On met les moteurs a l'arret au demarrage
-        self.c.set_motor_shutdown_timeout(5)
-        self.standby()
+        #self.c.set_motor_shutdown_timeout(2)
+        #self.standby()
         print("Moteurs initialisé.")
     
     #Renvoie nb ticks par roue pour parcourir une distance
@@ -53,23 +57,28 @@ class Deplacements :
 
     # distance (cm) -> avance en ligne droite
     def avance(self, distance : float) :
-        if self.etat != "NEUTRE" :
+        """if self.etat != "NEUTRE" :
             print("Action 'avance' ignorée (déjà en mouvement)")
-            return
+            return"""
         
         nb_ticks = self.distance_to_ticks(distance)
 
+        debut_g, debut_d = self.dm.get_ticks()
+        debut_moyenne = (debut_g + debut_d) / 2.0
+
+        obj = debut_moyenne + nb_ticks
+        """
         if distance > 0 :
             self.vitesse_droite = self.VITESSE_TICKS
             self.vitesse_gauche = self.VITESSE_TICKS
         else :
             self.vitesse_droite = -self.VITESSE_TICKS
-            self.vitesse_gauche = -self.VITESSE_TICKS
+            self.vitesse_gauche = -self.VITESSE_TICKS"""
         
-        print(f"On avance de {distance} cm")
-        self.etat = "AVANCE"
+        print(f"Départ: {debut_moyenne}, Objectif: {obj} (Distance: {nb_ticks} ticks)")
+        #self.etat = "AVANCE"
 
-        self.debut_mvt(nb_ticks, nb_ticks)
+        self.debut_mvt(obj, obj)
 
     # angle en degre
     def tourne(self, angle : float) :
@@ -96,7 +105,7 @@ class Deplacements :
     #Fin action
     def standby(self):
         self.c.set_motor_speed(0,0)
-        self.c.set_motor_shutdown_timeout(1)
+        self.c.set_motor_shutdown_timeout(0.2)
         self.etat = "NEUTRE"
         self.ticks_gauche = 0
         self.ticks_droite = 0
@@ -119,7 +128,7 @@ class Deplacements :
         ticks_parcourus_moyen = (abs(self.ticks_parcourus_gauche) + abs(self.ticks_parcourus_droite)) / 2.0
         ticks_moyen = (abs(self.ticks_gauche) + abs(self.ticks_droite)) / 2.0
         ticks_restants = ticks_moyen - ticks_parcourus_moyen
-        
+
         # Si erreur_sync > 0 la gauche est en avance
         erreur_sync = abs(self.ticks_parcourus_gauche) - abs(self.ticks_parcourus_droite)
 
@@ -127,11 +136,11 @@ class Deplacements :
         # Si ton robot oscille gauche/droite, baisse à 0.2
         # S'il ne se corrige pas assez vite, monte à 0.8
         Kp = 0.5 
-        #correction = int(erreur_sync * Kp)
+        correction = int(erreur_sync * Kp)
 
-        VITESSE_MIN = 15 # augmente si n'atteint pas cible
+        VITESSE_MIN = 5 # augmente si n'atteint pas cible
 
-        SEUIL_FREINAGE = 2500 # augmente si depasse cible
+        SEUIL_FREINAGE = 3500 # augmente si depasse cible
 
         vitesse_base = self.VITESSE_TICKS
 
@@ -140,29 +149,17 @@ class Deplacements :
             ratio = ticks_restants / SEUIL_FREINAGE
             vitesse_base = int(VITESSE_MIN + (self.VITESSE_TICKS - VITESSE_MIN) * ratio)
             
-        print("vitesse base",vitesse_base)
 
-       # val_g = vitesse_base - correction
-       # val_d = vitesse_base + correction
-        
-       # print("val g",val_g)
-        #print("val d",val_d)
-
+        val_g = vitesse_base - correction
+        val_d = vitesse_base + correction
         
         # On s'assure que la vitesse ne tombe pas sous 0 à cause d'une trop grosse correction
-        #val_g = max(0, val_g)
-        #val_d = max(0, val_d)
+        val_g = max(0, val_g)
+        val_d = max(0, val_d)
 
         #on garde le signe
-        self.vitesse_gauche = int(copysign(vitesse_base, self.ticks_gauche))
-        self.vitesse_droite = int(copysign(vitesse_base, self.ticks_droite))
-
-        print("vitesse droite",self.vitesse_droite)
-        print("vitesse gauche",self.vitesse_gauche)
-        #self.vitesse_gauche = int(copysign(self.VITESSE_TICKS, self.ticks_gauche))
-        #self.vitesse_droite = int(copysign(self.VITESSE_TICKS, self.ticks_droite))
-
-
+        self.vitesse_gauche = int(copysign(val_g, self.ticks_gauche))
+        self.vitesse_droite = int(copysign(val_d, self.ticks_droite))
         self.c.set_motor_speed(self.vitesse_gauche, self.vitesse_droite)
 
 
@@ -171,6 +168,7 @@ class Deplacements :
             print(f"ticks voulu g : {self.ticks_gauche}, d : {self.ticks_droite}")
             print(f"ticks reels g : {self.ticks_parcourus_gauche}, d : {self.ticks_parcourus_droite}")
             self.standby()
+            self.c.set_motor_shutdown_timeout(3)
             self.VITESSE_TICKS = 40
     
 
