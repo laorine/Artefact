@@ -43,7 +43,9 @@ class EventManager:
 
             case "STOP":
                 print("STOP")
-                self.global_infos.set_is_running(False)
+                #self.global_infos.set_is_running(False)
+                self.data_motors.set_vitesse(0,0)
+
                 self.data_queue.put("data_stop")
 
 
@@ -55,15 +57,12 @@ class EventManager:
         print("EVENT MANAGER : MOVE ",event_data)
 
 
-        is_active = event_data   #pour les tests 
-        try:
-            if is_active:
-                print("set vitesse avance ")    
-                self.data_motors.set_vitesse(30,30)
-            else:
-                print("set vitesse stop")    
-                self.data_motors.set_vitesse(0,0)
+        signe = event_data   #pour les tests 
+        vitesse = 30
 
+        try:
+            print("set vitesse move ")    
+            self.data_motors.set_vitesse(signe*vitesse,signe*vitesse)
 
             
         except Exception as e :
@@ -75,12 +74,12 @@ class EventManager:
     def turn(self,event_data):
         print("EVENT MANAGER : TURN",event_data)
 
-        deg = event_data   #pour les tests 
+        signe = event_data   #pour les tests 
+        vitesse = 20
         try:
 
-            self.robot.tourne(deg)
-
-            print("appel du thread turn")
+            print("set vitesse turn ")    
+            self.data_motors.set_vitesse(-signe*vitesse,signe*vitesse)
 
                 
             #self.run_action()

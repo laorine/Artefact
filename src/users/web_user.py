@@ -18,14 +18,17 @@ class WebUser(User):
         #deg = 45
         match direction:
             case "avant":
-                self.add_event("MOVE",True)
+                self.add_event("MOVE",1)
             case "arriere":
-                self.add_event("MOVE",False)
+                self.add_event("MOVE",-1)
 
             case "droite":
-                self.add_event("TURN",False)
+                self.add_event("TURN",-1)
 
             case "gauche":
-                self.add_event("TURN",False)
+                self.add_event("TURN",1)
+
+            case "STOP":
+                self.add_event("STOP",None)
             
             
