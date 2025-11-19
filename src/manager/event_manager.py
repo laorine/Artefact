@@ -76,6 +76,8 @@ class EventManager:
 
             self.robot.avance(dist)
 
+            print("appel du thread move")
+
             self.motor_thread.start()
             self.motor_thread.join()
             #self.run_action()
@@ -94,6 +96,9 @@ class EventManager:
         try:
 
             self.robot.tourne(deg)
+
+            print("appel du thread turn")
+
 
             self.motor_thread.start()
             self.motor_thread.join()
