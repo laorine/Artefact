@@ -10,7 +10,7 @@ class DeplacementsLocal:
     CIRCONFERANCE_ROUE = DIAMETRE * pi 
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
     
-    DISTANCE_ENTRE_ROUES = 14
+    DISTANCE_ENTRE_ROUES = 15
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
     VITESSE_LIN = 40
@@ -116,6 +116,10 @@ if __name__ == "__main__":
         robot.avance(20) # Avance de 20cm
         time.sleep(1)
         robot.tourne(90) # Tourne de 90 deg
+        time.sleep(1)
+        robot.avance(-50) # Avance de 20cm
+        time.sleep(1)
+        robot.tourne(-360) # Tourne de 90 deg
     except KeyboardInterrupt:
         robot.c.set_raw_motor_speed(0, 0)
         print("Arrêt d'urgence")
