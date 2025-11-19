@@ -274,7 +274,13 @@
       buttons.right.addEventListener("click", () => sendCommand("Droite"));
       buttons.stop.addEventListener("click", () => sendCommand("Stop"));
 
-      const keys = {};
+      const keys = {
+        ArrowUp: false,
+        ArrowDown: false,
+        ArrowLeft: false,
+        ArrowRight: false,
+      };
+
       document.addEventListener("keydown", (event) => {
         keys[event.key] = true;
         changeretat();
@@ -455,7 +461,7 @@
       }
 
       function sendetat(command) {
-        fetch("/switch", {
+        fetch("/etat", {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: "etat=" + command,
@@ -471,9 +477,14 @@
             let x = data.position[0];
             let y = data.position[1];
             pos(x, y); // ta fonction existante pour afficher x/y sur le cercle
-
+            // Mise à jour du texte HTML de la position
+            document.getElementById("posx").textContent = x;
+            document.getElementById("posy").textContent = y;
             // RÉCUPÉRATION BATTERIE
             battery(data.battery); // ta fonction existante (barres vertes)
+            // Mise à jour du texte niveau batterie
+            document.querySelector("#bloc3 p").textContent =
+              "Niveau batterie : " + data.battery + "%";
 
             // RÉCUPÉRATION PUISSANCE (wattmètre)
             add(new Date().toLocaleTimeString(), data.wattmetre); // ajoute au graphique
