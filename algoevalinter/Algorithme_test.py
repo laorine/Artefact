@@ -9,6 +9,7 @@ import math
 from mouvements import DeplacementsLocal
 
 robot = DeplacementsLocal()
+cam=Camera()
 
 ###----Mouvements------###
 
@@ -72,7 +73,7 @@ position_initiale = None
 #Fonctions auxiliaires
 
 def retour_camera():
-    (ID, ANGLE1, ANGLE2, DIST)=detecte()
+    (ID, ANGLE1, ANGLE2, DIST)=cam.detecte()
     return (ID, ANGLE1, DIST)
 
 def is_fin_course():
