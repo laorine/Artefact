@@ -186,6 +186,13 @@ def capturer_drapeau_central():
     while not id_centrale in ID:  #Tant que tu ne vois pas de drapeau
         avance(d_visibilité)
         (ID, ANGLE1, DIST)=retour_camera()
+
+    get_index(id_centrale)
+    while DIST[id_centrale] > d_visibilité:
+        avance(d_visibilité)
+        (ID, ANGLE1, DIST)=retour_camera()
+        get_index(id_centrale)
+
     
     if 0 in ID:
 
