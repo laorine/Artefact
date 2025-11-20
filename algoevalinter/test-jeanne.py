@@ -47,7 +47,7 @@ def strategie_balise_centre():
                     #idx = ids.index(id_cible)
                     dist_cible = distances[idx]
                     angle1_cible = angle1[idx]
-                    if abs(angle1_cible)<20:
+                    if abs(angle1_cible)<15:
                         robot.avance(10)
                         time.sleep(2)
                     else :
@@ -106,7 +106,7 @@ def strategie_balise_centre():
                     idx = ids_list.index(id_cible)
                     dist_cible = distances[idx]
                     angle1_cible = angle1[idx]
-                    if abs(angle1_cible)<20:
+                    if abs(angle1_cible)<15:
                         robot.avance(10)
                         time.sleep(2)
                     else :
@@ -158,7 +158,7 @@ def approche_balise(id_cible,dist_cible):
         idx = ids_list.index(id_cible)
         dist_cible = distances[idx]
         angle1_cible = angle1[idx]
-        if abs(angle1_cible)<20:
+        if abs(angle1_cible)<15:
             robot.avance(10)
             time.sleep(2)
         else :
