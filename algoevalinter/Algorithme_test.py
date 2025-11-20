@@ -47,7 +47,7 @@ def tourne(a):
 
 # CONSTANTES
 
-d_visibilité = 30      #cm à compléter = Distance à avancer pour voir avec certitude un drapeau (face ou côté)
+d_visibilité = 20      #cm à compléter = Distance à avancer pour voir avec certitude un drapeau (face ou côté)
 d_central = 50         #cm à compléter = Distance à la balise 1 ou 3 pour déterminer avec certitude s'il y a un drapeau aux secteurs extrêmes
 d2 = 30                #cm à compléter = Distance à la balise 2 pour être sûr qu'il y a ou non un drapeau dans le secteur juxtaposé
 d_proche = 40          #cm à compléter = Distance à avancer vers le milieu du secteur suivant pour être sûr qu'il y a ou non un drapeau
