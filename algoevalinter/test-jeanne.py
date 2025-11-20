@@ -2,7 +2,7 @@
 
 import time
 from mouvements import *
-from Camera import *
+from camera_class import *
 
 
 robot=DeplacementsLocal()
