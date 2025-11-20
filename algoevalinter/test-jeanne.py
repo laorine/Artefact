@@ -34,6 +34,7 @@ def strategie_balise_centre():
                     if len(ids) == 0 or id_cible not in ids :
                         print("Perte de la balise ! On arrête l'approche.")
                         robot.avance(-10)
+                        time.sleep(2)
                         robot.tourne(10)
 
 
@@ -43,11 +44,14 @@ def strategie_balise_centre():
                     angle1_cible = angle1[idx]
                     if abs(angle1_cible)<20:
                         robot.avance(10)
+                        time.sleep(2)
                     else :
                         if angle1_cible > 0:    #attention pas super sure
-                            robot.tounre(-10)  #droite
+                            robot.tounre(-10) 
+                            time.sleep(2) #droite
                         else :
                             robot.tourne(10)
+                            time.sleep(2)
                 print("Objectif atteint : distance 20 cm")
                 time.sleep(1)
                 robot.tourne(360)
@@ -56,12 +60,12 @@ def strategie_balise_centre():
         else :
             print("Aucune balise trouvée → rotation de 10°")
             robot.tourne(-10)
-            time.sleep(0.3)
+            time.sleep(2)
         # aucune balise vue → on tourne un peu
 
 
     robot.tourne(50)
-    time.sleep(0.5)
+    time.sleep(2)
 
     # --- Balayage de recherche ---
     for i in range(3):
@@ -85,7 +89,9 @@ def strategie_balise_centre():
                     if len(ids) == 0 or id_cible not in ids :
                         print("Perte de la balise ! On arrête l'approche.")
                         robot.avance(-10)
+                        time.sleep(2)
                         robot.tourne(-10)
+                        time.sleep(2)
 
                     # on récupère les nouvelles valeurs
                     idx = ids.index(id_cible)
@@ -93,20 +99,24 @@ def strategie_balise_centre():
                     angle1_cible = angle1[idx]
                     if abs(angle1_cible)<20:
                         robot.avance(10)
+                        time.sleep(2)
                     else :
                         if angle1_cible > 0:    #attention pas super sure
-                            robot.tounre(-10)  #droite
+                            robot.tounre(-10)
+                            time.sleep(2)  #droite
                         else :
                             robot.tourne(10)
+                            time.sleep(2)
                 print("Objectif atteint : distance 20 cm")
                 time.sleep(1)
                 robot.tourne(360)
+                time.sleep(2)
                 return True
 
         else :
             print("Aucune balise trouvée → rotation de 10°")
             robot.tourne(10)
-            time.sleep(0.3)
+            time.sleep(2)
         # aucune balise vue → on tourne un peu
 
 
@@ -126,7 +136,9 @@ def approche_balise(id_cible,dist_cible):
         if len(ids) == 0 or id_cible not in ids :
             print("Perte de la balise ! On arrête l'approche.")
             robot.avance(-10)
+            time.sleep(2)
             robot.tourne(10)
+            time.sleep(2)
     
     
         # on récupère les nouvelles valeurs
@@ -135,14 +147,18 @@ def approche_balise(id_cible,dist_cible):
         angle1_cible = angle1[idx]
         if abs(angle1_cible)<20:
             robot.avance(10)
+            time.sleep(2)
         else :
             if angle1_cible > 0:    #attention pas super sure
-                robot.tounre(-10)  #droite
+                robot.tounre(-10) 
+                time.sleep(2) #droite
             else :
                 robot.tourne(10)
+                time.sleep(2)
     print("Objectif atteint : distance 20 cm")
     time.sleep(1)
     robot.tourne(360)
+    time.sleep(2)
     return True
 
 def scan_360():
@@ -154,7 +170,7 @@ def scan_360():
 
     for step in range(12):
         robot.tourne(30)
-        time.sleep(0.2)
+        time.sleep(2)
 
         ids, angle1, angle2, distances = cam.detecte()
 
@@ -189,9 +205,9 @@ def strategie_recherche_balises():
 
         print("Aucune balise détectée : repositionnement du robot...")
         robot.tourne(-45)  # rotation vers la droite
-        time.sleep(0.3)
+        time.sleep(2)
         robot.avance(30)
-        time.sleep(0.3)
+        time.sleep(2)
 
 if __name__ == "__main__":
     strategie_balise_centre()
