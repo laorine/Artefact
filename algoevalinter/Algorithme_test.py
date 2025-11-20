@@ -1,12 +1,12 @@
-from Scrypte.API import arreter_course, capture, demarrer_course, maj_position
+from API import arreter_course, capture, demarrer_course, maj_position
 from time import sleep
-from Scrypte.Camera import detecte
+from Camera import detecte
 from collections import deque
 import math
 
 #Mouvements moteurs
 
-from Scrypte.mouvements import DeplacementsLocal
+from mouvements import DeplacementsLocal
 
 robot = DeplacementsLocal()
 
