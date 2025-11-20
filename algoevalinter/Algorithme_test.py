@@ -100,25 +100,25 @@ def approche_drapeau(num, dist_cible):
     if idefix is None:
         return
     tourne(ANGLE1[idefix])
-    sleep(0.6)
+    sleep(2)
     (ID, ANGLE1, DIST)=retour_camera()
     while DIST[idefix] > dist_cible:
         avance(20)
-        sleep(0.6)
+        sleep(2)
         (ID, ANGLE1, DIST)=retour_camera()
         idefix = get_index(num, ID)
         if idefix is None:
             return
         tourne(ANGLE1[idefix])
         (ID, ANGLE1, DIST)=retour_camera()
-        sleep(0.6)
+        sleep(2)
 
 
 def oriente_drapeau(num):
     (ID, ANGLE1, DIST)=retour_camera()    
     while num not in ID:
         tourne(theta)
-        sleep(0.6)
+        sleep(2)
         (ID, ANGLE1, DIST)=retour_camera()    
 
     return
