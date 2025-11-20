@@ -39,9 +39,9 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
-| Conception robot      | Groupe        | 14/10       | Date         |  23/10      | Date         | 24/10        | N/A          |
+| Conception robot      | Groupe        | 14/10       | 6/11         |  N/A      | 12/11         | N/A        | N/A          |
 | Config. Rasberry      | Clément           | 26/09       | Date         | 30/10       | Date         | 14/11        | N/A          |
-| Contrôle déplacements | Laorine           | 14/10      | Date         | 30/10       | Date         | 14/11       | Date         |
+| Contrôle déplacements | Laorine           | 14/10      | 8/10         | 30/10       | 11/11         | 14/11       | 18/11         |
 | Logique ctrl et suivi | Baptiste           | 14/10       | Date         | Date       | Date      | 14/11       | Date         |
 | Interface. Web ctrl   | Louay           | 20/10       | Date         | 01/11       | Date         | 14/11       | Date         |
 | Détection balises     | Jeanne           | 30/10       | Date         | Date       | Date         | 14/11       | Date         |
@@ -287,7 +287,7 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 *Pour le suivi de vos séances, notez ce qui a été fait pendant la séance, et ce qui doit être préparé pour avant la prochaine séance.
 La forme est libre, conservez juste le titre des séances (_TH X-Y_).*
-
+On part du principe que seance 1 = th 1 et 2
 ### TH 1-2
 
 #### Pendant la séance
@@ -322,7 +322,7 @@ Documentaions réseau + web
 Tout le monde : mise en place de Git sur tous les ordinateurs
 Jeanne :ouverture de la caméra
 Baptiste : Débuts code API + Schéma svg
-Laorine : tests moteurs
+Laorine : branchements
 Louay : développement web
 Clément : connexion de la rasberyPi au wifi
 
@@ -334,7 +334,7 @@ Clément : connexion de la rasberyPi au wifi
 #### Pendant la séance
 Jeanne : modification des paramètres de la caméra + premiers tests détection balises
 Baptiste : fin schémas découpe
-Laorine :
+Laorine : tests moteurs
 Louay : Manipulation des boutons et commandes
 Clément : reflexion sur l'architecture
 
@@ -349,7 +349,7 @@ Jeanne : detection balise ok + début de la détermination de la distance (estim
 Baptiste : remédiation des problèmes de découpes
 Laorine : premiers tests de moteurs avec la carte
 Louay : Premiers essaies de communication avec Flask et interface login
-Clément :
+Clément : aide sur la logistic 
 
 
 #### À prévoir pour la prochaine séance
@@ -359,10 +359,10 @@ Clément :
 
 #### Pendant la séance
 Jeanne : détermination de la distance ok + détermination de l'angle entre l'axe optique de la caméra et la position du marqueur/balise (angle 1) ok
-Baptiste : 
-Laorine :
+Baptiste : reflexion logique
+Laorine : Je calibre bcp. (commit '.' dans git puis tests avec interraction humain machine car plus intelligent)
 Louay : Mise en place baterrie et schéma de cercle
-Clément :
+Clément : mise en place architechture
 
 PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
 ![alt text](image-1.png)
@@ -373,9 +373,9 @@ PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
 
 #### Pendant la séance
 Jeanne : détermination de l'angle entre la normale au marqueur et la position de la caméra (angle 2) ok + tests pour vérifier que toutes les mesures sont ok
-Baptiste : 
-Laorine :
+Baptiste : mise en place algo
+Laorine : On réalise que l'architecture n'est pas compatible avec moteurs. On adapte pour évaluation intermédiare.
 Louay : Essaies de finalisation de communication de l'interface avec le serveur
-Clément :
+Clément : Aide pour faire fonctionner les codes ensembles
 
 **A compléter ...*
