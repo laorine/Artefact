@@ -59,7 +59,7 @@ omega = 4
 
 ###---------Liste drapeaux à récupérer-----------####
 
-L = deque([12,7,11])        #Classer du premier au suivant = Drapeaux extérieurs
+L = deque([5,8,6])        #Classer du premier au suivant = Drapeaux extérieurs
 
 
 
@@ -183,7 +183,7 @@ def capturer_drapeau_central():
 
     (ID, ANGLE1, DIST)=retour_camera()
 
-    while not ID:  #Tant que tu ne vois pas de drapeau
+    while not id_centrale in ID:  #Tant que tu ne vois pas de drapeau
         avance(d_visibilité)
         (ID, ANGLE1, DIST)=retour_camera()
     
