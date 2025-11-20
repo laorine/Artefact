@@ -3,6 +3,7 @@ from time import sleep
 from camera_class import *
 from collections import deque
 import math
+import numpy as np
 
 #Mouvements moteurs
 
@@ -85,9 +86,10 @@ def is_fin_course():
 
 def get_index(value, ID):
     try:
-        return ids_list.ID(value)
-    except ValueError:
+        index = np.where(ID == value)[0]
+        if len(indices) == 0:
         return None
+    return int(indices[0])
 
 
 def memoriser_drapeaux():
