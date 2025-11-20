@@ -41,11 +41,9 @@ def envoyer_position():
 
 def avance(d):
     robot.avance(d)
-    
 
 def tourne(a):
     robot.tourne(a)
-    
 
 # CONSTANTES
 
@@ -57,11 +55,6 @@ d_capture = 25         #cm = distance de capture (~20 cm)
 d3 = 30
 theta = 30             #° ouverture angulaire
 omega = 4
-
-
-###---------Liste drapeaux à récupérer-----------####
-
-L = deque([5,8,6])        #Classer du premier au suivant = Drapeaux extérieurs
 
 
 
@@ -84,7 +77,7 @@ def is_fin_course():
     return 0
 
 
-def get_index(value, ID):
+ef get_index(value, ID):
     try:
         index = np.where(ID == value)[0]
         if len(indices) == 0:
@@ -167,7 +160,7 @@ def capturer_drapeau_complet(id, inner):
         return
             
     tourne(ANGLE1[idx])
-    sleep(1)
+    sleep(0.6)
 
     approche_drapeau(id, d_capture)
 
@@ -182,20 +175,20 @@ def capturer_drapeau_central():
 
     global position_initiale, secteur_actuel
 
-    id_centrale = L[0]
+    marker = drapeaux_a_capturer()
+    if not marker:
+        print("Aucun drapeau à capturer (liste vide).")
+        return False
+    
+    id_central = marker[0]
+
 
     (ID, ANGLE1, DIST)=retour_camera()
 
-    while not id_centrale in ID:  #Tant que tu ne vois pas de drapeau
+    while not 0 in ID and not id_central in ID:  #Tant que tu ne vois pas de drapeau
         avance(d_visibilité)
         (ID, ANGLE1, DIST)=retour_camera()
-
-    index = get_index(id_centrale, ID)
-    while DIST[index] > d_visibilité:
-        avance(d_visibilité)
-        (ID, ANGLE1, DIST)=retour_camera()
-        index = get_index(id_centrale, ID)
-
+        sleep(1)
     
     if 0 in ID:
 
@@ -210,7 +203,7 @@ def capturer_drapeau_central():
             oriente_drapeau(3)
             approche_drapeau(3, d_central)
             secteur_actuel = "D"
-            
+
 
         else :
              position_initiale = "B"
@@ -220,9 +213,15 @@ def capturer_drapeau_central():
              approche_drapeau(1, d_central)
              secteur_actuel = "A"
         
-        
-        cherche_drapeau_dans_secteur(id_centrale, secteur_actuel)
-        capturer_drapeau_complet(id_centrale, 1)
+    
+        cherche_drapeau_dans_secteur(id_central, secteur_actuel)
+
+        while(marker and id_central in marker):
+            capturer_drapeau_complet(id_central, 1)
+            sleep(1)
+            marker = drapeaux_a_capturer()
+
+
 
 
     else :
@@ -234,7 +233,7 @@ def capturer_drapeau_central():
         distance_b1 = None
         distance_b3 = None
 
-        
+
         pas = int(360 / theta)
         for rotation in range(pas):
             (ID, ANGLE1, DIST)=retour_camera()
@@ -268,7 +267,10 @@ def capturer_drapeau_central():
                 secteur_actuel = "C"
                 g = 1
 
-        capturer_drapeau_complet(id_centrale, 1)
+        while(marker and id_central in marker):
+            capturer_drapeau_complet(id_central, 1)
+            sleep(1)
+            marker = drapeaux_a_capturer()
 
         if g == 1 :
             va_dans_secteur("A")
@@ -276,10 +278,7 @@ def capturer_drapeau_central():
         else :
             va_dans_secteur("D")
 
-
-    L.popleft()
-    return None
-
+    return True
 
 def va_dans_secteur(secteur_cible):
    
@@ -333,50 +332,43 @@ def va_dans_secteur(secteur_cible):
     
 
 def sens_horaire():
-    global L
-
     va_dans_secteur("B")
-    
-    if not L:
+    marker = drapeaux_a_capturer()
+    if not marker:
         return None
-    
-    id_cible = L[0]
+    id_cible = marker[0]
 
     val = cherche_drapeau_dans_secteur(id_cible, secteur_actuel)
     if val == id_cible:
         capturer_drapeau_complet(id_cible, 0)
-        L.popleft()
-
-    if is_fin_course() :
-        return 1
-    
-    if not L:
-        return None
-    
-    id_cible = L[0]
+        sleep(1)
+        marker = drapeaux_a_capturer()
+        if not marker:
+            return None
     
     va_dans_secteur("C")
+    id_cible = marker[0]
 
     val = cherche_drapeau_dans_secteur(id_cible, secteur_actuel)
     if val == id_cible:
         capturer_drapeau_complet(id_cible, 0)
-        L.popleft()
+        sleep(1)
 
     if is_fin_course() :
         return 1
-
-    if not L:
+        
+    marker = drapeaux_a_capturer()
+    if not marker:
         return None
-    
-    id_cible = L[0]
 
 
     va_dans_secteur("D")
+    id_cible = marker[0]
 
     val = cherche_drapeau_dans_secteur(id_cible, secteur_actuel)
     if val == id_cible:
         capturer_drapeau_complet(id_cible, 0)
-        L.popleft()
+        sleep(1)
 
     if is_fin_course() :
         return  1 
@@ -385,48 +377,42 @@ def sens_horaire():
     
 
 def sens_trigo():
-
-    global L
-
     va_dans_secteur("C")
-
-    if not L:
+    marker = drapeaux_a_capturer()
+    if not marker:
         return None
-    
-    id_cible = L[0]
+    id_cible = marker[0]
 
     val = cherche_drapeau_dans_secteur(id_cible, secteur_actuel)
     if val == id_cible:
         capturer_drapeau_complet(id_cible, 0)
-        L.popleft()
+        sleep(1)
+        marker = drapeaux_a_capturer()
+        if not marker:
+            return None
 
     va_dans_secteur("B")
-
-    if not L:
-        return None
-    
-    id_cible = L[0]
+    id_cible = marker[0]
 
     val = cherche_drapeau_dans_secteur(id_cible, secteur_actuel)
     if val == id_cible:
         capturer_drapeau_complet(id_cible, 0)
-        L.popleft()
+        sleep(1)
 
     if is_fin_course() :
         return 1
     
-    if not L:
+    marker = drapeaux_a_capturer()
+    if not marker:
         return None
-    
-    id_cible = L[0]
-
 
     va_dans_secteur("A")
+    id_cible = marker[0]
 
     val = cherche_drapeau_dans_secteur(id_cible, secteur_actuel)
     if val == id_cible:
         capturer_drapeau_complet(id_cible, 0)
-        L.popleft()
+        sleep(1)
 
     if is_fin_course() :
         return 1
@@ -434,9 +420,8 @@ def sens_trigo():
     return None
         
     
-        
 
-#Coordonnées de départ en fonction de la pastille (à remplir)
+# Coordonnées de départ en fonction de la pastille (à remplir)
 X_DEPART_HAUT = + +1,93
 Y_DEPART_HAUT = +34
 THETA_DEPART_HAUT = +3,14/16.0  # en degrés
@@ -502,8 +487,16 @@ def initialiser_position():
 
 def automatisation():
 
+    initialiser_position()
+
     demarrer_course()
-    capturer_drapeau_central()
+
+    while (True):
+        valeur = capturer_drapeau_central()
+        if valeur == True:
+            break
+
+    marker = drapeaux_a_capturer()
 
     if secteur_actuel == "A":
         val = sens_horaire()
@@ -523,6 +516,6 @@ def automatisation():
             return
         
 
-        
+
 if __name__ == "__main__":
     automatisation()
