@@ -39,13 +39,11 @@ def envoyer_position():
 
 def avance(d):
     robot.avance(d)
-    maj_odom_avance(d)
-    envoyer_position()
+    
 
 def tourne(a):
     robot.tourne(a)
-    maj_odom_tourne(a)
-    envoyer_position()
+    
 
 # CONSTANTES
 
@@ -61,7 +59,7 @@ omega = 4
 
 ###---------Liste drapeaux à récupérer-----------####
 
-L = deque([4,5,6])        #Classer du premier au suivant = Drapeaux extérieurs
+L = deque([12,7,11])        #Classer du premier au suivant = Drapeaux extérieurs
 
 
 
@@ -493,8 +491,6 @@ def initialiser_position():
 
 
 def automatisation():
-
-    initialiser_position()
 
     demarrer_course()
     capturer_drapeau_central()
