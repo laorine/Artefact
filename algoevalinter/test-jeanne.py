@@ -39,7 +39,10 @@ def strategie_balise_centre():
 
 
                     # on récupère les nouvelles valeurs
-                    ids_list = ids.flatten().tolist()
+                    if isinstance(ids, list):
+                        ids_list = ids
+                    else:
+                        ids_list = ids.flatten().tolist()
                     idx = ids_list.index(id_cible)
                     #idx = ids.index(id_cible)
                     dist_cible = distances[idx]
@@ -96,7 +99,10 @@ def strategie_balise_centre():
                         time.sleep(2)
 
                     # on récupère les nouvelles valeurs
-                    ids_list = ids.flatten().tolist()
+                    if isinstance(ids, list):
+                        ids_list = ids
+                    else:
+                        ids_list = ids.flatten().tolist()
                     idx = ids_list.index(id_cible)
                     dist_cible = distances[idx]
                     angle1_cible = angle1[idx]
@@ -145,7 +151,10 @@ def approche_balise(id_cible,dist_cible):
     
     
         # on récupère les nouvelles valeurs
-        ids_list = ids.flatten().tolist()
+        if isinstance(ids, list):
+            ids_list = ids
+        else:
+            ids_list = ids.flatten().tolist()
         idx = ids_list.index(id_cible)
         dist_cible = distances[idx]
         angle1_cible = angle1[idx]
