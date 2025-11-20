@@ -84,7 +84,7 @@ def is_fin_course():
 
 def get_index(value, ID):
     try:
-        return ID.index(value)
+        return ids_list.ID(value)
     except ValueError:
         return None
 
