@@ -1,6 +1,6 @@
 from API import arreter_course, capture, demarrer_course, maj_position
 from time import sleep
-from Camera.py import detecte
+from camera_class import detecte
 from collections import deque
 import math
 
