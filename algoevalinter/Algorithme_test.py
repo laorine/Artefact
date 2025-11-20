@@ -164,7 +164,7 @@ def capturer_drapeau_complet(id, inner):
         return
             
     tourne(ANGLE1[idx])
-    sleep(0.6)
+    sleep(1)
 
     approche_drapeau(id, d_capture)
 
@@ -187,11 +187,11 @@ def capturer_drapeau_central():
         avance(d_visibilité)
         (ID, ANGLE1, DIST)=retour_camera()
 
-    get_index(id_centrale, ID)
-    while DIST[id_centrale] > d_visibilité:
+    index = get_index(id_centrale, ID)
+    while DIST[index] > d_visibilité:
         avance(d_visibilité)
         (ID, ANGLE1, DIST)=retour_camera()
-        get_index(id_centrale, ID)
+        index = get_index(id_centrale, ID)
 
     
     if 0 in ID:
