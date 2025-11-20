@@ -144,7 +144,7 @@ def cherche_drapeau_dans_secteur(id_cible, secteur):
                      }
 
         tourne(theta)
-        sleep(0.6)
+        sleep(2)
 
     return None
 
