@@ -77,7 +77,7 @@ def is_fin_course():
     return 0
 
 
-ef get_index(value, ID):
+def get_index(value, ID):
     try:
         index = np.where(ID == value)[0]
         if len(indices) == 0:
