@@ -5,7 +5,7 @@ from mouvements import *
 from Camera import *
 
 
-robot=DeplacementLocal()
+robot=DeplacementsLocal()
 cam=Camera()
 def strategie_balise_centre():
     print("Début de la stratégie : avancer de 20 cm")
