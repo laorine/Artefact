@@ -85,7 +85,7 @@ def strategie_balise_centre():
                 angle1_cible=angle1[idx_min]
                 print(f"Balise {id_cible} trouvée à {dist_cible:.2f} cm")
                 
-                while dist_cible>20:
+                while dist_cible>30:
                     ids, angle1, angle2, distances = cam.detecte()
 
                     if len(ids) == 0 or id_cible not in ids :
