@@ -160,7 +160,7 @@ def capturer_drapeau_complet(id, inner):
         return
             
     tourne(ANGLE1[idx])
-    sleep(0.6)
+    sleep(2)
 
     approche_drapeau(id, d_capture)
 
