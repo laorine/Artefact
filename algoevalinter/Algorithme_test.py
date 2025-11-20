@@ -187,11 +187,11 @@ def capturer_drapeau_central():
         avance(d_visibilité)
         (ID, ANGLE1, DIST)=retour_camera()
 
-    get_index(id_centrale)
+    get_index(id_centrale, ID)
     while DIST[id_centrale] > d_visibilité:
         avance(d_visibilité)
         (ID, ANGLE1, DIST)=retour_camera()
-        get_index(id_centrale)
+        get_index(id_centrale, ID)
 
     
     if 0 in ID:
