@@ -9,7 +9,7 @@ robot=DeplacementsLocal()
 cam=Camera()
 def strategie_balise_centre():
     print("Début de la stratégie : avancer de 20 cm")
-    robot.avance(90)
+    robot.avance(100)
     time.sleep(0.5)
 
     # --- Balayage de recherche ---
