@@ -57,7 +57,7 @@ def strategie_balise_centre():
                         time.sleep(2)
                     else :
                         if angle1_cible > 0:    #attention pas super sure
-                            robot.tounre(-10) 
+                            robot.tourne(-10) 
                             time.sleep(2) #droite
                         else :
                             robot.tourne(10)
@@ -120,7 +120,7 @@ def strategie_balise_centre():
                         time.sleep(2)
                     else :
                         if angle1_cible > 0:    #attention pas super sure
-                            robot.tounre(-8)
+                            robot.tourne(-8)
                             time.sleep(2)  #droite
                         else :
                             robot.tourne(8)
@@ -174,7 +174,7 @@ def approche_balise(id_cible,dist_cible):
             time.sleep(2)
         else :
             if angle1_cible > 0:    #attention pas super sure
-                robot.tounre(-8) 
+                robot.tourne(-8) 
                 time.sleep(2) #droite
             else :
                 robot.tourne(8)
