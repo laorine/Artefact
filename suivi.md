@@ -378,4 +378,34 @@ Laorine : On réalise que l'architecture n'est pas compatible avec moteurs. On a
 Louay : Essaies de finalisation de communication de l'interface avec le serveur
 Clément : Aide pour faire fonctionner les codes ensembles
 
+
+#### À prévoir pour la prochaine séance
+
+### TH 14-15
+
+#### Pendant la séance
+
+Jeanne + Baptiste + Clément + Laorine = Mise en place d'un dialogue fonctionnel entre les différents modules du robot
+
+
+#### À prévoir pour la prochaine séance
+
+### TH 16-17
+
+Jeanne + Baptiste + Clément + Laorine = Mise en place d'un algorithme pour l'épreuve finale
+
+#### Pendant la séance
+
+
+
+#### À prévoir pour la prochaine séance
+
+### TH 17-18
+
+#### Pendant la séance
+
+
+
+
+
 **A compléter ...*
