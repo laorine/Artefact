@@ -63,6 +63,7 @@ def strategie_balise_centre():
                             robot.tourne(10)
                             time.sleep(2)
                     ids, angle1, angle2, distances = cam.detecte()
+                    idx = ids_list.index(id_cible)
                     dist_cible = distances[idx]
                 print("Objectif atteint : distance 20 cm")
                 time.sleep(1)
