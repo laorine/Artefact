@@ -37,6 +37,7 @@ def strategie_balise_centre():
                         robot.avance(-10)
                         time.sleep(2)
                         robot.tourne(10)
+                        break
 
 
                     # on récupère les nouvelles valeurs
@@ -44,6 +45,7 @@ def strategie_balise_centre():
                         ids_list = ids
                     else:
                         ids_list = ids.flatten().tolist()
+                    print(ids_list)
                     idx = ids_list.index(id_cible)
                     #idx = ids.index(id_cible)
                     dist_cible = distances[idx]
