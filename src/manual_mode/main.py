@@ -18,7 +18,7 @@ if __name__ == "__main__":
     motor = MotorThread(stop_event)
 
     app = create_server(motor)
-    web_thread = threading.Thread(target=app.run)
+    web_thread = threading.Thread(target=lambda _ : app.run(host='0.0.0.0', port=5000))
 
 
 
