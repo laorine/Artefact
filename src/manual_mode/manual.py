@@ -10,6 +10,8 @@ import threading
 
 ON_RASB = True
 
+V_L = 50
+
 if ON_RASB:
     from controller import Controller
         
@@ -50,40 +52,57 @@ class MotorThread(threading.Thread):
             self.vitesse_gauche = vitesse_gauche
             self.vitesse_droite = vitesse_droite
 
+    def calc_v(self,coeff_l):
+        return coeff_l * V_L
+
     def update_keys(self,d):
         up = d["ArrowUp"]
         down = d["ArrowDown"]
         right = d["ArrowRight"]
         left = d["ArrowLeft"]
         
+        v_g = 0
+        v_d = 0
 
         match (up,down,right,left):
             case (True,False,False,False):
-                self.set_vitesse(40,40)
+                v_g = self.calc_v(1)
+                v_d = self.calc_v(1)
 
             case (True,False,True,False):
-                self.set_vitesse(50,40)
+                v_g = self.calc_v(1.2)
+                v_d = self.calc_v(1)
 
             case (True,False,False,True):
-                self.set_vitesse(40,50)
+                v_g = self.calc_v(1)
+                v_d = self.calc_v(1.2)
 
             case (False,True,False,False):
-                self.set_vitesse(-40,-40)
+                v_g = self.calc_v(-1)
+                v_d = self.calc_v(-1)
 
             case (False,True,True,False):
-                self.set_vitesse(-50,-40)
+                v_g = self.calc_v(-1.2)
+                v_d = self.calc_v(1)
 
             case (False,True,False,True):
-                self.set_vitesse(-40,-50)
+                v_g = self.calc_v(-1)
+                v_d = self.calc_v(-1.2)
 
             case (False,False,True,False):
-                self.set_vitesse(30,-30)
+                v_g = self.calc_v(0.8)
+                v_d = self.calc_v(-0.8)
 
             case (False,False,False,True):
+                v_g = self.calc_v(-0.8)
+                v_d = self.calc_v(0.8)
                 self.set_vitesse(-30,30)
 
             case _ :
-                self.set_vitesse(0,0)
+                v_g = self.calc_v(0)
+                v_d = self.calc_v(0)
+
+        self.set_vitesse(v_g,v_d)
         print("avance", d)
 
 
