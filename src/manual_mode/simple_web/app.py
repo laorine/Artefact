@@ -1,8 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask import jsonify
 
-#from server_web.script import move_robot, position_robot
-
 from view import view
 
 

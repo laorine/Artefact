@@ -7,11 +7,6 @@ from manual import MotorThread
 # Fichier de test pour un mode manuel plus simple et plus réactif 
 
 
-# Création du Thread pour le web
-
-
-
-
 if __name__ == "__main__":
 
     stop_event = threading.Event()
@@ -19,8 +14,6 @@ if __name__ == "__main__":
 
     app = create_server(motor)
     web_thread = threading.Thread(target=lambda : app.run(host='0.0.0.0', port=5000))
-
-
 
     print("WEB START")
 
@@ -31,8 +24,10 @@ if __name__ == "__main__":
         motor.start()
 
         while True:
+            if not motor.get_web_control():
+                # appeler BOT
+                print("LE BOT PREND LA MAIN")
             pass # Pour attendre
-
 
     except KeyboardInterrupt:
 

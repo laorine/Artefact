@@ -2,15 +2,13 @@
 import time
 
 # Web Thread
-
 # Toutes les focntion pour avancer et tourner
 
 
 import threading
 
 ON_RASB = True
-
-V_L = 60
+VITESSE = 60
 
 if ON_RASB:
     from controller import Controller
@@ -63,7 +61,7 @@ class MotorThread(threading.Thread):
             self.vitesse_droite = vitesse_droite
 
     def calc_v(self,coeff_l):
-        return coeff_l * V_L
+        return coeff_l * VITESSE
 
     def update_keys(self,d):
         up = d["ArrowUp"]
@@ -116,8 +114,6 @@ class MotorThread(threading.Thread):
 
 
     def run(self):
-
-
         local_ticks_gauche = 0
         local_ticks_droit = 0
 
@@ -125,19 +121,12 @@ class MotorThread(threading.Thread):
             while not self.stop_event.is_set():
                 if self.get_web_control():
 
-                
                     vitesse_gauche, vitesse_droite = self.get_vitesse()
-                    #print("vitesse gauche",vitesse_gauche,"vitesse droite",vitesse_droite)
 
                     self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
 
                     if vitesse_gauche != 0 and vitesse_droite != 0:
-                        #self.c.set_motor_shutdown_timeout(2)
-
-                        # code des motors à mettre
-
-
-
+                        
                         # ticks provenant des roue 
 
                         (ticks_gauche, ticks_droite) = self.c.get_relative_encoder_ticks(self.rel)
