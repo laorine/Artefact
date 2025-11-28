@@ -86,6 +86,7 @@ class MotorThread(threading.Thread):
                 v_d = self.calc_v(1)
 
             case (False,True,False,True):
+                print("BOTTOM GAUCHE")
                 v_g = self.calc_v(-1)
                 v_d = self.calc_v(-1.2)
 
