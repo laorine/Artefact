@@ -11,7 +11,7 @@ import threading
 ON_RASB = True
 
 if ON_RASB:
-    from motors.controller import *
+    from controller import Controller
         
 
 class MotorThread(threading.Thread): 
