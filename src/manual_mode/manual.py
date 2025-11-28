@@ -8,14 +8,21 @@ import time
 
 import threading
 
-ON_RASB = False
+ON_RASB = True
 
 if ON_RASB:
     from motors.controller import *
+        
 
+class MotorThread(threading.Thread): 
 
-class MotorRemote:
-    def __init__(self):
+    def __init__(self, stop_event):
+        super().__init__()
+        
+        if ON_RASB:
+            self.c = Controller()
+            self.rel = self.c.new_relative()
+
         self.lock = threading.Lock()
 
         self.vitesse_droite = 0 
@@ -25,6 +32,14 @@ class MotorRemote:
         self.ticks_droit = 0
 
         self.web_control = True
+
+        self.stop_event = stop_event
+
+        self.local_ticks_gauche = 0
+        self.local_ticks_droit = 0
+
+    def switch_user(self):
+        self.web_control != self.web_control
 
     def get_vitesse(self):
         with self.lock:
@@ -36,32 +51,41 @@ class MotorRemote:
             self.vitesse_gauche = vitesse_gauche
             self.vitesse_droite = vitesse_droite
 
-
-    def set_ticks(self,ticks_gauche,ticks_droit):
-        with self.lock:
-            self.ticks_gauche = ticks_gauche
-            self.ticks_droit = ticks_droit
-
-
-    def avance(self,data):
-        print(data)
-        self.set_vitesse(1,1) # ICI il faut changer les vitesses
+    def update_keys(self,d):
+        up = d["ArrowUp"]
+        down = d["ArrowDown"]
+        right = d["ArrowRight"]
+        left = d["ArrowLeft"]
         
 
-class MotorThread(threading.Thread): 
+        match (up,down,right,left):
+            case (True,False,False,False):
+                self.set_vitesse(40,40)
 
-    def __init__(self, data_motors, stop_event):
-        super().__init__()
-        
-        if ON_RASB:
-            self.c = Controller()
-            self.rel = self.c.new_relative()
+            case (True,False,True,False):
+                self.set_vitesse(50,40)
 
-        self.data_motors = data_motors
-        self.stop_event = stop_event
+            case (True,False,False,True):
+                self.set_vitesse(40,50)
 
-        self.local_ticks_gauche = 0
-        self.local_ticks_droit = 0
+            case (False,True,False,False):
+                self.set_vitesse(-40,-40)
+
+            case (False,True,True,False):
+                self.set_vitesse(-50,-40)
+
+            case (False,True,False,True):
+                self.set_vitesse(-40,-50)
+
+            case (False,False,True,False):
+                self.set_vitesse(30,-30)
+
+            case (False,False,False,True):
+                self.set_vitesse(-30,30)
+
+            case _ :
+                self.set_vitesse(0,0)
+        print("avance", d)
 
 
     def run(self):
@@ -70,7 +94,7 @@ class MotorThread(threading.Thread):
             while not self.stop_event.is_set():
 
                 
-                vitesse_gauche, vitesse_droite = self.data_motors.get_vitesse()
+                vitesse_gauche, vitesse_droite = self.get_vitesse()
                 #print("vitesse gauche",vitesse_gauche,"vitesse droite",vitesse_droite)
 
                 self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
@@ -95,13 +119,6 @@ class MotorThread(threading.Thread):
                     self.local_ticks_droit = 0
                     self.c.get_relative_encoder_ticks(self.rel)
                     
-
-def motor_run(motor_remote, stop_event):    # ICI on get les vitesse et on set les motors
-
-    while not stop_event.is_set():
-        vitesse_gauche, vitesse_droite = motor_remote.get_vitesse()
-        print(vitesse_gauche, vitesse_droite)
-        time.sleep(1)
 
 
 

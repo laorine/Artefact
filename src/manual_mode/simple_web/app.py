@@ -4,12 +4,11 @@ from flask import jsonify
 #from server_web.script import move_robot, position_robot
 
 from view import view
-from manual import avance, WEB_CONTROL
 
 
 PASSWORD = "2593"
 
-def create_server(motor_remote):
+def create_server(motor):
 
 
     app = Flask(__name__)
@@ -47,7 +46,7 @@ def create_server(motor_remote):
         # Récupération JSON envoyé par ton JS
         data = request.get_json()
 
-        motor_remote.avance(data)
+        motor.update_keys(data)
 
         return 'Commande envoyée'
 
@@ -59,7 +58,7 @@ def create_server(motor_remote):
         etat = request.form['etat']
         print("Etat",etat)
 
-        motor_remote.web_control != motor_remote.web_control
+        motor.switch_user()
 
         return 'Commande envoyée : ' + etat
 
