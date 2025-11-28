@@ -70,19 +70,19 @@ class MotorThread(threading.Thread):
                 v_d = self.calc_v(1)
 
             case (True,False,True,False):
-                v_g = self.calc_v(1.2)
+                v_g = self.calc_v(1.4)
                 v_d = self.calc_v(1)
 
             case (True,False,False,True):
                 v_g = self.calc_v(1)
-                v_d = self.calc_v(1.2)
+                v_d = self.calc_v(1.4)
 
             case (False,True,False,False):
                 v_g = self.calc_v(-1)
                 v_d = self.calc_v(-1)
 
             case (False,True,True,False):
-                v_g = self.calc_v(-1.2)
+                v_g = self.calc_v(-1.4)
                 v_d = self.calc_v(1)
 
             case (False,True,False,True):
