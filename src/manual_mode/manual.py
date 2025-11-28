@@ -49,7 +49,6 @@ class MotorThread(threading.Thread):
 
     def get_web_control(self):
         with self.lock:
-            print(self.web_control)
             return self.web_control
 
 
