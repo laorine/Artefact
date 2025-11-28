@@ -44,7 +44,7 @@ class MotorThread(threading.Thread):
     def switch_user(self):
         print("SWITCH")
         with self.lock:
-            self.web_control != self.web_control
+            self.web_control = not self.web_control
             print(self.web_control)
 
     def get_web_control(self):
