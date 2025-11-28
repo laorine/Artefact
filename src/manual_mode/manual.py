@@ -35,8 +35,7 @@ class MotorThread(threading.Thread):
 
         self.stop_event = stop_event
 
-        self.local_ticks_gauche = 0
-        self.local_ticks_droit = 0
+        
 
     def switch_user(self):
         self.web_control != self.web_control
@@ -90,6 +89,9 @@ class MotorThread(threading.Thread):
 
     def run(self):
 
+        local_ticks_gauche = 0
+        local_ticks_droit = 0
+
         if ON_RASB: 
             while not self.stop_event.is_set():
 
@@ -114,7 +116,9 @@ class MotorThread(threading.Thread):
 
                 else:
                     self.c.set_motor_shutdown_timeout(0.1)
-                    self.data_motors.set_ticks(self.local_ticks_gauche,self.local_ticks_droit)
+
+                    self.ticks_gauche = local_ticks_gauche
+                    self.ticks_droit = local_ticks_droit
                     self.local_ticks_gauche = 0
                     self.local_ticks_droit = 0
                     self.c.get_relative_encoder_ticks(self.rel)
