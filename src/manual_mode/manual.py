@@ -107,6 +107,8 @@ class MotorThread(threading.Thread):
 
     def run(self):
 
+        self.c.set_motor_shutdown_timeout(2)
+
         local_ticks_gauche = 0
         local_ticks_droit = 0
 
@@ -120,7 +122,7 @@ class MotorThread(threading.Thread):
                 self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
 
                 if vitesse_gauche != 0 and vitesse_droite != 0:
-                    self.c.set_motor_shutdown_timeout(2)
+                    #self.c.set_motor_shutdown_timeout(2)
 
                     # code des motors à mettre
 
@@ -129,16 +131,16 @@ class MotorThread(threading.Thread):
                     # ticks provenant des roue 
 
                     (ticks_gauche, ticks_droite) = self.c.get_relative_encoder_ticks(self.rel)
-                    self.local_ticks_gauche += ticks_gauche
-                    self.local_ticks_droit += ticks_droite
+                    local_ticks_gauche += ticks_gauche
+                    local_ticks_droit += ticks_droite
 
                 else:
-                    self.c.set_motor_shutdown_timeout(0.1)
+                    #self.c.set_motor_shutdown_timeout(0.1)
 
                     self.ticks_gauche = local_ticks_gauche
                     self.ticks_droit = local_ticks_droit
-                    self.local_ticks_gauche = 0
-                    self.local_ticks_droit = 0
+                    local_ticks_gauche = 0
+                    local_ticks_droit = 0
                     self.c.get_relative_encoder_ticks(self.rel)
                     
 
