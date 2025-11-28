@@ -10,7 +10,7 @@ import threading
 
 ON_RASB = True
 
-V_L = 50
+V_L = 60
 
 if ON_RASB:
     from controller import Controller
