@@ -1,9 +1,9 @@
 from math import pi
 import time
-from controller import Controller  # type: ignore
+from controller import Controller 
 
 class DeplacementsLocal:
-    # --- CONSTANTES ---
+
     NB_TICKS_PAR_TOUR = 3800 
     DIAMETRE = 6.3 
     CIRCONFERANCE_ROUE = DIAMETRE * pi 
@@ -14,17 +14,16 @@ class DeplacementsLocal:
     
     VITESSE_LIN = 40
     VITESSE_T = 25
-    VITESSE_MIN = 10
+    VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
-    KP = 0.5
+    KP = 0.5 # Gain Proportionnel (A augmenter si correction trop molle)
 
     def __init__(self):
         self.c = Controller()
         self.rel = self.c.new_relative()
         self.c.set_motor_shutdown_timeout(5) 
         
-        # Compteurs internes 
         self.ticks_g_total = 0
         self.ticks_d_total = 0
 
@@ -47,22 +46,26 @@ class DeplacementsLocal:
         self.ticks_d_total += dd
         return self.ticks_g_total, self.ticks_d_total
 
+    def hard_stop(self):
+
+        self.c.set_raw_motor_speed(0, 0)
+        self.c.set_motor_shutdown_timeout(0.1)
+        time.sleep(0.2) 
+        self.c.set_motor_shutdown_timeout(5)
 
     def avance(self, distance_cm):
+        self.c.set_motor_shutdown_timeout(5)
+        
         ticks_cible = abs(self.distance_to_ticks(distance_cm))
         sens = 1 if distance_cm >= 0 else -1
         
         self.reset_encoders()
-        
         print(f"AVANCE DE {distance_cm}cm ({ticks_cible} ticks)")
 
         while True:
             curr_g, curr_d = self.update_encoders()
-            
             delta_g = abs(curr_g)
             delta_d = abs(curr_d)
-            
-            print(f"d : {delta_d} | g : {delta_g}")
             
             moyenne = (delta_g + delta_d) / 2.0
 
@@ -70,8 +73,8 @@ class DeplacementsLocal:
                 break
 
             erreur = delta_g - delta_d
-
             correction = erreur * self.KP
+            
             vg = self.VITESSE_LIN - correction
             vd = self.VITESSE_LIN + correction
 
@@ -82,45 +85,51 @@ class DeplacementsLocal:
             
             time.sleep(0.05)
 
-        self.c.set_raw_motor_speed(0, 0)
-        self.c.set_motor_shutdown_timeout(0.2)
-        print("Avance fini")
+        print("Fin avance -> Hard Stop")
+        self.hard_stop()
 
     def tourne(self, angle):
+        self.c.set_motor_shutdown_timeout(5)
+        
         ticks_cible = abs(self.angle_to_ticks(angle))
         
         self.reset_encoders()
-        
-        print(f"TEST ANGLE DE {angle} deg ({ticks_cible} ticks)")
-
-        if angle > 0: 
-            vitesse_droite = self.VITESSE_T
-            vitesse_gauche = -self.VITESSE_T
-        else :
-            vitesse_droite = - self.VITESSE_T
-            vitesse_gauche = self.VITESSE_T
-   
-        self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
+        print(f"ROTATION DE {angle} deg ({ticks_cible} ticks)")
 
         while True:
             curr_g, curr_d = self.update_encoders()
-            
             delta_g = abs(curr_g)
             delta_d = abs(curr_d)
+            
             moyenne = (delta_g + delta_d) / 2.0
 
             if moyenne >= ticks_cible:
                 break
             
+        
+            erreur = delta_g - delta_d
+            correction = erreur * self.KP
+            
+            vg_abs = self.VITESSE_T - correction
+            vd_abs = self.VITESSE_T + correction
+            
+            vg_abs = max(self.VITESSE_MIN, min(vg_abs, self.VITESSE_MAX))
+            vd_abs = max(self.VITESSE_MIN, min(vd_abs, self.VITESSE_MAX))
+            
+       
+            if angle > 0:
+                self.c.set_raw_motor_speed(int(-vg_abs), int(vd_abs))
+            else:
+                self.c.set_raw_motor_speed(int(vg_abs), int(-vd_abs))
+            
             time.sleep(0.05)
 
-        self.c.set_raw_motor_speed(0, 0)
-        print("Rotation fini")
+        print("Fin rotation -> Hard Stop")
+        self.hard_stop()
 """
 if __name__ == "__main__":
-    
     robot = DeplacementsLocal()
-    
+
     try:
         robot.avance(20) # Avance de 20cm
         time.sleep(1)
@@ -130,5 +139,5 @@ if __name__ == "__main__":
         time.sleep(1)
         robot.tourne(-360) # Tourne de 90 deg
     except KeyboardInterrupt:
-        robot.c.set_raw_motor_speed(0, 0)
-        print("Arrêt d'urgence")"""
+        robot.hard_stop()
+        print("Arrêt urgence")"""
