@@ -1,5 +1,6 @@
 
 import threading
+import time
 
 from simple_web.app import create_server
 from manual import MotorThread
@@ -23,11 +24,16 @@ if __name__ == "__main__":
         web_thread.start()
         motor.start()
 
-        while True:
-            if not motor.get_web_control():
-                # appeler BOT
-                print("LE BOT PREND LA MAIN")
+        while motor.get_web_control():
             pass # Pour attendre
+
+        stop_event.set()
+
+        while True:
+            # Code du robot à appeler
+            time.sleep(1)
+            print("LE BOT PREND LA MAIN")
+            
 
     except KeyboardInterrupt:
 

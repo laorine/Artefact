@@ -7,7 +7,7 @@ import time
 
 import threading
 
-ON_RASB = True
+ON_RASB = False
 VITESSE = 60
 
 if ON_RASB:
