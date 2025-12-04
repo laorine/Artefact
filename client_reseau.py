@@ -27,7 +27,7 @@ class ClientReseau:
             return data.get("markers", [])
             
         except requests.exceptions.RequestException as e:
-            print(f"[ERREUR RESEAU] Impossible de récupérer la liste : {e}")
+            print(f"Impossible de récupérer la liste : {e}")
             return []
 
     def envoyer_position(self, x, y, angle=0):
@@ -46,7 +46,7 @@ class ClientReseau:
             requests.post(f"{self.api_url}/pos", params=params, timeout=0.5)
         except requests.exceptions.RequestException as e:
             # On ne veut pas forcément arrêter le robot pour une erreur de log de position
-            print(f"[WARNING] Erreur envoi position : {e}")
+            print(f"Erreur envoi position : {e}")
 
     def valider_capture(self, marker_id, secteur, est_interieur):
         """
@@ -64,7 +64,7 @@ class ClientReseau:
         # Filtre de sécurité mentionné dans la doc : 
         # Ne pas envoyer les repères [1,4] ou le test [0] [cite: 113]
         if marker_id <= 4:
-            print(f"[LOGIC] Tentative d'envoi d'un marqueur repère ({marker_id}) ignorée.")
+            print(f"Tentative d'envoi d'un marqueur repère ({marker_id}) ignorée.")
             return False
 
         try:
@@ -72,15 +72,18 @@ class ClientReseau:
             response = requests.post(f"{self.api_url}/marker", params=params, timeout=self.timeout)
             
             if response.status_code == 200:
-                print(f"[SUCCES] Drapeau {marker_id} validé par le serveur !")
+                print(f"Drapeau {marker_id} validé par le serveur !")
+                return True
+            elif response.status_code == 503: #test
+                print(f"Serveur en pause (503). On considère le drapeau {marker_id} comme VALIDÉ pour continuer.")
                 return True
             else:
                 # Code 400 possible si drapeau pas dans la liste courante [cite: 119]
-                print(f"[ECHEC] Serveur a refusé le drapeau {marker_id}. Code: {response.status_code}")
+                print(f"Serveur a refusé le drapeau {marker_id}. Code: {response.status_code}")
                 return False
                 
         except requests.exceptions.RequestException as e:
-            print(f"[ERREUR RESEAU] Erreur validation drapeau : {e}")
+            print(f"Erreur validation drapeau : {e}")
             return False
             
     def verifier_statut(self):
