@@ -65,11 +65,11 @@ def approche_balise(id_cible):
         # Si l'angle est trop grand, on tourne sur place
         if abs(ang) > 12: # Tolérance de 12 degrés
             sens = -1 if ang > 0 else 1 # Inverser selon le câblage de tes moteurs
-            # On tourne un peu (ex: 8 degrés)
-            robot.tourne(sens * 8)
+            angle_rotation = max(abs(ang), 20)
+            print(f"Correction angle : {angle_rotation}° (Sens {sens})")
+            robot.tourne(sens * angle_rotation)
             time.sleep(0.5) 
         else:
-            # Si on est à peu près en face, on fonce
             robot.avance(10) # Avance de 10cm
             time.sleep(0.5)
 
@@ -138,7 +138,6 @@ def main():
                         cible_choisie = id_vu
                         break # On prend le premier valide trouvé
         
-        # --- PHASE 2 : ACTION ---
         if cible_choisie:
             print(f"Cible verrouillée : {cible_choisie}")
             succes = approche_balise(cible_choisie)
@@ -148,9 +147,10 @@ def main():
                 action_validation(cible_choisie)
                 # On met à jour la liste des cibles après capture
                 cibles_serveur = client.recuperer_cibles()
+                break
             else:
                 print("Echec approche, on réessaie plus tard.")
-                robot.avance(-10) # Petit recul de sécurité
+                #robot.avance(-10) # Petit recul de sécurité
         else:
             # Si rien vu, on tourne un peu pour scanner une autre zone
             print("Rien d'intéressant. Rotation recherche...")
