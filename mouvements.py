@@ -1,8 +1,9 @@
-from math import pi
+from math import pi, cos, sin, radians
 import time
 from controller import Controller 
 
-class DeplacementsLocal:
+
+class Deplacements:
 
     NB_TICKS_PAR_TOUR = 3800 
     DIAMETRE = 6.3 
@@ -17,7 +18,7 @@ class DeplacementsLocal:
     VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
-    KP = 0.5 # Gain Proportionnel (A augmenter si correction trop molle)
+    KP = 0.5
 
     def __init__(self):
         self.c = Controller()
@@ -26,6 +27,15 @@ class DeplacementsLocal:
         
         self.ticks_g_total = 0
         self.ticks_d_total = 0
+
+        self.x = 0.0
+        self.y = 0.0
+        self.theta = 0.0 #degre
+
+    def set_position(self, x, y, theta):
+        self.x = x
+        self.y = y
+        self.theta = theta
 
     def distance_to_ticks(self, distance : float) :
         return int(self.NB_TICKS_PAR_CM * distance)
@@ -47,20 +57,18 @@ class DeplacementsLocal:
         return self.ticks_g_total, self.ticks_d_total
 
     def hard_stop(self):
-
         self.c.set_raw_motor_speed(0, 0)
         self.c.set_motor_shutdown_timeout(0.1)
         time.sleep(0.2) 
         self.c.set_motor_shutdown_timeout(5)
 
-    def avance(self, distance_cm):
-        self.c.set_motor_shutdown_timeout(5)
+    def avance(self, dist):
         
-        ticks_cible = abs(self.distance_to_ticks(distance_cm))
-        sens = 1 if distance_cm >= 0 else -1
+        ticks_cible = abs(self.distance_to_ticks(dist))
+        sens = 1 if dist >= 0 else -1
         
         self.reset_encoders()
-        print(f"AVANCE DE {distance_cm}cm ({ticks_cible} ticks)")
+        print(f"AVANCE DE {dist}cm ({ticks_cible} ticks)")
 
         while True:
             curr_g, curr_d = self.update_encoders()
@@ -85,11 +93,19 @@ class DeplacementsLocal:
             
             time.sleep(0.05)
 
-        print("Fin avance -> Hard Stop")
+        angle_rad = radians(self.theta)
+        
+        # formule projection de deplacement sur les axes X et Y
+        dx = dist * cos(angle_rad)
+        dy = dist * sin(angle_rad)
+        
+        self.x += dx
+        self.y += dy
+        
+        print("Fin avance")
         self.hard_stop()
 
     def tourne(self, angle):
-        self.c.set_motor_shutdown_timeout(5)
         
         ticks_cible = abs(self.angle_to_ticks(angle))
         
@@ -106,7 +122,6 @@ class DeplacementsLocal:
             if moyenne >= ticks_cible:
                 break
             
-        
             erreur = delta_g - delta_d
             correction = erreur * self.KP
             
@@ -123,12 +138,15 @@ class DeplacementsLocal:
                 self.c.set_raw_motor_speed(int(vg_abs), int(-vd_abs))
             
             time.sleep(0.05)
+        
+        self.theta += angle
+        self.theta = self.theta % 360 #on normalise
 
-        print("Fin rotation -> Hard Stop")
+        print("Fin rotation")
         self.hard_stop()
 """
 if __name__ == "__main__":
-    robot = DeplacementsLocal()
+    robot = Deplacements()
 
     try:
         robot.avance(20) # Avance de 20cm
