@@ -5,5 +5,5 @@ view = {
     "battery": 55,
 
     "direction":None,
-    "flag":[[17,30,30]]
+    "flag":[[12,10,10],[19,-10,-10]] #si on a rien capté il faut que flag=[] sinon ça marche pas
 }
