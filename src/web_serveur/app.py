@@ -7,7 +7,7 @@ from view import view
 
 PASSWORD = "2593"
 
-def create_server(webthread):
+def create_server(webthread,view):
 
 
     app = Flask(__name__)
