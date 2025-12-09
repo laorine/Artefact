@@ -206,6 +206,8 @@
             stroke="black"
             stroke-width="2"
           />
+
+          <g id="flagsLayer"></g>
         </svg>
       </div>
 
@@ -419,6 +421,54 @@
         robot.setAttribute("cx", svgX);
         robot.setAttribute("cy", svgY);
       }
+      function drawFlags(flags) {
+        const layer = document.getElementById("flagsLayer");
+        layer.innerHTML = ""; // on efface les anciens flags
+
+        const maxRadius = 150;
+        const scale = 90 / maxRadius;
+
+        flags.forEach((flag) => {
+          const [num, x, y] = flag;
+
+          // conversion coordonnées -> SVG
+          const svgX = 100 + x * scale;
+          const svgY = 100 - y * scale;
+
+          // Groupe du flag
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+          // Cercle du flag
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle"
+          );
+          circle.setAttribute("cx", svgX);
+          circle.setAttribute("cy", svgY);
+          circle.setAttribute("r", 7);
+          circle.setAttribute("fill", "yellow");
+          circle.setAttribute("stroke", "black");
+          circle.setAttribute("stroke-width", 1);
+
+          // Numéro du flag
+          const text = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text"
+          );
+          text.setAttribute("x", svgX);
+          text.setAttribute("y", svgY + 4);
+          text.setAttribute("text-anchor", "middle");
+          text.setAttribute("font-size", "8");
+          text.setAttribute("font-weight", "bold");
+          text.setAttribute("fill", "black");
+          text.textContent = num;
+
+          g.appendChild(circle);
+          g.appendChild(text);
+
+          layer.appendChild(g);
+        });
+      }
 
       pos(-150, 50);
       // Listes initialement vides
@@ -509,6 +559,12 @@
             // Mise à jour du texte HTML de la position
             document.getElementById("posx").textContent = x;
             document.getElementById("posy").textContent = y;
+
+            // RÉCUPÉRATION FLAGS
+            if (data.flag) {
+              drawFlags(data.flag);
+            }
+
             // RÉCUPÉRATION BATTERIE
             battery(data.battery); // ta fonction existante (barres vertes)
             // Mise à jour du texte niveau batterie

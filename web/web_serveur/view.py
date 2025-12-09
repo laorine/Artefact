@@ -4,5 +4,6 @@ view = {
     "wattmetre": 0,
     "battery": 55,
 
-    "direction":None
+    "direction":None,
+    "flag":[[17,30,30]]
 }
