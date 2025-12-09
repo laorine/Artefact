@@ -71,14 +71,11 @@ Les responsables des tâches définies dans le planning initial sont responsable
 
 | Tâche                 | Responsable | Détails                                           | Date (prévu)   | Date (réalisé)      |
 | ---------             | ---------   | ---------                                         | --------       | --------  |
-| Contrôle déplacements | Foo Bar     | Corriger dérive droite du robot                   | À Remplir      | À Remplir |
-| Contrôle déplacements | Foo Bar     | Mise en place **tests de déplacement**            | À Remplir      | À Remplir |
-| Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | À Remplir      | À Remplir |
-| Détection balises     | Foo Bar     | Diminuer latence dans le traitement               | À Remplir      | À Remplir |
-| Détection balises     | Foo Bar     | Mise en place **tests positionnement**            | À Remplir      | À Remplir |
-| …                     | …           | …                                                 | …              | …         |
+| Contrôle déplacements | Laorine     | Lien avec camera et serveur                       | 30/11          | 01/12     |
+| Contrôle déplacements | Foo Bar     | Continuer a perfectionner precision               | 15/12          | À Remplir |
+| Serveur Web           | Clément     | Simplification et amélioration du mode manuel     | 03/12          | 26/11     |
+| Détection balises     | Jeanne      | Mise en place **tests positionnement**            | 19/12          | À Remplir |
+|                       | …           | …                                                 | …              | …         |
 
 
 ## Architecture
