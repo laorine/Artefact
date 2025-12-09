@@ -3,7 +3,7 @@ from flask import jsonify
 
 #from server_web.script import move_robot, position_robot
 
-from .view import view
+from view import view
 
 PASSWORD = "2593"
 
