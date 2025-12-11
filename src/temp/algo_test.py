@@ -29,7 +29,7 @@ class RobotAutonome:
         """
         print(f"Approche de la cible {id_cible}")
 
-        while self.running:
+        while self.actif:
             ids, angle1, angle2, distances = self.cam.detecte()
             ids_list = self.update_ids_list(ids)
             
