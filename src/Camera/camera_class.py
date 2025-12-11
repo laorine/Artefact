@@ -92,6 +92,7 @@ class Camera:
 
                     R,_=cv2.Rodrigues(rvec)
                     cam_pos=-R.T @ tvec
+                    print("Position caméra dans le repère du marqueur :", cam_pos)
                     self.dist = float(np.linalg.norm(tvec))
                     DIST=self.dist
                     print("distance =",self.dist)
