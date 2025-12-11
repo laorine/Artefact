@@ -1,7 +1,7 @@
 import time
-from mouvements import *
-from camera_class import *
-from client_reseau import ClientReseau
+from .mouvements import *
+from .camera_class import *
+from .client_reseau import ClientReseau
 
 class RobotAutonome:
     def __init__(self):
