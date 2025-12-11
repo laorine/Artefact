@@ -86,6 +86,37 @@ class Camera:
 
                 rvecs,tvecs,_ = cv2.aruco.estimatePoseSingleMarkers(corners, mss[i],self.camMatrix,self.distCoeffs)
                 for rvec, tvec in zip(rvecs,tvecs):
+
+                    # ---- DEBUG START ----
+                    print("DEBUG FRAME")
+                    print("raw rvec:", rvec.reshape(-1))
+                    print("raw tvec:", tvec.reshape(-1))
+
+                    # assure-toi que tvec est en même unité que marker_size
+                    tvec_norm = np.linalg.norm(tvec)
+                    print(f"||tvec|| = {tvec_norm:.6f}  (unité = same as marker_size)")
+
+                    R, _ = cv2.Rodrigues(rvec)
+                    # check R is proper rotation (det ~ 1)
+                    detR = np.linalg.det(R)
+                    print("det(R) =", detR)
+
+                    cam_pos = -R.T @ tvec
+                    print("cam_pos (caméra dans repère marqueur) :", cam_pos)
+                    print("cam_pos norm (distance) :", np.linalg.norm(cam_pos))
+
+                    # Optional cross-check:
+                    # compute approximate distance using pixel-size method if you previously computed P and f
+                    # print("approx_distance_from_pixels (if available):", approx_dist)
+
+                    # dump camera matrix and marker_size for verification
+                    print("camMatrix:", self.camMatrix)
+                    # print marker size used (mss[i] in your code)
+                    print("marker_size_used =", mss[i])
+                    # ---- DEBUG END ----
+
+
+
                     rvec=rvec.reshape(3)
                     tvec=tvec.reshape(3)
 
