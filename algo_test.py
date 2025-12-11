@@ -34,14 +34,8 @@ def approche_balise(id_cible):
         ids_list = update_ids_list(ids)
         
         if id_cible not in ids_list:
-            perte_compteur += 1
-            print(f"Cible perdue ({perte_compteur}/5)")
-            if perte_compteur > 5:
-                return False
-            time.sleep(0.2)
-            continue
-        
-        perte_compteur = 0 
+           time.sleep(0.2)
+           return False
         
         idx = ids_list.index(id_cible)
         dist = distances[idx]
