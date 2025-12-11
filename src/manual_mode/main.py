@@ -5,8 +5,9 @@ import time
 from simple_web.app import create_server
 from manual import MotorThread
 
-# Fichier de test pour un mode manuel plus simple et plus réactif 
+from temp import algo_test
 
+# Fichier de test pour un mode manuel plus simple et plus réactif 
 
 if __name__ == "__main__":
 
@@ -28,18 +29,20 @@ if __name__ == "__main__":
             pass # Pour attendre
 
         stop_event.set()
+        motor.join()
+
+        del motor
 
         while True:
-            # Code du robot à appeler
-            time.sleep(1)
-            print("LE BOT PREND LA MAIN")
+            robot = algo_test.RobotAutonome()
+            robot.start()
             
 
     except KeyboardInterrupt:
 
         stop_event.set()
 
-        motor.join()
+        
 
     print("MAIN STOP")
             

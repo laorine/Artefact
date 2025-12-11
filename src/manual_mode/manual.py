@@ -118,32 +118,42 @@ class MotorThread(threading.Thread):
         local_ticks_droit = 0
 
         if ON_RASB: 
-            while not self.stop_event.is_set():
-                if self.get_web_control():
+            try :
+                while not self.stop_event.is_set():
+                    if self.get_web_control():
 
-                    vitesse_gauche, vitesse_droite = self.get_vitesse()
+                        vitesse_gauche, vitesse_droite = self.get_vitesse()
 
-                    self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
+                        self.c.set_raw_motor_speed(vitesse_gauche, vitesse_droite)
 
-                    if vitesse_gauche != 0 and vitesse_droite != 0:
+                        if vitesse_gauche != 0 and vitesse_droite != 0:
+                            
+                            # ticks provenant des roue 
+
+                            (ticks_gauche, ticks_droite) = self.c.get_relative_encoder_ticks(self.rel)
+                            local_ticks_gauche += ticks_gauche
+                            local_ticks_droit += ticks_droite
+
+                        else:
+                            #self.c.set_motor_shutdown_timeout(0.1)
+
+                            self.ticks_gauche = local_ticks_gauche
+                            self.ticks_droit = local_ticks_droit
+
+
+                            local_ticks_gauche = 0
+                            local_ticks_droit = 0
+                            self.c.get_relative_encoder_ticks(self.rel)
                         
-                        # ticks provenant des roue 
+                        time.sleep(0.05)
+            except Exception as e:
+                print(f"Erreur dans le thread manuel : {e}")
 
-                        (ticks_gauche, ticks_droite) = self.c.get_relative_encoder_ticks(self.rel)
-                        local_ticks_gauche += ticks_gauche
-                        local_ticks_droit += ticks_droite
-
-                    else:
-                        #self.c.set_motor_shutdown_timeout(0.1)
-
-                        self.ticks_gauche = local_ticks_gauche
-                        self.ticks_droit = local_ticks_droit
-
-
-                        local_ticks_gauche = 0
-                        local_ticks_droit = 0
-                        self.c.get_relative_encoder_ticks(self.rel)
-                    
+            finally:
+                print("Arrêt du mode manuel")
+                self.c.set_raw_motor_speed(0, 0)
+                
+                
 
 
 
