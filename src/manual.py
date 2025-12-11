@@ -7,11 +7,11 @@ import time
 
 import threading
 
-ON_RASB = False
+ON_RASB = True
 VITESSE = 60
 
 if ON_RASB:
-    from controller import Controller
+    from temp.controller import Controller
         
 
 class MotorThread(threading.Thread): 
