@@ -28,16 +28,20 @@ class RobotAutonome:
         Retourne True si succès False sinon
         """
         print(f"Approche de la cible {id_cible}")
+        perte_compteur = 0
 
         while self.actif:
             ids, angle1, angle2, distances = self.cam.detecte()
             ids_list = self.update_ids_list(ids)
             
             if id_cible not in ids_list:
+                perte_compteur += 1
                 print(f"Cible perdue")
-                return False
+                if perte_compteur > 5 :
+                    return False
+                else :continue
             
-            
+            perte_compteur = 0
             idx = ids_list.index(id_cible)
             dist = distances[idx]
             ang = angle1[idx]
@@ -121,7 +125,7 @@ class RobotAutonome:
                 
             else:
                 print("Nouvelle rotation de recherche")
-                self.robot.tourne(45)
+                self.robot.tourne(35)
                 time.sleep(1.5)
 
 """

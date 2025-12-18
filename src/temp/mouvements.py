@@ -37,6 +37,9 @@ class Deplacements:
         self.y = y
         self.theta = theta
 
+    def get_position(self):
+        return (self.x, self.y, self.theta)
+
     def distance_to_ticks(self, distance : float) :
         return int(self.NB_TICKS_PAR_CM * distance)
     
