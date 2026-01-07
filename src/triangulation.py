@@ -60,3 +60,6 @@ def get_marq():
     RET, frame = cam.read()
     if frame is None : return 
     (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, cam.arucoDict, parameters=cam.arucoParams)
+
+if __name__ == '__main__':
+    triangulation_camera()
