@@ -38,7 +38,7 @@ def triangulation_camera():
         if l[i]==1:
             n+=1
     
-    if n=3:
+    if n==3:
         if l[0] and l[1] and l[2]:
 
             A=d[0]**2-d[1]**2-22500
@@ -57,6 +57,6 @@ def triangulation_camera():
 
 
 def get_marq():
-    RET, frame = self.camera.read()
+    RET, frame = cam.read()
     if frame is None : return 
-    (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, self.arucoDict, parameters=self.arucoParams)
+    (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, cam.arucoDict, parameters=cam.arucoParams)
