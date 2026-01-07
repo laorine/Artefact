@@ -101,6 +101,7 @@ class Camera:
                     detR = np.linalg.det(R)
                     print("det(R) =", detR)
 
+                    tvec = tvec.reshape(3, 1)
                     cam_pos = -R.T @ tvec
                     print("cam_pos (caméra dans repère marqueur) :", cam_pos)
                     print("cam_pos norm (distance) :", np.linalg.norm(cam_pos))
