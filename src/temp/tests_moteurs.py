@@ -24,7 +24,7 @@ try:
         print(f"Nouveau DISTANCE_360_DEGRE : {robot.DISTANCE_360_DEGRE}")
 
     val_facteur = input("Entrez lle facteur pos (Enter pour garder defaut ici 0.99) : ")
-    if val_dist:
+    if val_facteur:
         robot.CORRECTION_ROTATION_POS = float(val_facteur)
         robot.CORRECTION_ROTATION_NEG = float(2-val_facteur)
         print(f"Nouveau CORRECTION_ROTATION_NEG : {robot.CORRECTION_ROTATION_NEG}")
