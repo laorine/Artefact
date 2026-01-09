@@ -18,6 +18,9 @@ class Deplacements:
     VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
+    CORRECTION_ROTATION_POS = 0.95  # Pour angle > 0
+    CORRECTION_ROTATION_NEG = 1.05
+
     KP = 0.5
 
     def __init__(self):
@@ -109,8 +112,13 @@ class Deplacements:
         self.hard_stop()
 
     def tourne(self, angle):
+
+        if angle >= 0:
+            facteur = self.CORRECTION_ROTATION_POS
+        else:
+            facteur = self.CORRECTION_ROTATION_NEG
         
-        ticks_cible = abs(self.angle_to_ticks(angle))
+        ticks_cible = abs(self.angle_to_ticks(angle)*facteur)
         
         self.reset_encoders()
         print(f"ROTATION DE {angle} deg ({ticks_cible} ticks)")
