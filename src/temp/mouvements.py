@@ -18,8 +18,8 @@ class Deplacements:
     VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
-    CORRECTION_ROTATION_POS = 1  # Pour angle > 0
-    CORRECTION_ROTATION_NEG = 1.01
+    CORRECTION_ROTATION_POS = 0.98  # Pour angle > 0
+    CORRECTION_ROTATION_NEG = 0.98
 
     KP = 0.5
 
