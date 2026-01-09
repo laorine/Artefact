@@ -23,11 +23,15 @@ try:
         robot.DISTANCE_360_DEGRE = robot.DISTANCE_ENTRE_ROUES * pi
         print(f"Nouveau DISTANCE_360_DEGRE : {robot.DISTANCE_360_DEGRE}")
 
-    val_facteur = input("Entrez lle facteur pos (Enter pour garder defaut ici 0.99) : ")
-    if val_facteur:
-        robot.CORRECTION_ROTATION_POS = float(val_facteur)
-        robot.CORRECTION_ROTATION_NEG = float(2-val_facteur)
+    val_facteur_neg = input("Entrez lle facteur neg (Enter pour garder defaut ici 1.01) : ")
+    if val_facteur_neg:
+        robot.CORRECTION_ROTATION_NEG = float(val_facteur_neg)
         print(f"Nouveau CORRECTION_ROTATION_NEG : {robot.CORRECTION_ROTATION_NEG}")
+
+    val_facteur_pos = input("Entrez lle facteur pos (Enter pour garder defaut ici 1) : ")
+    if val_facteur_pos:
+        robot.CORRECTION_ROTATION_POS = float(val_facteur_pos)
+        print(f"Nouveau CORRECTION_ROTATION_POS : {robot.CORRECTION_ROTATION_POS}")
 
 except Exception as e:
     print(e)

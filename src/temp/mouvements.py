@@ -5,12 +5,12 @@ from controller import Controller
 
 class Deplacements:
 
-    NB_TICKS_PAR_TOUR = 3800 
+    NB_TICKS_PAR_TOUR = 3700 
     DIAMETRE = 6.3 
     CIRCONFERANCE_ROUE = DIAMETRE * pi 
     NB_TICKS_PAR_CM = NB_TICKS_PAR_TOUR / CIRCONFERANCE_ROUE
     
-    DISTANCE_ENTRE_ROUES = 14.5
+    DISTANCE_ENTRE_ROUES = 14
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
     VITESSE_LIN = 40
@@ -18,7 +18,7 @@ class Deplacements:
     VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
-    CORRECTION_ROTATION_POS = 0.99  # Pour angle > 0
+    CORRECTION_ROTATION_POS = 1  # Pour angle > 0
     CORRECTION_ROTATION_NEG = 1.01
 
     KP = 0.5
