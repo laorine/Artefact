@@ -1,6 +1,6 @@
 from math import pi, cos, sin, radians
 import time
-from .controller import Controller 
+from controller import Controller 
 
 
 class Deplacements:
