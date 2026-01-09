@@ -22,6 +22,13 @@ try:
         robot.DISTANCE_ENTRE_ROUES = float(val_dist)
         robot.DISTANCE_360_DEGRE = robot.DISTANCE_ENTRE_ROUES * pi
         print(f"Nouveau DISTANCE_360_DEGRE : {robot.DISTANCE_360_DEGRE}")
+
+    val_facteur = input("Entrez lle facteur pos (Enter pour garder defaut ici 0.99) : ")
+    if val_dist:
+        robot.CORRECTION_ROTATION_POS = float(val_facteur)
+        robot.CORRECTION_ROTATION_NEG = float(2-val_facteur)
+        print(f"Nouveau CORRECTION_ROTATION_NEG : {robot.CORRECTION_ROTATION_NEG}")
+
 except Exception as e:
     print(e)
     exit(1)
