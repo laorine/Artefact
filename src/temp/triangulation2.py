@@ -113,12 +113,14 @@ def triangulation_camera():
     print("Distances :", distances)
 
     ids_ok = [i + 1 for i in range(4) if detected[i]]
-    print("ids_ok :" + ids_ok)
+    print("ids_ok :")
+    print(str(ids_ok))
     d_ok = {i + 1: distances[i] for i in range(4) if detected[i]}
 
     n = len(ids_ok)
 
-    print("n" + n)
+    print("n : ")
+    print(n)
     if n >= 3:
         print("coucou1")
         pos = triangulation_3_balises(ids_ok, d_ok)
