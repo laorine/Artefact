@@ -84,7 +84,7 @@ class ClientReseau:
             print(f"Erreur validation drapeau : {e}")
             return False
             
- """   
+"""   
 if __name__ == "__main__":
     client = ClientReseau(group_id=3)
 
