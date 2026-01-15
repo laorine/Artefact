@@ -1,7 +1,7 @@
 import requests
 
 class ClientReseau:
-    def __init__(self, group_id, base_url="http://proj103.r2.enst.fr"):
+    def __init__(self, group_id, base_url="http://proj103.r2.enst.fr/api/"):
         self.base_url = base_url
         self.api_url = f"{base_url}/api"
         self.group_id = group_id
@@ -13,7 +13,7 @@ class ClientReseau:
         Retourne une liste d'entiers
         """
         try:
-            response = requests.get(f"{self.api_url}/list", timeout=self.timeout)
+            response = requests.get(f"{self.api_url}list", timeout=self.timeout)
             response.raise_for_status() # Erreur si code != 200
             
             data = response.json()
@@ -34,13 +34,13 @@ class ClientReseau:
             "angle": int(angle)
         }
         try:
-            response = requests.post(f"{self.api_url}/pos", params=params, timeout=0.5)
+            response = requests.post(f"{self.api_url}pos", params=params, timeout=0.5)
             
             if response.status_code == 200 or response.status_code == 503 : #pour test_pos
                 print(f"OK Position envoyée : x={x}, y={y}, a={angle}")
                 return True
             else:
-                print(f"ERREUR Le serveur a répondu alors que code = 200: {response.status_code}")
+                print(f"erreur : Le serveur a répondu alors que code = 200: {response.status_code}")
                 return False
 
         except requests.exceptions.RequestException as e:
@@ -68,7 +68,7 @@ class ClientReseau:
             return False
 
         try:
-            response = requests.post(f"{self.api_url}/marker", params=params, timeout=self.timeout)
+            response = requests.post(f"{self.api_url}marker", params=params, timeout=self.timeout)
             
             if response.status_code == 200:
                 print(f"Drapeau {marker_id} validé par serveur")
