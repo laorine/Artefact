@@ -34,9 +34,18 @@ class ClientReseau:
             "angle": int(angle)
         }
         try:
-            requests.post(f"{self.api_url}/pos", params=params, timeout=0.5)
+            response = requests.post(f"{self.api_url}/pos", params=params, timeout=0.5)
+            
+            if response.status_code == 200:
+                print(f"OK Position envoyée : x={x}, y={y}, a={angle}")
+                return True
+            else:
+                print(f"ERREUR Le serveur a répondu alors que code = 200: {response.status_code}")
+                return False
+
         except requests.exceptions.RequestException as e:
             print(f"Erreur envoi position : {e}")
+            return False
 
     def valider_capture(self, marker_id, secteur, est_interieur):
         """
