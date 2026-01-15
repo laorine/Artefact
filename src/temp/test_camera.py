@@ -36,8 +36,11 @@ def run_test():
     print(f"Erreur : {err:.2f} cm")
 
     if err <= precision:
+        print("succes")
         sys.exit(0)
+
     else:
+        print("echec")
         sys.exit(1)
 
 
