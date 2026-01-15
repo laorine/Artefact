@@ -96,7 +96,7 @@ def triangulation_camera():
 
     for step in range(12):
         robot.tourne(30)
-        time.sleep(1)
+        time.sleep(4)
 
         ids, angle1, angle2, dists = cam.detecte()
 
@@ -113,21 +113,26 @@ def triangulation_camera():
     print("Distances :", distances)
 
     ids_ok = [i + 1 for i in range(4) if detected[i]]
+    print("ids_ok :" + ids_ok)
     d_ok = {i + 1: distances[i] for i in range(4) if detected[i]}
 
     n = len(ids_ok)
 
-    
+    print("n" + n)
     if n >= 3:
+        print("coucou1")
         pos = triangulation_3_balises(ids_ok, d_ok)
         if pos is not None:
+            print("coucou2")
             print("Position estimée (3 balises) :", pos)
             return pos
 
    
     if n == 2:
+        print("coucou2")
         id1, id2 = ids_ok
         pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
+        print("coucou4")
         if pos is not None:
             print("Position estimée (2 balises) :", pos)
             return pos
