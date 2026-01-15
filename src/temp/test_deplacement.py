@@ -11,7 +11,7 @@ if __name__ == "__main__":
         robot.tourne(90)
         time.sleep(2)
         print("Le robot recule de 20 cm")
-        robot.avance(20)
+        robot.avance(-20)
         time.sleep(1)
         print("Le robot tourne de -360 deg")
         robot.tourne(-360)
