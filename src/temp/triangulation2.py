@@ -109,7 +109,7 @@ def triangulation_camera():
         for k in range(len(ids)):
             id = int(ids_flat[k])
             dist = float(dists_flat[k])
-            print(f"   -> Analyse ID: {id} (Dist: {dist:.2f})")
+            print(f"Analyse ID: {id} (Dist: {dist:.2f})")
             if 1 <= id <= 4:
                 detected[id - 1] = True
                 distances[id - 1] = dists_flat[k]
@@ -124,22 +124,16 @@ def triangulation_camera():
 
     n = len(ids_ok)
 
-    print("n : ")
-    print(n)
     if n >= 3:
-        print("coucou1")
         pos = triangulation_3_balises(ids_ok, d_ok)
         if pos is not None:
-            print("coucou2")
             print("Position estimée (3 balises) :", pos)
             return pos
 
    
     if n == 2:
-        print("coucou2")
         id1, id2 = ids_ok
         pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
-        print("coucou4")
         if pos is not None:
             print("Position estimée (2 balises) :", pos)
             return pos
