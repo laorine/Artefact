@@ -21,6 +21,27 @@ def run_test():
         print("Erreur : IDs de balises invalides.")
         sys.exit(1)
 
+    result = triangulation_camera()
+
+    if result is None:
+        print("Échec triangulation")
+        sys.exit(1)
+
+    x_calc, y_calc = result
+
+    err = math.hypot(x_calc - target_x, y_calc - target_y)
+
+    print(f"Position calculée : ({x_calc:.2f}, {y_calc:.2f})")
+    print(f"Position attendue : ({target_x:.2f}, {target_y:.2f})")
+    print(f"Erreur : {err:.2f} cm")
+
+    if err <= precision:
+        sys.exit(0)
+    else:
+        sys.exit(1)
+
+
+
 
 if __name__ == "__main__":
     run_test()
