@@ -35,7 +35,7 @@ class ClientReseau:
             "angle": int(angle)
         }
         try:
-            response = requests.post(f"{self.api_url}/pos", params=params, timeout=0.5)
+            response = requests.post(f"{self.api_url}/pos", data=params, timeout=0.5)
             
             if response.status_code == 200 or response.status_code == 503 : #pour test_pos
                 print(f"OK Position envoyée : x={x}, y={y}, a={angle}")
