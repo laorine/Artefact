@@ -1,4 +1,4 @@
-from .client_reseau import ClientReseau
+from client_reseau import ClientReseau
 
 if __name__ == "__main__":
     client = ClientReseau(group_id=3)
