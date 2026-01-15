@@ -85,7 +85,7 @@ class ClientReseau:
             print(f"Erreur validation drapeau : {e}")
             return False
             
- 
+"""
 if __name__ == "__main__":
     client = ClientReseau(group_id=3)
 
@@ -104,4 +104,4 @@ if __name__ == "__main__":
         else:
             print("ÉCHEC : Le serveur a refusé")
     else:
-        print("Pas de cibles récupérées")
+        print("Pas de cibles récupérées")"""
