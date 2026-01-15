@@ -5,8 +5,8 @@ import cv2
 import cv2.aruco as aruco
 
 import time
-from motors.deplacements import *
-from Camera.camera_class import *
+from mouvements import *
+from camera_class import *
 
 
 robot=Deplacements()
