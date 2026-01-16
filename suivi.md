@@ -96,6 +96,9 @@ Notez en particulier:
 
 **À compléter le moment venu**
 
+PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
+![alt text](image-1.png)
+
 ### Architecture évaluation finale
 
 **À compléter le moment venu**
@@ -191,6 +194,17 @@ Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
 *Le bilan décrit votre analyse de ce qui a marché, ce qui n'a pas fonctionné, ce qu'il faut ou faudrait corriger. Il est à compléter immédiatement après chaque évaluation.*
 
 ### Bilan évaluation intermédiaire
+
+On réussit à manipuler manuellement le robot via l'interface web et on réussit à détecter la balise.
+Mais il restes des problèmes à résoudre:
+_ Le control manuel n'est pas très fluide
+_ On ne mesure pas l'énergie consommé
+_ La communication avec le serveur principal n'a pas bien marché
+Ce qui a marché: 
+_Caméra qui détecte les balises
+_Interface web qui envoie les commandes d'utilisateur
+_Robot qui marche
+_Architecture qui permet la commande du robot. 
 
 ### Bilan évaluation finale
 
@@ -386,19 +400,20 @@ Clément : Aide pour faire fonctionner les codes ensembles
 #### Pendant la séance
 
 Jeanne + Baptiste + Clément + Laorine = Mise en place d'un dialogue fonctionnel entre les différents modules du robot
-
-
+Louay: ajout des drapeaux dans cercle
 #### À prévoir pour la prochaine séance
+
+Travil sur l'algorithme de l'épreuve finale
 
 ### TH 16-17
 
-Jeanne + Baptiste + Clément + Laorine = Mise en place d'un algorithme pour l'épreuve finale
-
 #### Pendant la séance
 
-
+Jeanne + Baptiste + Clément + Laorine = Mise en place d'un algorithme pour l'épreuve finale
 
 #### À prévoir pour la prochaine séance
+
+Finaliser le travail , corriger les bugs , faire les derniers essaies
 
 ### TH 17-18
 
