@@ -75,7 +75,7 @@ Les responsables des tâches définies dans le planning initial sont responsable
 | Contrôle déplacements | Foo Bar     | Continuer a perfectionner precision               | 15/12          | À Remplir |
 | Serveur Web           | Clément     | Simplification et amélioration du mode manuel     | 03/12          | 26/11     |
 | Détection balises     | Jeanne      | Mise en place **tests positionnement**            | 19/12          | À Remplir |
-|                       | …           | …                                                 | …              | …         |
+| Logique de groupe     | Baptiste    | Mise en place de la stratégie à serveur central   | 19/12          | A Remplir |
 
 
 ## Architecture
@@ -92,6 +92,7 @@ Notez en particulier:
 ### Architecture évaluation intermédiaire
 
 **À compléter le moment venu**
+![photo architecture inter](/image-1.png)
 
 ### Architecture évaluation finale
 
@@ -189,6 +190,8 @@ Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
 
 ### Bilan évaluation intermédiaire
 
+Nous sommes plutôt contents de notre évaluation intermédiaire. Nous avions perdu espoir lorsque nous avons vu que notre architecture ne permettait pas de maintenir le bon niveau de précision que nous avions durant les tests moteurs. Le robot était incontrôlable, que ce soit en mode manuel ou en mode automatique. Nous avons dû repenser notre façon de faire pour produire un rendu raisonnable. Nous avons donc lancé deux programmes : l’un pour la partie manuelle et l’autre pour l’épreuve automatique. La balise centrale a bien été capturée et notre robot a bien fait sa danse. Cependant, il n’arrivait pas à faire de requêtes au serveur de suivi et est donc resté sur place en attendant une réponse.
+
 ### Bilan évaluation finale
 
 #### Bilan Robot seul
@@ -209,7 +212,9 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
-- Dr X. Pert
+- Prise en main du logiciel Inkscape
+- Découpeuse laser
+- conception sous contreintes spatial et de ressources.
 
 #### Bibliographie
 
@@ -223,6 +228,11 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
+- Environement RasberyPi os Lite
+- Connection ssh
+- Gestion Git et GitLab
+- connexion wifi privée
+
 #### Bibliographie
 
 #### Remarques & Fonctionnement
@@ -232,6 +242,10 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 ### Tâche: Contrôle des déplacements
 
 #### Expertises
+
+- prise en main d'un materiel nouveau et fragile
+- comprehension de déplacement par répétition de tests
+- programmation en lien direct avec le hardware
 
 #### Bibliographie
 
@@ -243,6 +257,10 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
+- Utilisation de threads 
+- Design pattern (Observer Pattern)
+- algorithmie de bot par états
+
 #### Bibliographie
 
 #### Remarques & Fonctionnement
@@ -253,6 +271,10 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
+- conception de page web (html/css/js)
+- serveur de communication (python Flask)
+- programmation par events (requêtes)
+
 #### Bibliographie
 
 #### Remarques & Fonctionnement
@@ -260,6 +282,10 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 --------------------
 
 ### Tâche: Détection des balises
+
+- Utilisation de bibliothèque externe (cv2)
+- calcul géométrique
+- gestion de flux (flux vidéo)
 
 #### Expertises
 
