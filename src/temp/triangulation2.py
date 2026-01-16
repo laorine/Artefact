@@ -154,7 +154,7 @@ def triangulation_camera():
 
     for step in range(15):
         robot.tourne(25)
-        time.sleep(4)
+        time.sleep(6)
 
         ids, angle1, angle2, dists = cam.detecte()
 
