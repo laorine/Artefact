@@ -118,7 +118,8 @@ def angle_pos_robot(pos):
     x=pos[0]
     y=pos[1]
     theta = math.atan2(x, y)
-    return theta
+    a=1.570796-theta
+    return a
 
 def secteur2(pos):
     x=pos[0]
