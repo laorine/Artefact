@@ -591,6 +591,32 @@
 
       // lancer l’update toutes les 500 ms
       setInterval(updateRobotData, 500);
+
+      // Envoi de l'adresse au serveur
+      document
+        .getElementById("sendAddressBtn")
+        .addEventListener("click", () => {
+          const address = document.getElementById("addressInput").value;
+
+          if (!address) {
+            alert("Veuillez entrer une adresse");
+            return;
+          }
+
+          fetch("/adresse", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ adresse: address }),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              console.log("Réponse serveur :", data);
+              alert("Adresse envoyée !");
+            })
+            .catch((err) => console.error("Erreur envoi adresse :", err));
+        });
     </script>
   </body>
 </html>
