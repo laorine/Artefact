@@ -71,7 +71,20 @@ def create_server(webthread,view):
     def position():
         return jsonify(view)
     
+    
+    @app.route('/adresse', methods=['POST'])
+    def adresse():
+        if not session.get('authentifie'):
+            return jsonify({"error": "Non autorisé"}), 403
+
+        data = request.get_json()
+        adresse = data.get("adresse")
+
+        print("Adresse reçue :", adresse)
+        return jsonify({"status": "ok", "adresse": adresse})
+    
     return app
+
 
 
 if __name__ == "__main__":
