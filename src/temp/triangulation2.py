@@ -152,8 +152,8 @@ def triangulation_camera():
 
     print("Début du tour 360°")
 
-    for step in range(12):
-        robot.tourne(30)
+    for step in range(15):
+        robot.tourne(25)
         time.sleep(4)
 
         ids, angle1, angle2, dists = cam.detecte()
