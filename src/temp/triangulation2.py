@@ -142,7 +142,7 @@ def triangulation_camera():
     return None
 
 
-
+"""
 if __name__ == "__main__":
     position = triangulation_camera()
-    print("Position finale :", position)
+    print("Position finale :", position)"""

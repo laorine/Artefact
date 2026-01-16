@@ -1,7 +1,8 @@
 import time
-from .mouvements import *
-from .camera_class import *
-from .client_reseau import ClientReseau
+from mouvements import *
+from camera_class import *
+from client_reseau import ClientReseau
+from triangulation2 import *
 
 class RobotAutonome:
     def __init__(self):
@@ -9,6 +10,8 @@ class RobotAutonome:
         self.cam = Camera()
         self.client = ClientReseau(group_id=3) 
         self.actif = True
+        self.verrou = threading.Lock()
+        self.thread_envoi = threading.Thread(target=self.tache_envoi_position)
 
     def update_ids_list(self, ids):
         if ids is None or len(ids) == 0:
@@ -21,6 +24,34 @@ class RobotAutonome:
         
         #A completer (valeur par default)
         return "A", 0 
+    
+    def mise_a_jour_pos(self):
+        position = triangulation_camera()
+        if position:
+            self.verrou.acquire()
+            try:
+                current_pos = self.robot.get_position()
+                theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
+                
+                self.robot.set_position(position[0], position[1], theta_actuel)
+            finally:
+                
+                self.verrou.release()
+    
+    def tache_envoi_position(self):
+        """Envoie la position au serveur toutes les secondes."""
+        while self.actif:
+            self.verrou.acquire()
+            try:
+                pos = self.robot.get_position()
+                x, y, theta = pos[0], pos[1], pos[2]
+            finally:
+                self.verrou.release()
+
+            self.client.envoyer_position(x, y, theta)
+            
+            time.sleep(1)
+            
 
     def approche_balise(self, id_cible):
         """
@@ -87,48 +118,61 @@ class RobotAutonome:
 
     def start(self):
         print("Démarrage Algo")
-        
-        cibles_serveur = self.client.recuperer_cibles()
-        print(f"Ordres du serveur : {cibles_serveur}")
-        
-        # liste pour tester si serveur renvoie rien
-        if not cibles_serveur:
-            cibles_serveur = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 
-        while self.actif:
-            print("\nScan environnement")
-            ids, angle1, angle2, distances = self.cam.detecte()
-            ids_list = self.update_ids_list(ids)
+        self.thread_envoi.start()
+
+        try :
+        
+            cibles_serveur = self.client.recuperer_cibles()
+            print(f"Ordres du serveur : {cibles_serveur}")
             
-            cible_choisie = None
-            
-            if len(ids_list) > 0:
-                # On trie par distance 
-                pairs = sorted(zip(distances, ids_list))
+            # liste pour tester si serveur renvoie rien
+            if not cibles_serveur:
+                cibles_serveur = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+
+            while self.actif:
+                print("\nScan environnement")
+                ids, angle1, angle2, distances = self.cam.detecte()
+                ids_list = self.update_ids_list(ids)
                 
-                for dist, id_vu in pairs:
-                    if 5 <= id_vu <= 14:
-                        if id_vu in cibles_serveur:
-                            cible_choisie = id_vu
-                            break 
-            
-            if cible_choisie:
-                print(f"Cible choisie : {cible_choisie}")
-                succes = self.approche_balise(cible_choisie)
+                cible_choisie = None
                 
-                if succes:
-                    self.action_validation(cible_choisie)
-                    cibles_serveur = self.client.recuperer_cibles()
-                    break
+                if len(ids_list) > 0:
+                    # On trie par distance 
+                    pairs = sorted(zip(distances, ids_list))
+                    
+                    for dist, id_vu in pairs:
+                        if 5 <= id_vu <= 14:
+                            if id_vu in cibles_serveur:
+                                cible_choisie = id_vu
+                                break 
+                
+                if cible_choisie:
+                    print(f"Cible choisie : {cible_choisie}")
+                    succes = self.approche_balise(cible_choisie)
+                    
+                    if succes:
+                        self.action_validation(cible_choisie)
+                        cibles_serveur = self.client.recuperer_cibles()
+                        break
+                    else:
+                        print("Echec approche")
+                    
                 else:
-                    print("Echec approche")
-                
-            else:
-                print("Nouvelle rotation de recherche")
-                self.robot.tourne(35)
-                time.sleep(1.5)
+                    print("Nouvelle rotation de recherche")
+                    self.robot.tourne(35)
+                    time.sleep(1.5)
 
-"""
+        except KeyboardInterrupt:
+            print("Arrêt utilisateur détecté")
+        finally:
+            # Procédure d'arrêt propre
+            self.actif = False 
+            if self.thread_envoi.is_alive():
+                self.thread_envoi.join(timeout=2)
+            print("Fin du programme")
+
+
 if __name__ == "__main__":
     robot = RobotAutonome()
-    robot.start()"""
+    robot.start()
