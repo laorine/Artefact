@@ -17,7 +17,7 @@ class MyRobotClient(RobotClient):
     def get_position(self):
         # ici, vous devez renvoyer la position du robot
         # le format est expliqué dans la documentation de cette fonction
-        print("envoie de position")
+        print("envoi de position")
         return (x,y,theta)
 
     async def move(self, x: float, y: float):
@@ -49,7 +49,7 @@ async def main():
 
     while True:
         await asyncio.sleep(1)
-        await robot_client.log("quelque chose s'est mal passé") # pour envoyer des logs sur le serveur
+        await robot_client.log("les choses marchent et fonctionnent") # pour envoyer des logs sur le serveur
 
     #robot_client.add_viewed_flag(5, x, y) # à chaque fois que votre robot voit un drapeau (pendant la phase de recherche)
 
