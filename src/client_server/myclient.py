@@ -49,7 +49,7 @@ async def main():
 
     while True:
         await asyncio.sleep(1)
-        await robot_client.log("les choses marchent et fonctionnent") # pour envoyer des logs sur le serveur
+        #await robot_client.log("les choses marchent et fonctionnent") # pour envoyer des logs sur le serveur
 
     #robot_client.add_viewed_flag(5, x, y) # à chaque fois que votre robot voit un drapeau (pendant la phase de recherche)
 
