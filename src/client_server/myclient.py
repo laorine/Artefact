@@ -1,7 +1,7 @@
 from robot_client import RobotClient
 import asyncio
 
-IP_SERVER = "robotpi-92.enst.fr"
+IP_SERVER = "[2a09:6847:fa10:1410::288]"
 ID = 3
 
 x = 10
