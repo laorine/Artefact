@@ -2,17 +2,21 @@ import asyncio
 import json
 from typing import Literal, Tuple
 import websockets
+import httpx
 
 SERVER_PORT = 8003
+SERVER_SUIVI_URL = "https://proj103.r2.enst.fr"
 
 
 class Disconnected(Exception):
     def __init__(self) -> None:
         super().__init__("Le tunnel WS est déconnecté")
 
+
 class WrongCapture(Exception):
     def __init__(self) -> None:
         super().__init__()
+
 
 class RobotClient:
     url: str
@@ -41,6 +45,12 @@ class RobotClient:
         raise Exception("Base class RobotClient called")
 
     async def capture(self, id: int, sector: int, inner: bool) -> None:
+        raise Exception("Base class RobotClient called")
+
+    async def setup(self) -> None:
+        raise Exception("Base class RobotClient called")
+
+    async def search_flags(self) -> None:
         raise Exception("Base class RobotClient called")
 
     def get_position(self) -> Tuple[float, float, float]:
@@ -92,7 +102,13 @@ class RobotClient:
             self.viewed_flags[flag_id] = (x, y)
 
     async def taskfinished(
-        self, task: Literal["deplacement"] | Literal["attraper_balise"]
+        self,
+        task: (
+            Literal["deplacement"]
+            | Literal["attraper_balise"]
+            | Literal["setup"]
+            | Literal["searchflags"]
+        ),
     ):
         await self.send_message("taskfinished", task)
 
@@ -128,11 +144,19 @@ class RobotClient:
                 id = int(content["id"])
                 sector = int(content["sector"])
                 inner = bool(content["inner"])
-                try:                  
+                try:
                     await self.capture(id, sector, inner)
                     await self.taskfinished("attraper_balise")
                 except WrongCapture:
                     await self.send_message("wrongcapture", id)
+
+            case "setup":
+                await self.setup()
+                await self.taskfinished("setup")
+
+            case "searchflags":
+                await self.search_flags()
+                await self.taskfinished("searchflags")
 
             case _:
                 err = f"Message type inconnu: {type}"
@@ -149,15 +173,31 @@ class RobotClient:
         flags, self.viewed_flags = self.viewed_flags, {}
 
         content = [
-            {"id_flag": id, "x_flag": pos[0], "y_flag": pos[1]} 
+            {"id_flag": id, "x_flag": pos[0], "y_flag": pos[1]}
             for id, pos in flags.items()
         ]
-
         await self.send_message("flags", content)
+
+    async def _share_server_data(self):
+        client = httpx.AsyncClient()
+        try:
+            list, status = await asyncio.gather(
+                client.get(f"{SERVER_SUIVI_URL}/api/list"),
+                client.get(f"{SERVER_SUIVI_URL}/api/status"),
+            )
+            await asyncio.gather(
+                self.send_message("targetedflag", list.json()),
+                self.send_message("status", status.json()),
+            )
+        except Exception as e:
+            print(f"Failed to talk to serveur de suivi: {e}")
 
     async def _ping_loop(self):
         while True:
-            await self.send_message("ping", None)
-            await self._send_pos()
-            await self._send_viewed_flags()
+            await asyncio.gather(
+                self.send_message("ping", None),
+                self._send_pos(),
+                self._send_viewed_flags(),
+                self._share_server_data(),
+            )
             await asyncio.sleep(1)

@@ -17,20 +17,29 @@ class MyRobotClient(RobotClient):
     def get_position(self):
         # ici, vous devez renvoyer la position du robot
         # le format est expliqué dans la documentation de cette fonction
+        print("envoie de position")
         return (x,y,theta)
 
     async def move(self, x: float, y: float):
         # ici, votre code pour faire bouger le robot jusqu'en (x, y)
         # lorsque cette fonction termine, le serveur est informé que vous êtes arrivés aux bonnes coordonnées
 
-        await self.log(f"Le robot {id} avance à la position x: {x}, y: {y}")
+        await self.log(f"avance à la position x: {x}, y: {y}")
 
     async def capture(self, id: int, sector: int, inner: bool):
         # ici, votre code pour que le robot aille capturer la balise indiquée
         # lorsque cette fonction termine, le serveur est informé que vous avez fini de capturer la balise
 
         # si le serveur de suivi n'accepte pas la capture de la balise, vous devez raise WrongCapture()
-        await self.log(f"Le robot {id} capture")
+        await self.log(f"capture")
+
+
+    async def setup(self) -> None:   
+        await self.log(f"setup")
+
+    async def search_flags(self) -> None:
+        await self.log(f"search_flag")
+
 
 
 async def main():
