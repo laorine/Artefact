@@ -1,63 +1,41 @@
-Voici les instructions essentielles pour gérer un environnement virtuel (venv) Python efficacement.
+Méthode repérage drapeau
 
-### Création d’un environnement virtuel
+Lors de la triangulisation, le véhicule peut détecter des drapeaux. À l'issue de la triangulisation, le robot connaît (xm, ym)=(rm, θm) sa position avec une précision Δp à déterminer expérimentalement
 
-- Placez-vous dans le dossier de votre projet avec le terminal.[2]
-- Tapez la commande :
-  ```
-  python3 -m venv artefact_env
-  ```
-
-### Activation de l’environnement virtuel
-
-- Sur **Linux ou MacOS** :
-  ```
-  source artefact_env/bin/activate
-  ```
-- Sur **Windows** :
-  ```
-  artefact_env\Scripts\activate
-  ```
-  Dès l’activation, vous verrez le nom de votre venv entre parenthèses au début de la ligne de commande.[4][1][2]
-
-### Utilisation de l’environnement
-
-- Toutes les commandes Python ou pip seront alors limitées à cet environnement, ce qui évite les conflits entre projets.[3][6][2]
-- Installez vos modules comme d’habitude :
-  ```
-  pip install nom_du_module
-  ```
-
-### Désactivation de l’environnement virtuel
-
-- Pour revenir à l’interpréteur Python global :
-  ```
-  deactivate
-  ```
-  Cela désactive le venv et rétablit l’environnement par défaut de votre système.[9][4]
+Les drapeux ne peuvent se situer qu'en (R1=20cm ou R2=150cm, (2k+1)π/8 | k ∈ [0, 7] )
 
 
-### Fichier requirement.txt
-permet de savoir quelles versions utiliser
+### Le robot mémorise la distance Dd au drapeau
 
-```bash
-pip freeze > requirements.txt
-```
+On résout l'équation du cercle  : (x-xm)² + (y-ym)² = Dd²
+On développe : x² + xm² - 2xxm + y² + ym² - 2yym = Dd²
+On remarque que : x² + y² = R1² ou R2², que l'on note simplement Ri², car les drapeaux se situent sur les cercles
+L'équation devient : xxm + yym = 1/2 * [Ri² + (xm² + ym²) - Dd²] = Cste = C
+La solution est donc une droite qui admet au plus 2 intersections avec les 2 cercles
 
-### Conseils et bonnes pratiques
+Même y² = sqrt(Ri² - x²), donc l'équation est simplement de la forme : 
+    Ax² + sqrt(Ri² - x²) = B 
 
-- Créez un environnement virtuel dédié à chaque projet pour mieux isoler vos dépendances.
-- Ne partagez jamais le même environnement entre deux projets distincts.
-- Ajoutez le dossier de venv à votre .gitignore si vous utilisez Git.
-- Si besoin, supprimez simplement le dossier du venv pour le réinitialiser.[1][2][3]
+On a donc au total au plus 4 solutions à cette étape
 
-[1](https://laconsole.dev/formations/python/environnements-virtuels)
-[2](https://blog.crea-troyes.fr/6175/env-et-venv-gestion-des-environnements-depuis-le-terminal/)
-[3](https://docs.python.org/fr/3.8/library/venv.html)
-[4](https://learn.microsoft.com/fr-fr/windows/python/web-frameworks)
-[5](https://kaizen-solutions.net/kaizen-insights/articles-et-conseils-de-nos-experts/gerer-ses-environnements-virtuels-python/)
-[6](https://www.stat4decision.com/fr/comprendre-les-environnements-python/)
-[7](http://python-guide-pt-br.readthedocs.io/fr/latest/dev/virtualenvs.html)
-[8](https://raspberrytips.fr/python-environnements-virtuels/)
-[9](https://serverspace.io/fr/support/help/python-3-virtual-environment-on-ubuntu-22-04/)
-[10](https://www.youtube.com/watch?v=YRXiUcSyBVk)
+
+### Comparaison
+
+Les solutions données par le calcul mathématique sont à comparer avec les positions possibles de drapeaux
+Au plus 4 solutions peuvent rester
+
+
+### Détermination finale de la position
+
+On déplace le robot aléatoirement
+On effectue le même procédé, sauf qu'ici Dd = Dd', xm = xm' et ym = ym' : On obtient 4 nouvelles solutions
+
+On cherche des soltions du système : 
+
+      xxm + yym = C
+      xxm' + yym' = C'
+
+Le déterminant du système vaut : Δ = xmym' - xm'ym
+  Δ = 0 ssi le parrallélograme de côté (xm, ym) et (xm', ym') est d'aire nulle ssi (xm, ym) et (xm', ym') sont colinéaires
+
+En déplaçant aléatoirement le robot, il y a peu de chance de se déplacer colinéairement au drapeau, en quelques essaies au grand maximum, on obtient la position finale du drapeau.
