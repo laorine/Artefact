@@ -108,7 +108,9 @@ async def start_client():
     await client.connect() # connecter votre robot au serveur
 
     while True:
-        await asyncio.sleep(1000000000)
+        await asyncio.sleep(1)
+        await client.log(f"message")
+
 
 
 ### Tests 
