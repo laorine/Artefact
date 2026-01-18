@@ -73,5 +73,5 @@ def create_server(motor):
 if __name__ == "__main__":
 
 
-    app = create_server(None,view)
+    app = create_server(None)
     app.run(host='0.0.0.0', port=5000)
