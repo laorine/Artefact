@@ -122,7 +122,7 @@ class RobotAutonome:
         self.thread_envoi.start()
 
         try :
-        
+            self.mise_a_jour_pos()
             cibles_serveur = self.client.recuperer_cibles()
             print(f"Ordres du serveur : {cibles_serveur}")
             
