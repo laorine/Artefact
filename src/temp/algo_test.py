@@ -26,7 +26,7 @@ class RobotAutonome:
         return "A", 0 
     
     def mise_a_jour_pos(self):
-        position = triangulation_camera()
+        position = triangulation_camera(self.cam, self.robot)
         if position:
             self.verrou.acquire()
             try:
