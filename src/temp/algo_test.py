@@ -1,4 +1,5 @@
 import time
+
 from mouvements import *
 from camera_class import *
 from client_reseau import ClientReseau
@@ -21,10 +22,14 @@ class RobotAutonome:
         return ids.flatten().tolist()
 
     def estimer_secteur(self):
-        x,y, theta = self.robot.get_position()
+        x,y,theta = self.robot.get_position()
         secteur = secteur2((x,y))
-        
-        return secteur, 0 # 0 = exterieur, a modif
+        r = math.sqrt(x**2 + y**2)
+        if r >= 130:
+            inner = 0 # 0 = exterieur
+        else:
+            inner = 1
+        return secteur, inner
     
     def mise_a_jour_pos(self):
         position = triangulation_camera(self.cam, self.robot)
@@ -40,7 +45,7 @@ class RobotAutonome:
                 self.verrou.release()
     
     def tache_envoi_position(self):
-        """Envoie la position au serveur toutes les secondes."""
+        """Envoie la position au serveur toutes les secondes"""
         while self.actif:
             self.verrou.acquire()
             try:
@@ -81,7 +86,7 @@ class RobotAutonome:
             print(f"Cible {id_cible} | Dist: {dist:.1f}cm | Angle: {ang:.1f}°")
             
             #condition arret
-            if dist < 25: 
+            if dist < 28: 
                 print("Distance cible atteinte")
                 return True
                 
