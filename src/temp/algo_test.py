@@ -20,10 +20,11 @@ class RobotAutonome:
             return ids
         return ids.flatten().tolist()
 
-    def estimer_secteur(self, id_balise):
+    def estimer_secteur(self):
+        x,y, theta = self.robot.get_position()
+        secteur = secteur2((x,y))
         
-        #A completer (valeur par default)
-        return "A", 0 
+        return secteur, 0 # 0 = exterieur, a modif
     
     def mise_a_jour_pos(self):
         position = triangulation_camera(self.cam, self.robot)
@@ -100,7 +101,7 @@ class RobotAutonome:
         print("Séquence de Validation ")
         
         # envoi Serveur
-        secteur, inner = self.estimer_secteur(id_cible)
+        secteur, inner = self.estimer_secteur()
         ok = self.client.valider_capture(id_cible, secteur, inner)
         
         if ok:
