@@ -87,7 +87,7 @@ class RobotAutonome:
             # Si l'angle est trop grand, on tourne sur place
             if abs(ang) > 12:
                 sens = -1 if ang > 0 else 1
-                angle_rotation = max(abs(ang), 20)
+                angle_rotation = abs(ang)
                 print(f"Correction angle : {angle_rotation} (Sens {sens})")
                 self.robot.tourne(sens * angle_rotation)
                 time.sleep(0.5) 
