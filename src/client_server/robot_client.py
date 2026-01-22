@@ -130,6 +130,7 @@ class RobotClient:
                 err = f"Message recu malformé: {incoming}. {e}"
                 print(err)
                 await self.log(err)
+                raise 
                 continue
 
     async def _message_received(self, type: str, content):
