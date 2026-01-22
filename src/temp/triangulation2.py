@@ -1,5 +1,5 @@
 import math
-import time
+import asyncio
 import numpy as np
 
 from mouvements import *
@@ -141,7 +141,7 @@ def secteur2(pos):
     else:
         return "H"
 
-def triangulation_camera(cam,robot):
+async def triangulation_camera(cam,robot):
 
     detected = [False] * 4
     distances = [None] * 4
@@ -150,7 +150,7 @@ def triangulation_camera(cam,robot):
 
     for step in range(15):
         robot.tourne(25)
-        time.sleep(6)
+        await asyncio.sleep(2)
 
         ids, angle1, angle2, dists = cam.detecte()
 

@@ -1,5 +1,5 @@
 from math import pi, cos, sin, radians
-import time
+import asyncio
 from temp.controller import Controller 
 
 
@@ -50,11 +50,11 @@ class Deplacements:
         distance = (self.DISTANCE_360_DEGRE* angle)/360.0
         return self.distance_to_ticks(distance)
     
-    def reset_encoders(self):
+    async def reset_encoders(self):
         self.c.get_relative_encoder_ticks(self.rel)
         self.ticks_g_total = 0
         self.ticks_d_total = 0
-        time.sleep(0.1)
+        await asyncio.sleep(0.1)
 
     def update_encoders(self):
         dg, dd = self.c.get_relative_encoder_ticks(self.rel)
@@ -62,18 +62,18 @@ class Deplacements:
         self.ticks_d_total += dd
         return self.ticks_g_total, self.ticks_d_total
 
-    def hard_stop(self):
+    async def hard_stop(self):
         self.c.set_raw_motor_speed(0, 0)
         self.c.set_motor_shutdown_timeout(0.1)
-        time.sleep(0.2) 
+        await asyncio.sleep(0.2) 
         self.c.set_motor_shutdown_timeout(5)
 
-    def avance(self, dist):
+    async def avance(self, dist):
         
         ticks_cible = abs(self.distance_to_ticks(dist))
         sens = 1 if dist >= 0 else -1
         
-        self.reset_encoders()
+        await self.reset_encoders()
         print(f"AVANCE DE {dist}cm ({ticks_cible} ticks)")
 
         while True:
@@ -97,7 +97,7 @@ class Deplacements:
 
             self.c.set_raw_motor_speed(int(vg * sens), int(vd * sens))
             
-            time.sleep(0.05)
+            await asyncio.sleep(0.05)
 
         angle_rad = radians(self.theta)
         
@@ -109,9 +109,9 @@ class Deplacements:
         self.y += dy
         
         print("Fin avance")
-        self.hard_stop()
+        await self.hard_stop()
 
-    def tourne(self, angle):
+    async def tourne(self, angle):
 
         if angle >= 0:
             facteur = self.CORRECTION_ROTATION_POS
@@ -128,7 +128,7 @@ class Deplacements:
         
         ticks_cible = abs(self.angle_to_ticks(angle)*facteur)
         
-        self.reset_encoders()
+        await self.reset_encoders()
         print(f"ROTATION DE {angle} deg ({ticks_cible} ticks)")
 
         while True:
@@ -156,13 +156,13 @@ class Deplacements:
             else:
                 self.c.set_raw_motor_speed(int(vg_abs), int(-vd_abs))
             
-            time.sleep(0.05)
+            await asyncio.sleep(0.05)
         
         self.theta += angle
         self.theta = self.theta % 360 #on normalise
 
         print("Fin rotation")
-        self.hard_stop()
+        await self.hard_stop()
 """
 if __name__ == "__main__":
     robot = Deplacements()

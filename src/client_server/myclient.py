@@ -1,9 +1,13 @@
 import asyncio
 import math
+import threading
 
 from temp.mouvements import Deplacements
 from temp.camera_class import Camera
 from temp.client_reseau import ClientReseau
+from temp.triangulation2 import triangulation_camera
+
+
 from .robot_client import RobotClient, WrongCapture
 
 IP_SERVER = "[2a09:6847:fa10:1410::288]" #"172.17.83.72" # 
@@ -18,6 +22,43 @@ class Robot(RobotClient):
         self.cam = Camera()
         self.api = ClientReseau(group_id=ID) 
 
+        self.actif = True
+        self.verrou = threading.Lock()
+        self.thread_envoi = threading.Thread(target=self.tache_envoi_position)
+
+
+
+    async def tache_envoi_position(self):
+        """Envoie la position au serveur toutes les secondes"""
+        while self.actif:
+            self.verrou.acquire()
+            try:
+                pos = self.deplacement.get_position()
+                x, y, theta = pos[0], pos[1], pos[2]
+            finally:
+                self.verrou.release()
+
+            self.api.envoyer_position(x, y, theta)
+            
+            await asyncio.sleep(1)
+
+
+    def mise_a_jour_pos(self):
+        position = triangulation_camera(self.cam, self.deplacement)
+        if position:
+            self.verrou.acquire()
+            try:
+                current_pos = self.deplacement.get_position()
+                theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
+                
+                self.deplacement.set_position(position[0], position[1], theta_actuel)
+            finally:
+                
+                self.verrou.release()
+
+
+
+    ### --- Surchage du client ---
 
     def get_position(self):
         """ Renvoie la position du robot : (x,y,angle) """
@@ -42,8 +83,11 @@ class Robot(RobotClient):
         dist = math.sqrt((old_x - x)**2 + (old_y - y)**2)
         print("dist",dist)
 
-        self.deplacement.tourne(angle) 
-        self.deplacement.avance(dist) 
+        await self.deplacement.tourne(angle) 
+        await self.deplacement.avance(dist) 
+
+        self.mise_a_jour_pos()
+
 
         await self.log(f"end : move x = {x}, y = {y}")
 
@@ -61,7 +105,7 @@ class Robot(RobotClient):
             print("ECHEC VALIDATION")
             raise WrongCapture()
 
-        self.deplacement.tourne(360) # Danse du robot
+        await self.deplacement.tourne(360) # Danse du robot
         await asyncio.sleep(1)
 
         await self.log(f"end : capture")
@@ -73,13 +117,10 @@ class Robot(RobotClient):
         await self.log(f"start : setup")
 
         # Placement au centre du cercle
-        self.deplacement.avance(75)
+        await self.deplacement.avance(75)
 
-        # TODO : Ici mettre code de la détection de postion 
-        STEP = 8 
-        for _ in range(STEP):
-            self.deplacement.tourne(360/STEP)
-            await asyncio.sleep(1)
+        # Détection de la position
+        self.mise_a_jour_pos()
 
 
         await self.log(f"end : setup")
@@ -92,9 +133,11 @@ class Robot(RobotClient):
         STEP = 8 
 
         for _ in range(STEP):
-            self.deplacement.tourne(360/STEP)
+            await self.deplacement.tourne(360/STEP)
             await asyncio.sleep(1)
 
+            ids, angle1, angle2, distances = self.cam.detecte()
+            
             # si drapeau détecté alors appeler : self.add_viewed_flags(id_flag,pos_x,pos_y)
 
         await self.log(f"end : search_flag")
