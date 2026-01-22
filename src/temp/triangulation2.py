@@ -1,9 +1,14 @@
 import math
-import asyncio
+import time
 import numpy as np
 
 from mouvements import *
 from camera_class import *
+
+
+
+robot = Deplacements()
+cam = Camera()
 
 R = 150.0  # rayon du cercle
 
@@ -114,7 +119,7 @@ def angle_pos_robot(pos):
     y=pos[1]
     theta = math.atan2(x, y)
     a=1.570796-theta
-    return a
+    return math.ceil(a*57.29577951)
 
 def secteur2(pos):
     x=pos[0]
@@ -141,7 +146,7 @@ def secteur2(pos):
     else:
         return "H"
 
-async def triangulation_camera(cam,robot):
+def triangulation_camera():
 
     detected = [False] * 4
     distances = [None] * 4
@@ -150,7 +155,7 @@ async def triangulation_camera(cam,robot):
 
     for step in range(15):
         robot.tourne(25)
-        await asyncio.sleep(2)
+        time.sleep(6)
 
         ids, angle1, angle2, dists = cam.detecte()
 
@@ -200,9 +205,7 @@ async def triangulation_camera(cam,robot):
     return None
 
 
-"""
+
 if __name__ == "__main__":
-    robot = Deplacements()
-    cam = Camera()
-    position = triangulation_camera(cam, robot)
-    print("Position finale :", position)"""
+    position = triangulation_camera()
+    print("Position finale :", position)
