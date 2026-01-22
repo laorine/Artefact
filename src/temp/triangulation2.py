@@ -5,11 +5,6 @@ import numpy as np
 from mouvements import *
 from camera_class import *
 
-
-
-robot = Deplacements()
-cam = Camera()
-
 R = 150.0  # rayon du cercle
 
 
@@ -85,18 +80,77 @@ def triangulation_2_balises(id1, d1, id2, d2):
         return sol1  # choix arbitraire à changer si besoin
     return None
 
+def secteur1(pos):
+    s="-"
+    x=pos[0]
+    y=pos[1]
+    if pos[0]==0 and pos[1]==0:
+        s="O"
 
+    elif x>0 and y>0 and x<=y :
+        s="A"
+    elif x>0 and y>0 and x>=y :
+        s="B"
+    
+    elif x>0 and y<0 and x>=-y :
+        s="C"
+    elif x>0 and y<0 and x<=-y :
+        s="D"
+    
+    elif x<0 and y<0 and x>=y :
+        s="E"
+    elif x<0 and y<0 and x<=y :
+        s="F"
+    
+    elif x<0 and y>0 and -x>=y :
+        s="G"
+    elif x<0 and y>0 and -x<=y :
+        s="H"
+    
+    return s
+    
+def angle_pos_robot(pos):
+    x=pos[0]
+    y=pos[1]
+    theta = math.atan2(x, y)
+    a=1.570796-theta
+    return a
 
-def triangulation_camera():
+def secteur2(pos):
+    x=pos[0]
+    y=pos[1]
+    theta = math.atan2(y, x)  # [-pi, pi]
+
+    if theta < 0:
+        theta += 2 * math.pi  # [0, 2pi]
+
+    if 0 <= theta < math.pi/4:
+        return "A"
+    elif math.pi/4 <= theta < math.pi/2:
+        return "B"
+    elif math.pi/2 <= theta < 3*math.pi/4:
+        return "C"
+    elif 3*math.pi/4 <= theta < math.pi:
+        return "D"
+    elif math.pi <= theta < 5*math.pi/4:
+        return "E"
+    elif 5*math.pi/4 <= theta < 3*math.pi/2:
+        return "F"
+    elif 3*math.pi/2 <= theta < 7*math.pi/4:
+        return "G"
+    else:
+        return "H"
+
+def triangulation_camera(cam,robot):
 
     detected = [False] * 4
     distances = [None] * 4
 
     print("Début du tour 360°")
 
-    for step in range(12):
-        robot.tourne(30)
-        time.sleep(4)
+    for step in range(15):
+        robot.tourne(25)
+        time.sleep(6)
 
         ids, angle1, angle2, dists = cam.detecte()
 
@@ -125,24 +179,30 @@ def triangulation_camera():
     n = len(ids_ok)
 
     if n >= 3:
+        print("coucou1")
         pos = triangulation_3_balises(ids_ok, d_ok)
         if pos is not None:
-            print("Position estimée (3 balises) :", pos)
+            print("coucou2")
+            print("Position estimée (3 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             return pos
 
    
     if n == 2:
+        print("coucou3")
         id1, id2 = ids_ok
         pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
         if pos is not None:
-            print("Position estimée (2 balises) :", pos)
+            print("coucou4")
+            print("Position estimée (2 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             return pos
 
     print("Impossible de trianguler avec les balises détectées.")
     return None
 
 
-
+"""
 if __name__ == "__main__":
-    position = triangulation_camera()
-    print("Position finale :", position)
+    robot = Deplacements()
+    cam = Camera()
+    position = triangulation_camera(cam, robot)
+    print("Position finale :", position)"""
