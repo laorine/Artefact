@@ -43,8 +43,8 @@ class Robot(RobotClient):
             await asyncio.sleep(1)
 
 
-    def mise_a_jour_pos(self):
-        position = triangulation_camera(self.cam, self.deplacement)
+    async def mise_a_jour_pos(self):
+        position = await triangulation_camera(self.cam, self.deplacement)
         if position:
             self.verrou.acquire()
             try:
@@ -86,7 +86,7 @@ class Robot(RobotClient):
         await self.deplacement.tourne(angle) 
         await self.deplacement.avance(dist) 
 
-        self.mise_a_jour_pos()
+        await self.mise_a_jour_pos()
 
 
         await self.log(f"end : move x = {x}, y = {y}")
@@ -120,7 +120,7 @@ class Robot(RobotClient):
         await self.deplacement.avance(75)
 
         # Détection de la position
-        self.mise_a_jour_pos()
+        await self.mise_a_jour_pos()
 
 
         await self.log(f"end : setup")
@@ -137,7 +137,7 @@ class Robot(RobotClient):
             await asyncio.sleep(1)
 
             ids, angle1, angle2, distances = self.cam.detecte()
-            
+
             # si drapeau détecté alors appeler : self.add_viewed_flags(id_flag,pos_x,pos_y)
 
         await self.log(f"end : search_flag")
