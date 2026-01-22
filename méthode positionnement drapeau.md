@@ -30,7 +30,7 @@ Au plus 4 solutions peuvent rester
 On déplace le robot aléatoirement
 On effectue le même procédé, sauf qu'ici Dd = Dd', xm = xm' et ym = ym' : On obtient 4 nouvelles solutions
 
-On cherche des soltions du système : 
+On cherche des solutions du système : 
 
       xxm + yym = C
       xxm' + yym' = C'
