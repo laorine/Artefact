@@ -1,5 +1,4 @@
 import math
-import time
 import numpy as np
 
 from .mouvements import *
@@ -155,7 +154,6 @@ async def triangulation_camera(cam,robot):
 
     for step in range(15):
         await robot.tourne(25)
-        time.sleep(6)
 
         try:
             ids, angle1, angle2, dists = cam.detecte()
