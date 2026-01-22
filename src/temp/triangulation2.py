@@ -146,7 +146,7 @@ def secteur2(pos):
     else:
         return "H"
 
-def triangulation_camera():
+async def triangulation_camera(cam,robot):
 
     detected = [False] * 4
     distances = [None] * 4
@@ -154,7 +154,7 @@ def triangulation_camera():
     print("Début du tour 360°")
 
     for step in range(15):
-        robot.tourne(25)
+        await robot.tourne(25)
         time.sleep(6)
 
         ids, angle1, angle2, dists = cam.detecte()
@@ -206,6 +206,7 @@ def triangulation_camera():
 
 
 
-if __name__ == "__main__":
-    position = triangulation_camera()
-    print("Position finale :", position)
+#if __name__ == "__main__":
+
+    #position = triangulation_camera()
+    #print("Position finale :", position)
