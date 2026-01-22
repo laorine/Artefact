@@ -136,7 +136,7 @@ class Robot(RobotClient):
             await self.deplacement.tourne(360/STEP)
             await asyncio.sleep(1)
 
-            ids, angle1, angle2, distances = self.cam.detecte()
+            #ids, angle1, angle2, distances = self.cam.detecte()
 
             # si drapeau détecté alors appeler : self.add_viewed_flags(id_flag,pos_x,pos_y)
 
