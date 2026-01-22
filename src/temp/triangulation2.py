@@ -160,23 +160,24 @@ async def triangulation_camera(cam,robot):
         try:
             ids, angle1, angle2, dists = cam.detecte()
 
+
+            if ids is None or len(ids) == 0:
+                continue
+
+            ids_flat = np.array(ids).flatten()
+            dists_flat = np.array(dists).flatten()
+
+            for k in range(len(ids)):
+                id = int(ids_flat[k])
+                dist = float(dists_flat[k])
+                print(f"Analyse ID: {id} (Dist: {dist:.2f})")
+                if 1 <= id <= 4:
+                    detected[id - 1] = True
+                    distances[id - 1] = dists_flat[k]
+
+
         except Exception as e:
             print("problème de caméra !: ", e)
-            
-
-        if ids is None or len(ids) == 0:
-            continue
-
-        ids_flat = np.array(ids).flatten()
-        dists_flat = np.array(dists).flatten()
-
-        for k in range(len(ids)):
-            id = int(ids_flat[k])
-            dist = float(dists_flat[k])
-            print(f"Analyse ID: {id} (Dist: {dist:.2f})")
-            if 1 <= id <= 4:
-                detected[id - 1] = True
-                distances[id - 1] = dists_flat[k]
 
     print("Balises détectées :", detected)
     print("Distances :", distances)
