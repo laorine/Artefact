@@ -5,7 +5,6 @@ import time
 from simple_web.app import create_server
 from manual import MotorThread
 
-from temp import algo_test
 from client_server.myclient import start_client
 
 import asyncio
