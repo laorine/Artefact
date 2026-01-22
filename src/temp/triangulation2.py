@@ -160,10 +160,10 @@ async def triangulation_camera(cam,robot):
         try:
             ids, angle1, angle2, dists = cam.detecte()
 
-        except :
-            print("problème de caméra !")
-            raise Exception()
+        except Exception as e:
+            print("problème de caméra !: ", e)
             
+
         if ids is None or len(ids) == 0:
             continue
 
