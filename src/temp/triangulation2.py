@@ -2,8 +2,8 @@ import math
 import time
 import numpy as np
 
-from mouvements import *
-from camera_class import *
+from .mouvements import *
+from .camera_class import *
 
 
 
