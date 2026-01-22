@@ -152,7 +152,7 @@ async def start_client():
 
     while True:
         await asyncio.sleep(1)
-        await client.log(f"message")
+        #await client.log(f"message")
 
 
 
