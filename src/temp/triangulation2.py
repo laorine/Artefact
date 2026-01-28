@@ -167,8 +167,13 @@ async def triangulation_camera(cam,robot):
         await robot.tourne(25)
         await asyncio.sleep(2.5)
 
+        loop = asyncio.get_running_loop()
+
         try:
-            ids, angle1, angle2, dists = cam.detecte()
+            #ids, angle1, angle2, dists = cam.detecte()
+            result = await loop.run_in_executor(None, cam.detecte)
+            
+            ids, angle1, angle2, dists = result
             print("flag1")
 
             if ids is None or len(ids) == 0:
