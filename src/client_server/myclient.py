@@ -24,21 +24,23 @@ class Robot(RobotClient):
         self.api = ClientReseau(group_id=ID) 
 
         self.actif = True
-        #self.verrou = threading.Lock()
-        #self.thread_envoi = threading.Thread(target=self.tache_envoi_position)
+        self.verrou = threading.Lock()
+        self.thread_envoi = threading.Thread(target=self.tache_envoi_position)
 
 
 
     async def tache_envoi_position(self):
         """Envoie la position au serveur toutes les secondes"""
         while self.actif:
-            #self.verrou.acquire()
-            #try:
-            pos = self.deplacement.get_position()
-            x, y, theta = pos[0], pos[1], pos[2]
-            #finally:
-                #self.verrou.release()
+            print("test pos1")
+            self.verrou.acquire()
+            try:
+                pos = self.deplacement.get_position()
+                x, y, theta = pos[0], pos[1], pos[2]
+            finally:
+                self.verrou.release()
 
+            print("test pos2")
             self.api.envoyer_position(x, y, theta)
             
             await asyncio.sleep(1)
@@ -47,15 +49,15 @@ class Robot(RobotClient):
     async def mise_a_jour_pos(self):
         position = await triangulation_camera(self.cam, self.deplacement)
         if position:
-            #self.verrou.acquire()
-            #try:
+            self.verrou.acquire()
+            try:
                 current_pos = self.deplacement.get_position()
                 theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
                 
                 self.deplacement.set_position(position[0], position[1], theta_actuel)
-            #finally:
+            finally:
                 
-                #self.verrou.release()
+                self.verrou.release()
 
 
 
@@ -145,8 +147,7 @@ async def start_client():
 
     client = Robot()
     await client.connect() # connecter votre robot au serveur
-    #client.thread_envoi.start()
-    asyncio.create_task(client.tache_envoi_position())
+    client.thread_envoi.start()
 
     while True:
         await asyncio.sleep(1)
