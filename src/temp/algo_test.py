@@ -131,7 +131,23 @@ class RobotAutonome:
         self.thread_envoi.start()
 
         try :
+            
             self.mise_a_jour_pos()
+            old_x, old_y, old_a = self.get_position()
+            y = 10
+            x = -90
+            angle = math.degrees(math.atan2(y - old_y, x - old_x)) - old_a
+            angle = ((angle + 180) % 360) -180 # on normalise l'angle
+            print("angle",angle)  # angle en degré
+
+            dist = math.sqrt((old_x - x)**2 + (old_y - y)**2)
+            print("dist",dist)
+
+            self.deplacement.tourne(angle) 
+            self.deplacement.avance(dist) 
+
+            print(self.get_position())
+            """
             liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
             print(liste_pos_drapeau)
             cibles_serveur = self.client.recuperer_cibles()
@@ -173,6 +189,7 @@ class RobotAutonome:
                     print("Nouvelle rotation de recherche")
                     self.robot.tourne(35)
                     time.sleep(1.5)
+                """
 
         except KeyboardInterrupt:
             print("Arrêt utilisateur détecté")
