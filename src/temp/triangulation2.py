@@ -169,14 +169,17 @@ async def triangulation_camera(cam,robot):
 
         try:
             ids, angle1, angle2, dists = cam.detecte()
-
+            print("flag1")
 
             if ids is None or len(ids) == 0:
+                print("flag2")
                 continue
-
+            
+            print("flag3")
             ids_flat = np.array(ids).flatten()
             dists_flat = np.array(dists).flatten()
             angle_flat = np.array(angle1).flatten()
+            print("flag4")
 
             for k in range(len(ids_flat)):
                 id = int(ids_flat[k])
