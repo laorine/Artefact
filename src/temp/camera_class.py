@@ -165,7 +165,10 @@ class Camera:
         angle2_list = []
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
+            print("flag : caméra read start")
             RET, frame = self.camera.read()
+            print("flag : caméra read end")
+
             if frame is None : raise Exception # A voir pour l'exception
 
 
