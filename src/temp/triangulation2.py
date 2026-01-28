@@ -5,7 +5,6 @@ from .mouvements import *
 from .camera_class import *
 
 
-
 robot = Deplacements()
 cam = Camera()
 
@@ -45,7 +44,7 @@ def triangulation_3_balises(ids, d):
     x = (C * E - B * F) / det
     y = (A * F - C * D) / det
 
-    return x, y
+    return [x, y]
 
 
 
@@ -70,8 +69,8 @@ def triangulation_2_balises(id1, d1, id2, d2):
     x0 = x1 + a * dx / D
     y0 = y1 + a * dy / D
 
-    sol1 = (x0 + h * (-dy) / D, y0 + h * (dx) / D)
-    sol2 = (x0 - h * (-dy) / D, y0 - h * (dx) / D)
+    sol1 = [x0 + h * (-dy) / D, y0 + h * (dx) / D]
+    sol2 = [x0 - h * (-dy) / D, y0 - h * (dx) / D]
 
     def inside_circle(p):
         return p[0]**2 + p[1]**2 <= R**2 + 1e-6
@@ -144,11 +143,23 @@ def secteur2(pos):
         return "G"
     else:
         return "H"
+    
+def trouver_angle_robot(ma_pos, id_balise, a1): # pos robot, id_balise, angle1
+    pos_balise = BALISES[id_balise]
+
+    delta_y = pos_balise[1] - ma_pos[1]
+    delta_x = pos_balise[0] - ma_pos[0]  # a verifier
+
+    theta = a1 + math.degrees(math.atan2(delta_y,delta_x))
+    return theta%360
+
 
 async def triangulation_camera(cam,robot):
 
     detected = [False] * 4
-    distances = [None] * 4
+    infos = [None] * 4 #distances, angle1
+    compteur_balise = []
+
 
     print("Début du tour 360°")
 
@@ -165,26 +176,28 @@ async def triangulation_camera(cam,robot):
 
             ids_flat = np.array(ids).flatten()
             dists_flat = np.array(dists).flatten()
+            angle_flat = np.array(angle1).flatten()
 
-            for k in range(len(ids)):
+            for k in range(len(ids_flat)):
                 id = int(ids_flat[k])
                 dist = float(dists_flat[k])
+                angl = float(angle_flat[k])
                 print(f"Analyse ID: {id} (Dist: {dist:.2f})")
-                if 1 <= id <= 4:
+                if 1 <= id <= 4 and not detected[id - 1]:
+                    compteur_balise.append(id)
                     detected[id - 1] = True
-                    distances[id - 1] = dists_flat[k]
+                    infos[id - 1] = [dist, angl]
 
 
         except Exception as e:
             print("problème de caméra !: ", e)
 
     print("Balises détectées :", detected)
-    print("Distances :", distances)
 
     ids_ok = [i + 1 for i in range(4) if detected[i]]
     print("ids_ok :")
     print(str(ids_ok))
-    d_ok = {i + 1: distances[i] for i in range(4) if detected[i]}
+    d_ok = {i + 1: infos[i][0] for i in range(4) if detected[i]}
 
     n = len(ids_ok)
 
@@ -194,17 +207,48 @@ async def triangulation_camera(cam,robot):
         if pos is not None:
             print("coucou2")
             print("Position estimée (3 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
-            return pos
+            id_dernier_balise = compteur_balise[-1]
+            theta = trouver_angle_robot(pos,id_dernier_balise , infos[id_dernier_balise -1][1])
+            return pos+[theta]
 
    
     if n == 2:
         print("coucou3")
         id1, id2 = ids_ok
         pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
+        #se mettre en face  d'une balise
+        id_balise_face = None
+        while id_balise_face == None :
+            robot.tourne(25)
+            asyncio.sleep(2.5)
+
+            ids, angle1, angle2, dists = cam.detecte()
+
+            if ids is None or len(ids) == 0:
+                continue
+
+            ids_flat = np.array(ids).flatten()
+            dists_flat = np.array(dists).flatten()
+            angle_flat = np.array(angle1).flatten()
+
+            for k in range(len(ids_flat)):
+                id = int(ids_flat[k])
+                if 1 <= id <= 4:
+                    dist = float(dists_flat[k])
+                    angl = float(angle_flat[k])
+                    print(f"Analyse ID: {id} (Dist: {dist:.2f})")
+                    infos[id - 1] = [dist, angl]
+                    id_balise_face = id
+
         if pos is not None:
             print("coucou4")
             print("Position estimée (2 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
-            return pos
+            id_dernier_balise = compteur_balise[-1]
+            theta = trouver_angle_robot(pos,id_dernier_balise , infos[id_dernier_balise -1][1])
+            theta = trouver_angle_robot(pos, id_balise_face , infos[id_balise_face -1][1])
+            return pos + [theta]
+
+
 
     print("Impossible de trianguler avec les balises détectées.")
     return None
