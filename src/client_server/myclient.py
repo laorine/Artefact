@@ -30,6 +30,7 @@ class Robot(RobotClient):
 
 
     async def tache_envoi_position(self):
+        print("test threat")
         """Envoie la position au serveur toutes les secondes"""
         while self.actif:
             print("test pos1")
