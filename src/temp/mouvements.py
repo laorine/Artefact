@@ -119,11 +119,11 @@ class Deplacements:
             facteur = self.CORRECTION_ROTATION_NEG
         
         if abs(angle) <= 90:
-            self.VITESSE_T = 15
+            self.VITESSE_T = 35
         elif abs(angle) <= 180:
-            self.VITESSE_T = 20
+            self.VITESSE_T = 35
         else :
-            self.VITESSE_T = 25
+            self.VITESSE_T = 35
 
         
         ticks_cible = abs(self.angle_to_ticks(angle)*facteur)

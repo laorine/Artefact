@@ -220,8 +220,8 @@ class Camera:
 
             a=cx-CX0
             b=np.arcsin(a/FOCAL)
-            angle1_list.append(self.angle1)
             self.angle1 = np.degrees(b)
+            angle1_list.append(self.angle1)
 
             print("angle facile =",self.angle1)
                 
