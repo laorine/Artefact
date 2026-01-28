@@ -170,8 +170,11 @@ class Camera:
 
 
             #detection des marqueurs pour une image
+            print("flag : caméra physique start")
             (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, self.arucoDict, parameters=self.arucoParams)
-        
+            print("flag : caméra physique end, corners :", corners)
+
+
         if ids is not None:
             mss=np.zeros(len(ids))
             for i in range (0,len(ids)):
