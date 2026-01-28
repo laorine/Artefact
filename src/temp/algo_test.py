@@ -143,8 +143,8 @@ class RobotAutonome:
             dist = math.sqrt((old_x - x)**2 + (old_y - y)**2)
             print("dist",dist)
 
-            self.deplacement.tourne(angle) 
-            self.deplacement.avance(dist) 
+            self.robot.tourne(angle) 
+            self.robot.avance(dist) 
 
             print(self.robot.get_position())
             """
