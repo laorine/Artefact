@@ -92,7 +92,9 @@ Notez en particulier:
 ### Architecture évaluation intermédiaire
 
 **À compléter le moment venu**
-![photo architecture inter](/image-1.png)
+
+PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
+![alt text](image-1.png)
 
 ### Architecture évaluation finale
 
@@ -191,6 +193,17 @@ Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
 ### Bilan évaluation intermédiaire
 
 Nous sommes plutôt contents de notre évaluation intermédiaire. Nous avions perdu espoir lorsque nous avons vu que notre architecture ne permettait pas de maintenir le bon niveau de précision que nous avions durant les tests moteurs. Le robot était incontrôlable, que ce soit en mode manuel ou en mode automatique. Nous avons dû repenser notre façon de faire pour produire un rendu raisonnable. Nous avons donc lancé deux programmes : l’un pour la partie manuelle et l’autre pour l’épreuve automatique. La balise centrale a bien été capturée et notre robot a bien fait sa danse. Cependant, il n’arrivait pas à faire de requêtes au serveur de suivi et est donc resté sur place en attendant une réponse.
+
+Mais il restes des problèmes à résoudre:
+- Le control manuel n'est pas très fluide
+- On ne mesure pas l'énergie consommé
+- La communication avec le serveur principal n'a pas bien marché
+
+Récap des réussites: 
+- Caméra qui détecte les balises
+- Interface web qui envoie les commandes d'utilisateur
+- Robot qui avance
+- Architecture qui permet la commande du robot
 
 ### Bilan évaluation finale
 
@@ -409,19 +422,20 @@ Clément : Aide pour faire fonctionner les codes ensembles
 #### Pendant la séance
 
 Jeanne + Baptiste + Clément + Laorine = Mise en place d'un dialogue fonctionnel entre les différents modules du robot
-
-
+Louay: ajout des drapeaux dans cercle
 #### À prévoir pour la prochaine séance
+
+Travil sur l'algorithme de l'épreuve finale
 
 ### TH 16-17
 
-Jeanne + Baptiste + Clément + Laorine = Mise en place d'un algorithme pour l'épreuve finale
-
 #### Pendant la séance
 
-
+Jeanne + Baptiste + Clément + Laorine = Mise en place d'un algorithme pour l'épreuve finale
 
 #### À prévoir pour la prochaine séance
+
+Finaliser le travail , corriger les bugs , faire les derniers essaies
 
 ### TH 17-18
 
