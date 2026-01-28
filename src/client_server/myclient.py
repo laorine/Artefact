@@ -6,6 +6,7 @@ from temp.mouvements import Deplacements
 from temp.camera_class import Camera
 from temp.client_reseau import ClientReseau
 from temp.triangulation2 import triangulation_camera
+from temp.pos_objet import *
 
 
 from .robot_client import RobotClient, WrongCapture
@@ -129,16 +130,11 @@ class Robot(RobotClient):
         """ Scan de la zone pour trouver des balises """
 
         await self.log(f"start : search_flag")
+        liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
 
-        STEP = 8 
-
-        for _ in range(STEP):
-            await self.deplacement.tourne(360/STEP)
-            await asyncio.sleep(1)
-
-            #ids, angle1, angle2, distances = self.cam.detecte()
-
-            # si drapeau détecté alors appeler : self.add_viewed_flags(id_flag,pos_x,pos_y)
+        for i, elt in enumerate(liste_pos_drapeau) :
+            if elt != None :
+                self.add_viewed_flag(i+5, elt[0], elt[1])
 
         await self.log(f"end : search_flag")
 
