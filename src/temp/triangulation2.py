@@ -5,9 +5,6 @@ from .mouvements import *
 from .camera_class import *
 
 
-robot = Deplacements()
-cam = Camera()
-
 R = 150.0  # rayon du cercle
 
 
