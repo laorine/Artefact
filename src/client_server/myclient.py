@@ -14,6 +14,11 @@ from .robot_client import RobotClient, WrongCapture
 IP_SERVER = "[2a09:6847:fa10:1410::288]" #"172.17.83.72" # 
 ID = 3
 
+def start_async(fn):
+    def f ():
+        asyncio.run(fn())
+
+    return f
 
 class Robot(RobotClient):
     def __init__(self):
@@ -25,7 +30,7 @@ class Robot(RobotClient):
 
         self.actif = True
         self.verrou = threading.Lock()
-        self.thread_envoi = threading.Thread(target=self.tache_envoi_position)
+        self.thread_envoi = threading.Thread(target=start_async(self.tache_envoi_position))
 
 
 
