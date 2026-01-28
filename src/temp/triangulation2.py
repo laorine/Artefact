@@ -222,8 +222,8 @@ async def triangulation_camera(cam,robot):
         #se mettre en face  d'une balise
         id_balise_face = None
         while id_balise_face == None :
-            robot.tourne(25)
-            asyncio.sleep(2.5)
+            await robot.tourne(25)
+            await asyncio.sleep(2.5)
 
             ids, angle1, angle2, dists = cam.detecte()
 

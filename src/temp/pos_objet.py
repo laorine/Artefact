@@ -14,7 +14,7 @@ def calcul_pos_drapeau(pos_robot, d, a1):
      y = math.sin(math.radians(theta-a1))*d + y_robot
      return [x,y]
 
-def recherche_drapeau(cam, robot) :
+async def recherche_drapeau(cam, robot) :
         #i = id-5
         liste_drapeau = [None] * 10 # x, y par drapeau
         info_cam = [None] * 10 # distances et angle2 par drapeau
@@ -22,7 +22,7 @@ def recherche_drapeau(cam, robot) :
         print("Début du tour 360°")
 
         for step in range(15):
-            robot.tourne(25)
+            await robot.tourne(25)
             time.sleep(2.5)
 
             ids, angle1, angle2, dists = cam.detecte()

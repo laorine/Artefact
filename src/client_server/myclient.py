@@ -130,7 +130,7 @@ class Robot(RobotClient):
         """ Scan de la zone pour trouver des balises """
 
         await self.log(f"start : search_flag")
-        liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
+        liste_pos_drapeau = await recherche_drapeau(self.cam, self.deplacement)
 
         for i, elt in enumerate(liste_pos_drapeau) :
             if elt != None :
