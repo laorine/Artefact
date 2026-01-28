@@ -85,7 +85,7 @@ class Robot(RobotClient):
 
         old_x, old_y, old_a = self.get_position()
 
-        angle = old_a - math.degrees(math.atan2(y - old_y, x - old_x))
+        angle = math.degrees(math.atan2(y - old_y, x - old_x)) - old_a
         angle = ((angle + 180) % 360) -180 # on normalise l'angle
         print("angle",angle)  # angle en degré
 
