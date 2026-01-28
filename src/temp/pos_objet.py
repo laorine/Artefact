@@ -2,8 +2,8 @@ import math
 import time
 import numpy as np
 
-from mouvements import *
-from camera_class import *
+from .mouvements import *
+from .camera_class import *
 
 def calcul_pos_drapeau(pos_robot, d, a1):
      x_robot = pos_robot[0]
