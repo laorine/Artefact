@@ -4,6 +4,7 @@ from mouvements import *
 from camera_class import *
 from client_reseau import ClientReseau
 from triangulation2 import *
+from pos_objet import *
 
 class RobotAutonome:
     def __init__(self):
@@ -37,9 +38,9 @@ class RobotAutonome:
             self.verrou.acquire()
             try:
                 current_pos = self.robot.get_position()
-                theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
+                #theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
                 
-                self.robot.set_position(position[0], position[1], theta_actuel)
+                self.robot.set_position(position[0], position[1], position[2])
             finally:
                 
                 self.verrou.release()
@@ -77,11 +78,13 @@ class RobotAutonome:
                 if perte_compteur > 5 :
                     return False
                 else :continue
-            
+            dists_flat = np.array(distances).flatten()
+            ang_flat = np.array(angle1).flatten()
+
             perte_compteur = 0
             idx = ids_list.index(id_cible)
-            dist = distances[idx]
-            ang = angle1[idx]
+            dist = float(dists_flat[idx])
+            ang = float(ang_flat[idx])
             
             print(f"Cible {id_cible} | Dist: {dist:.1f}cm | Angle: {ang:.1f}°")
             
@@ -129,6 +132,8 @@ class RobotAutonome:
 
         try :
             self.mise_a_jour_pos()
+            liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
+            print(liste_pos_drapeau)
             cibles_serveur = self.client.recuperer_cibles()
             print(f"Ordres du serveur : {cibles_serveur}")
             
