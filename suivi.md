@@ -15,12 +15,11 @@
 
 ### Forces et faiblesses:
 
-*Indiquez ce que vous pensez être les forces et faiblesses de votre équipe. Ceci n'est pas évalué mais peut vous aider lors de la conception de votre planning et la répartition des tâches.*
-
-Force et faiblesses initiales (formation de chacun) : 
-Laorine, Clément : Double Maths Info
-Baptiste, Jeanne : prepa PC
-Louay : prépa MP  
+| Noms | Formation initiale | Forces | Faiblesses | 
+| ---- | ---- | ---- | ---- |  
+Laorine, Clément | Double Maths Info | connaissance de Git et GitLab, Projets déjà réalisés | Peu d'experiences en hardware
+Baptiste, Jeanne | prépa PC | Gros bagage théorique pour les méthodes de tests empiriques | Jamais fait d'info
+Louay | prépa MP | Bagage mathématiques | Jamais fait d'info
 
 ## Répartition des tâches et Planning initial
 
@@ -39,12 +38,12 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
-| Conception robot      | Groupe        | 14/10       | 6/11         |  N/A      | 12/11         | N/A        | N/A          |
-| Config. Rasberry      | Clément           | 26/09       | Date         | 30/10       | Date         | 14/11        | N/A          |
+| Conception robot      | Groupe        | 14/10       | 6/11         |  10/11      | 12/11         | 18/11        | 19/11          |
+| Config. Rasberry      | Clément           | 26/09       | 24/09      | 30/10       | 27/10         | 14/11        | 17/11   |
 | Contrôle déplacements | Laorine           | 14/10      | 8/10         | 30/10       | 11/11         | 14/11       | 18/11         |
-| Logique ctrl et suivi | Baptiste           | 14/10       | Date         | Date       | Date      | 14/11       | Date         |
-| Interface. Web ctrl   | Louay           | 20/10       | Date         | 01/11       | Date         | 14/11       | Date         |
-| Détection balises     | Jeanne           | 30/10       | Date         | Date       | Date         | 14/11       | Date         |
+| Logique ctrl et suivi | Baptiste           | 14/10       | 20/10    | 05/11    |   10/11    | 14/11       | 18/11     |
+| Interface. Web ctrl   | Louay           | 20/10       | 18/10     | 01/11       | 09/11    | 14/11     | 17/11     |
+| Détection balises     | Jeanne           | 30/09       | 02/10   |   15/11     | 17/11         | 19/11       | 19/11      |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
@@ -72,10 +71,10 @@ Les responsables des tâches définies dans le planning initial sont responsable
 | Tâche                 | Responsable | Détails                                           | Date (prévu)   | Date (réalisé)      |
 | ---------             | ---------   | ---------                                         | --------       | --------  |
 | Contrôle déplacements | Laorine     | Lien avec camera et serveur                       | 30/11          | 01/12     |
-| Contrôle déplacements | Foo Bar     | Continuer a perfectionner precision               | 15/12          | À Remplir |
+| Contrôle déplacements | Clément   | Continuer a perfectionner precision               | 15/12          | 13/12 |
 | Serveur Web           | Clément     | Simplification et amélioration du mode manuel     | 03/12          | 26/11     |
-| Détection balises     | Jeanne      | Mise en place **tests positionnement**            | 19/12          | À Remplir |
-| Logique de groupe     | Baptiste    | Mise en place de la stratégie à serveur central   | 19/12          | A Remplir |
+| Détection balises     | Jeanne      | Mise en place **tests positionnement**            | 19/12          | 06/11 |
+| Logique de groupe     | Baptiste    | Mise en place de la stratégie à serveur central   | 19/12          | 15/01 |
 
 
 ## Architecture
@@ -93,12 +92,11 @@ Notez en particulier:
 
 **À compléter le moment venu**
 
-PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
-![alt text](image-1.png)
+![SCHEMA D'ARCHITECTURE INTER](/doc/architecture/architecture_inter.png)
 
 ### Architecture évaluation finale
 
-**À compléter le moment venu**
+![SCHEMA D'ARCHITECTURE FINAL](/doc/architecture/architecture_finale.svg)
 
 ## Tests
 
@@ -121,7 +119,8 @@ Chaque tâche identifiée dans le planning initial **doit avoir** des tests asso
 - pouvoir tourner sur n'importe quelle carte Raspberry, ne mettez aucun chemin de fichier en absolu dans votre code ou dans vos tests,
 - si l'installation de dépendances particulières (par pip ou apt) pensez à l'indiquer ou ajouter un script de configuration initiale.
 
-### Tests déplacement (exemple)
+**Nous avons reproduit les tests d'exemple (voir dossier conserné)**
+### Tests déplacement
 
 On teste ici la capacité à avancer de `N` cm et à tourner de `K` degrés.
 
@@ -131,7 +130,7 @@ Lancement du test:
 python3 src/temp/test_deplacement.py N K
 ```
 
-### Tests camera (exemple)
+### Tests camera
 
 On teste ici la capacité à calculer la position du robot à partir de deux id `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
 Il faut placer 2eux balises A et B autour du robot a leur position désignée.
@@ -143,7 +142,7 @@ python3 src/temp/test_camera.py A B X Y N
 
 Le script retourne la valeur **0** si succès ou **1** si échec.
 
-### Tests serveur suivi (exemple)
+### Tests serveur suivi
 
 On teste ici la capacité à envoyer une requête de mise à jour de la position `X`, `Y` ainsi que de l'orientation `alpha` au serveur de suivi.
 
@@ -156,7 +155,7 @@ python3 src/temp/test_pos.py X Y alpha
 Le script retourne la valeur 0 si succès ou 1 si échec.
 
 
-### Tests client-serveur web (exemple)
+### Tests client-serveur web
 
 On teste ici la capacité à envoyer une requête "avance" de 30cm et récupérer la consommation de la carte.
 
@@ -187,8 +186,6 @@ Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
 - Consommation estimée en pilotage automatique
 
 ## Bilans
-
-*Le bilan décrit votre analyse de ce qui a marché, ce qui n'a pas fonctionné, ce qu'il faut ou faudrait corriger. Il est à compléter immédiatement après chaque évaluation.*
 
 ### Bilan évaluation intermédiaire
 
@@ -231,7 +228,7 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Bibliographie
 
-- http://foo.com: tuto sur l'utilisation de _Inkscape_
+- [tuto youtube](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.youtube.com/watch%3Fv%3DGSGaY0-4iik&ved=2ahUKEwjPlu_Vla6SAxW0VqQEHb9VJGkQwqsBegQIHhAB&usg=AOvVaw1CMTcEar4W4IhqoBV-ErNO): tuto sur l'utilisation de _Inkscape_
 
 #### Remarques & Fonctionnement
 
@@ -400,8 +397,6 @@ Laorine : Je calibre bcp. (commit '.' dans git puis tests avec interraction huma
 Louay : Mise en place baterrie et schéma de cercle
 Clément : mise en place architechture
 
-PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
-![alt text](image-1.png)
 
 #### À prévoir pour la prochaine séance
 
@@ -441,8 +436,4 @@ Finaliser le travail , corriger les bugs , faire les derniers essaies
 
 #### Pendant la séance
 
-
-
-
-
-**A compléter ...*
+Séance de tests finaux pour la séance finale. 
