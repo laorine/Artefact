@@ -134,8 +134,8 @@ class RobotAutonome:
             
             self.mise_a_jour_pos()
             old_x, old_y, old_a = self.robot.get_position()
-            y = 10
-            x = -90
+            y = -90
+            x = -20
             angle = math.degrees(math.atan2(y - old_y, x - old_x)) - old_a
             angle = ((angle + 180) % 360) -180 # on normalise l'angle
             print("angle",angle)  # angle en degré
