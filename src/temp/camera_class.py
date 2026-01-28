@@ -165,17 +165,13 @@ class Camera:
         angle2_list = []
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
-            print("flag : caméra read start")
             RET, frame = self.camera.read()
-            print("flag : caméra read end")
 
             if frame is None : raise Exception # A voir pour l'exception
 
 
             #detection des marqueurs pour une image
-            print("flag : caméra physique start")
             (corners, ids, rejected) = cv2.aruco.detectMarkers(frame, self.arucoDict, parameters=self.arucoParams)
-            print("flag : caméra physique end, corners :", corners)
 
 
         if ids is not None:

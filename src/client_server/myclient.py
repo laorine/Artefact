@@ -38,15 +38,12 @@ class Robot(RobotClient):
         print("test threat")
         """Envoie la position au serveur toutes les secondes"""
         while self.actif:
-            print("test pos1")
             self.verrou.acquire()
             try:
                 pos = self.deplacement.get_position()
                 x, y, theta = pos[0], pos[1], pos[2]
             finally:
                 self.verrou.release()
-
-            print("test pos2")
             self.api.envoyer_position(x, y, theta)
             
             await asyncio.sleep(1)

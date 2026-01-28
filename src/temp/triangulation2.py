@@ -144,9 +144,14 @@ def secteur2(pos):
 def trouver_angle_robot(ma_pos, id_balise, a1): # pos robot, id_balise, angle1
     pos_balise = BALISES[id_balise]
 
+    print("#id balise angle :" + str(id_balise))
+    print(ma_pos)
+
     delta_y = pos_balise[1] - ma_pos[1]
     delta_x = pos_balise[0] - ma_pos[0]  # a verifier
 
+    print(delta_x)
+    print(delta_y)
     theta = a1 + math.degrees(math.atan2(delta_y,delta_x))
     return theta%360
 
@@ -198,10 +203,8 @@ async def triangulation_camera(cam,robot):
     n = len(ids_ok)
 
     if n >= 3:
-        print("coucou1")
         pos = triangulation_3_balises(ids_ok, d_ok)
         if pos is not None:
-            print("coucou2")
             print("Position estimée (3 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             id_dernier_balise = compteur_balise[-1]
             theta = trouver_angle_robot(pos,id_dernier_balise , infos[id_dernier_balise -1][1])
@@ -209,7 +212,6 @@ async def triangulation_camera(cam,robot):
 
    
     if n == 2:
-        print("coucou3")
         id1, id2 = ids_ok
         pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
         #se mettre en face  d'une balise
@@ -237,7 +239,6 @@ async def triangulation_camera(cam,robot):
                     id_balise_face = id
 
         if pos is not None:
-            print("coucou4")
             print("Position estimée (2 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             id_dernier_balise = compteur_balise[-1]
             theta = trouver_angle_robot(pos,id_dernier_balise , infos[id_dernier_balise -1][1])
