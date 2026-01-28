@@ -126,17 +126,17 @@ On teste ici la capacité à avancer de `N` cm et à tourner de `K` degrés.
 Lancement du test:
 
 ```bash
-python3 test_deplacement.py N K
+python3 src/temp/test_deplacement.py N K
 ```
 
 ### Tests camera (exemple)
 
-On teste ici la capacité à calculer la position du robot à partir de deux images `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
-
+On teste ici la capacité à calculer la position du robot à partir de deux id `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
+Il faut placer 2eux balises A et B autour du robot a leur position désignée.
 Lancement du test:
 
 ```bash
-python3 test_pos.py A B X Y N
+python3 src/temp/test_camera.py A B X Y N
 ```
 
 Le script retourne la valeur **0** si succès ou **1** si échec.
@@ -148,7 +148,7 @@ On teste ici la capacité à envoyer une requête de mise à jour de la position
 Lancement du test:
 
 ```bash
-python3 test_pos.py X Y alpha
+python3 src/temp/test_pos.py X Y alpha
 ```
 
 Le script retourne la valeur 0 si succès ou 1 si échec.
