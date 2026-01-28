@@ -241,7 +241,6 @@ async def triangulation_camera(cam,robot):
         if pos is not None:
             print("Position estimée (2 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             id_dernier_balise = compteur_balise[-1]
-            theta = trouver_angle_robot(pos,id_dernier_balise , infos[id_dernier_balise -1][1])
             theta = trouver_angle_robot(pos, id_balise_face , infos[id_balise_face -1][1])
             return pos + [theta]
 
