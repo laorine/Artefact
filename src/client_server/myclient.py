@@ -114,7 +114,8 @@ class Robot(RobotClient):
 
     async def setup(self) -> None:
         """ Initialisation du robot : calcul de position initiale """
-        cibles_serveur = self.client.recuperer_cibles()
+        client = ClientReseau(group_id=3) 
+        cibles_serveur = client.recuperer_cibles()
         await self.log(f"start : setup")
 
         # Placement au centre du cercle
