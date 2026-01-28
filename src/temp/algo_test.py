@@ -133,7 +133,7 @@ class RobotAutonome:
         try :
             
             self.mise_a_jour_pos()
-            old_x, old_y, old_a = self.get_position()
+            old_x, old_y, old_a = self.robot.get_position()
             y = 10
             x = -90
             angle = math.degrees(math.atan2(y - old_y, x - old_x)) - old_a
@@ -146,7 +146,7 @@ class RobotAutonome:
             self.deplacement.tourne(angle) 
             self.deplacement.avance(dist) 
 
-            print(self.get_position())
+            print(self.robot.get_position())
             """
             liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
             print(liste_pos_drapeau)

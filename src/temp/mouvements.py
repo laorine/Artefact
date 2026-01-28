@@ -14,7 +14,7 @@ class Deplacements:
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
     VITESSE_LIN = 40
-    VITESSE_T = 35
+    VITESSE_T = 40
     VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
