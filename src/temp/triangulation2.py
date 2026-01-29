@@ -125,9 +125,32 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
     
     prod1 = sol1[0]*sol1[1]
     prod2 = sol2[0]*sol2[1]
-
+    o=infos[id_proche-1][3]
     if id_proche == 1 or id_proche == 3:
-        if sol1[x]
+        if o=="G" :
+            if prod1>0 :
+                return sol1
+            else :
+                return sol2
+        
+        else :
+            if prod1<0 :
+                return sol1
+            else :
+                return sol2
+    else :
+        if o=="D" :
+            if prod1>0 :
+                return sol1
+            else :
+                return sol2
+        
+        else :
+            if prod1<0 :
+                return sol1
+            else :
+                return sol2
+
 
 
 
@@ -224,7 +247,7 @@ def trouver_angle_robot(ma_pos, id_balise, a1): # pos robot, id_balise, angle1
 def triangulation_camera(cam,robot):
 
     detected = [False] * 4
-    infos = [None] * 4 #distances, angle1, angle2
+    infos = [None] * 4 #distances, angle1, angle2, orientation
     compteur_balise = []
 
     print("Début du tour 360°")
@@ -233,7 +256,7 @@ def triangulation_camera(cam,robot):
         robot.tourne(20)
         time.sleep(1.8)
 
-        ids, angle1, angle2, dists = cam.detecte()
+        ids, angle1, angle2, dists, orient = cam.detecte()
 
         if ids is None or len(ids) == 0:
             continue
@@ -249,12 +272,13 @@ def triangulation_camera(cam,robot):
             dist = float(dists_flat[k])
             angl1 = float(angle1_flat[k])
             angl2 = float(angle2_flat[k])
+            orientation = orient
 
             print(f"Analyse ID: {id} (Dist: {dist:.2f})")
             if 1 <= id <= 4 and not detected[id - 1]:
                 compteur_balise.append(id)
                 detected[id - 1] = True
-                infos[id - 1] = [dist, angl1, angl2]
+                infos[id - 1] = [dist, angl1, angl2, orientation]
 
         if len(compteur_balise) >=3 :
             break
