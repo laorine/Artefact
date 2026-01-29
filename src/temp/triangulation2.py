@@ -234,7 +234,7 @@ def triangulation_camera(cam,robot):
             if 1 <= id <= 4 and not detected[id - 1]:
                 compteur_balise.append(id)
                 detected[id - 1] = True
-                infos[id - 1] = [dist, angl]
+                infos[id - 1] = [dist, angl1, angl2]
 
         if len(compteur_balise) >=3 :
             break
