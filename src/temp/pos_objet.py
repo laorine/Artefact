@@ -58,7 +58,7 @@ async def recherche_drapeau(cam, robot) :
 
         #### triangulation
         detected_balise = [False] * 4
-        infos_balise = [None] * 4 #distances, angle1
+        infos_balise = [None] * 4 #distances, angle1, angle 2
         compteur_balise = []
         pos=None
         ###
@@ -77,65 +77,71 @@ async def recherche_drapeau(cam, robot) :
 
             ids_flat = np.array(ids).flatten()
             dists_flat = np.array(dists).flatten()
-            angle_flat = np.array(angle1).flatten()
+            angle1_flat = np.array(angle1).flatten()
+            angle2_flat = np.array(angle2).flatten()
 
             for k in range(len(ids_flat)):
                 id = int(ids_flat[k])
                 dist = float(dists_flat[k])
-                ang = float(angle_flat[k])
+                ang1 = float(angle1_flat[k])
+                ang2 = float(angle2_flat[k])
                 print(f"Analyse ID: {id} (Dist: {dist:.2f})")
                 if 5 <= id <= 14 and info_cam[id-5] is None:
-                    info_cam[id-5] = [dist, ang]
-                    (x,y) = calcul_pos_drapeau(robot.get_position(), dist, ang)
+                    info_cam[id-5] = [dist, ang1]
+                    (x,y) = calcul_pos_drapeau(robot.get_position(), dist, ang1, ang2)
                     liste_drapeau[id-5]=[x,y]
 
             ### balise
                 if 1 <= id <= 4 and not detected_balise[id - 1]:
                      compteur_balise.append(id)
                      detected_balise[id - 1] = True
-                     infos_balise[id - 1] = [dist, ang]
+                     infos_balise[id - 1] = [dist, ang1, ang2]
 
-                if len(compteur_balise) == 3 :
-                    ids_ok = [i + 1 for i in range(4) if detected_balise[i]]
-                    print("ids_ok :")
-                    print(str(ids_ok))
-                    d_ok = {i + 1: infos_balise[i][0] for i in range(4) if detected_balise[i]}
-                    n = len(ids_ok)
+        ids_ok = [i + 1 for i in range(4) if detected_balise[i]]
+        print("ids_ok :")
+        print(str(ids_ok))
+        d_ok = {i + 1: infos_balise[i][0] for i in range(4) if detected_balise[i]}
 
-                    if n >= 3:
-                        pos = triangulation_3_balises(ids_ok, d_ok)
-                        #se mettre en face  d'une balise
-                        id_balise_face = None
-                        while id_balise_face == None :
-                            await robot.tourne(20)
-                            await asyncio.sleep(1.5)
+        n = len(ids_ok)
 
-                            ids, angle1, angle2, dists = cam.detecte()
+        if n >= 3:
+            pos = triangulation_3_balises(ids_ok, d_ok)
 
-                            if ids is None or len(ids) == 0:
-                                continue
+        if n == 2:
+            id1, id2 = ids_ok
+            a2 = infos_balise[id1-1][2]
+            pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2, infos_balise, robot)  # attention : est-ce qu'on fait un test pour savoir si on a des balises face à face (et utiliser la fonction bis que dan sce cas) ou est ce qu'on utilise toujours la bis ? à tester
+            
 
-                            ids_flat = np.array(ids).flatten()
-                            dists_flat = np.array(dists).flatten()
-                            angle_flat = np.array(angle1).flatten()
+        if pos is not None :
+            #se mettre en face  d'une balise
+            id_balise_face = None
+            while id_balise_face == None :
+                await robot.tourne(20)
+                await asyncio.sleep(1.5)
 
-                            for k in range(len(ids_flat)):
-                                id = int(ids_flat[k])
-                                if 1 <= id <= 4:
-                                    dist = float(dists_flat[k])
-                                    angl = float(angle_flat[k])
-                                    print(f"Analyse ID: {id} (Dist: {dist:.2f})")
-                                    infos_balise[id - 1] = [dist, angl]
-                                    id_balise_face = id
-                                    
-                        if pos is not None:
-                            id_dernier_balise = compteur_balise[-1]
-                            theta = trouver_angle_robot(pos, id_balise_face , infos_balise[id_balise_face -1][1])
-                            print("Position estimée (3 balises) :", pos ,"angle robot :", theta,"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
+                ids, angle1, angle2, dists = cam.detecte()
 
-                            pos =  pos + [theta]
-                    else :
-                        pos = None
+                if ids is None or len(ids) == 0:
+                    continue
+
+                ids_flat = np.array(ids).flatten()
+                dists_flat = np.array(dists).flatten()
+                angle_flat = np.array(angle1).flatten()
+
+                for k in range(len(ids_flat)):
+                    id = int(ids_flat[k])
+                    if 1 <= id <= 4:
+                        dist = float(dists_flat[k])
+                        angl = float(angle_flat[k])
+                        print(f"Analyse ID: {id} (Dist: {dist:.2f})")
+                        infos_balise[id - 1] = [dist, angl]
+                        id_balise_face = id
+
+            theta = trouver_angle_robot(pos, id_balise_face , infos_balise[id_balise_face -1][1])
+            print("Position estimée pdt search flag :", pos ,"angle robot :", theta,"secteur2 :", secteur2(pos))
+
+            pos =  pos + [theta]
 
         print(liste_drapeau)
         new_liste = minimum(liste_drapeau, positons_possibles_drapeau()) # on prend la position de drapeau la plus probable
