@@ -27,7 +27,7 @@ class Robot(RobotClient):
         super().__init__(IP_SERVER, ID)
 
         self.deplacement = Deplacements()
-        self.cam = Camera()
+        self.cam = None # Camera()
         self.api = ClientReseau(group_id=ID) 
 
         self.actif = True
@@ -142,13 +142,14 @@ class Robot(RobotClient):
         await self.deplacement.avance(90)
 
         # Détection de la position
-        await self.mise_a_jour_pos()
+        #await self.mise_a_jour_pos()
 
 
         await self.log(f"end : setup")
 
     async def search_flags(self) -> None:
         """ Scan de la zone pour trouver des balises """
+        return
 
         await self.log(f"start : search_flag")
         liste_pos_drapeau, pos = await recherche_drapeau(self.cam, self.deplacement)
