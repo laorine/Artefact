@@ -108,7 +108,7 @@ def minimum(xtheo,ytheo, positions_possibles): #position trouvee, positions avec
         return positions_possibles[1]
 
 
-def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
+def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos, robot):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
 
     xtheo,ytheo = robot.get_position()
     
@@ -336,7 +336,7 @@ def triangulation_camera(cam,robot):
         if (id1==1 and id2==3) or (id1==2 and id2==4) or (id1==3 and id2==1) or (id1==4 and id2==2) :
             a2 = infos[id1-1][2]
             print("2bis")
-            pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2, infos)
+            pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2, infos, robot)
         else :
             print("2")
             pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
