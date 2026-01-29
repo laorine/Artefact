@@ -162,6 +162,10 @@ class Camera:
             #ddroite = (c[1][0]-c[2][0])**2 + (c[1][1]-c[2][1])**2
             dgauche = (c[0][1]-c[3][1])
             ddroite = (c[1][1]-c[2][1])
+            print("dgauche : ")
+            print(dgauche)
+            print("ddroite : ")
+            print(ddroite)
             if dgauche<ddroite:
                 self.orientation_pot = "G"
             else :
