@@ -174,6 +174,7 @@ async def start_client():
     client = Robot()
     await client.connect() # connecter votre robot au serveur
     client.thread_envoi.start()
+    print("START Thread cam ")
     client.thread_cam.start()
 
     while True:
