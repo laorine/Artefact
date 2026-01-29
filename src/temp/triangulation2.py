@@ -145,6 +145,7 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos):   #att
                 print("prod1 > 0")
                 return sol2
     else :
+        print(id_proche)
         if o=="D" :
             print("Droit")
             if prod1>0 :
