@@ -128,27 +128,39 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos):   #att
     o=infos[id_proche-1][3]
     if id_proche == 1 or id_proche == 3:
         if o=="G" :
+            print("Gauche")
             if prod1>0 :
+                print("prod1 > 0")
                 return sol1
             else :
+                print("prod1 < 0")
                 return sol2
         
         else :
+            print("Droit")
             if prod1<0 :
+                print("prod1 < 0")
                 return sol1
             else :
+                print("prod1 > 0")
                 return sol2
     else :
         if o=="D" :
+            print("Droit")
             if prod1>0 :
+                print("prod1 > 0")
                 return sol1
             else :
+                print("prod1 < 0")
                 return sol2
         
         else :
+            print("Gauche")
             if prod1<0 :
+                print("prod1 < 0")
                 return sol1
             else :
+                print("prod1 >0")
                 return sol2
 
 
@@ -304,8 +316,10 @@ def triangulation_camera(cam,robot):
         id1, id2 = ids_ok
         if (id1==1 and id2==3) or (id1==2 and id2==4) or (id1==3 and id2==1) or (id1==4 and id2==2) :
             a2 = infos[id1-1][2]
+            print("2bis")
             pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2, infos)
         else :
+            print("2")
             pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
         #se mettre en face  d'une balise
         id_balise_face = None
