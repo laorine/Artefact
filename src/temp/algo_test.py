@@ -70,7 +70,7 @@ class RobotAutonome:
         perte_compteur = 0
 
         while self.actif:
-            ids, angle1, angle2, distances = self.cam.detecte()
+            ids, angle1, angle2, distances, _ = self.cam.detecte()
             ids_list = self.update_ids_list(ids)
             
             if id_cible not in ids_list:

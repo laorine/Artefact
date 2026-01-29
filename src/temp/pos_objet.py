@@ -63,7 +63,7 @@ def recherche_drapeau(cam, robot) :
             robot.tourne(20)
             time.sleep(1.8)
 
-            ids, angle1, angle2, dists = cam.detecte()
+            ids, angle1, angle2, dists, _ = cam.detecte()
 
             if ids is None or len(ids) == 0:
                 continue
