@@ -94,6 +94,20 @@ def cote_balise(pos_balise, pos_robot):
     return cross  # >0 : à gauche, <0 : à droite  !!!
 
 
+def minimum(xtheo,ytheo, positions_possibles): #position trouvee, positions avec positons_possibles_drapeau
+    new_liste = []
+    x1=positions_possibles[0][0]
+    y1=positions_possibles[0][1]
+    x2=positions_possibles[1][0]
+    y2=positions_possibles[1][1]
+    Delta1 = (xtheo - x1)**2 + (ytheo- y1)**2
+    Delta2 = (xtheo - x2)**2 + (ytheo- y2)**2
+    if Delta1<Delta2 :
+        return positions_possibles[0]
+    else :
+        return positions_possibles[1]
+
+
 def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
 
     xtheo,ytheo = robot.get_position()
@@ -120,8 +134,9 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos):   #att
 
     sol1 = [x0 + h * (-dy) / D, y0 + h * (dx) / D]
     sol2 = [x0 - h * (-dy) / D, y0 - h * (dx) / D]
-    
-    if d1>d2 :
+    positions_possibles = [sol1,sol2]
+    return minimum(xtheo,ytheo, positions_possibles)
+    """if d1>d2 :
         id_proche = id2
     else :
         id_proche = id1
@@ -165,7 +180,7 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos):   #att
                 return sol1
             else :
                 print("prod1 >0")
-                return sol2
+                return sol2"""
 
 
 
