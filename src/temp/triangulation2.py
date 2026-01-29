@@ -94,7 +94,10 @@ def cote_balise(pos_balise, pos_robot):
 
     return cross  # >0 : à gauche, <0 : à droite  !!!
 
-def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
+def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos, robot):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
+
+    xtheo, ytheo, _ = robot.get_position()
+    
     x1, y1 = BALISES[id1]
     x2, y2 = BALISES[id2]
 
@@ -117,17 +120,9 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
 
     sol1 = [x0 + h * (-dy) / D, y0 + h * (dx) / D]
     sol2 = [x0 - h * (-dy) / D, y0 - h * (dx) / D]
+    positions_possibles = [sol1,sol2]
+    return minimum(xtheo,ytheo, positions_possibles)
 
-    balise_pos = BALISES[id_ref]
-
-    s1 = cote_balise(balise_pos, sol1)
-    s2 = cote_balise(balise_pos, sol2)
-
-    # choix selon signe angle2
-    if angle2 > 0:
-        return sol1 if s1 > 0 else sol2
-    else:
-        return sol1 if s1 < 0 else sol2
 
 def secteur1(pos):
     s="-"

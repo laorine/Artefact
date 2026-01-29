@@ -32,9 +32,9 @@ class Deplacements:
         self.ticks_g_total = 0
         self.ticks_d_total = 0
 
-        self.x = 0.0
-        self.y = 0.0
-        self.theta = 0.0 #degre
+        self.x = -30
+        self.y = -180
+        self.theta = 90 #degre
 
     def set_position(self, x, y, theta):
         self.x = x
