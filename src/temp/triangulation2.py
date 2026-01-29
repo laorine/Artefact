@@ -80,6 +80,22 @@ def triangulation_2_balises(id1, d1, id2, d2):
         return sol1  # choix arbitraire à changer si besoin
     return None
 
+
+def cote_balise(pos_balise, pos_robot):
+    bx, by = pos_balise
+    rx, ry = pos_robot
+
+    nx, ny = -bx, -by  #vecteur normale à la balise vers centre
+
+    # vecteur balise vers position robot
+    vx, vy = rx - bx, ry - by
+
+    cross = nx * vy - ny * vx #produit vect
+
+    return cross  # >0 : à gauche, <0 : à droite  !!!
+
+
+
 def secteur1(pos):
     s="-"
     x=pos[0]
