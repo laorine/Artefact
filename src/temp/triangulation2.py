@@ -262,7 +262,7 @@ async def triangulation_camera(cam,robot):
    
     if n == 2:
         id1, id2 = ids_ok
-        pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
+        pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])  # attention : est-ce qu'on fait un test pour savoir si on a des balises face à face (et utiliser la fonction bis que dan sce cas) ou est ce qu'on utilise toujours la bis ? à tester
         #se mettre en face  d'une balise
         id_balise_face = None
         while id_balise_face == None :
