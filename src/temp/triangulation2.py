@@ -123,7 +123,11 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
     s1 = cote_balise(balise_pos, sol1)
     s2 = cote_balise(balise_pos, sol2)
 
-
+    # choix selon signe angle2
+    if angle2 > 0:
+        return sol1 if s1 > 0 else sol2
+    else:
+        return sol1 if s1 < 0 else sol2
 
 def secteur1(pos):
     s="-"
