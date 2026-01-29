@@ -51,6 +51,13 @@ class Deplacements:
         distance = (self.DISTANCE_360_DEGRE* angle)/360.0
         return self.distance_to_ticks(distance)
     
+    def ticks_to_angle(self, ticks):
+        distance_roue = ticks / self.NB_TICKS_PAR_CM
+        
+        angle_reel = (distance_roue * 360.0) / self.DISTANCE_360_DEGRE
+        return angle_reel
+    
+    
     async def reset_encoders(self):
         self.c.get_relative_encoder_ticks(self.rel)
         self.ticks_g_total = 0
@@ -159,8 +166,16 @@ class Deplacements:
             
             await asyncio.sleep(0.05)
         
-        self.theta += angle
-        self.theta = self.theta % 360 #on normalise
+        ticks_reels_parcourus = (abs(self.ticks_g_total) + abs(self.ticks_d_total)) / 2.0
+        angle_realise_abs = self.ticks_to_angle(ticks_reels_parcourus)
+        
+        if angle < 0:
+            angle_realise = -angle_realise_abs
+        else:
+            angle_realise = angle_realise_abs
+
+        self.theta += angle_realise
+        self.theta = self.theta % 360 
 
         #print("Fin rotation")
         await self.hard_stop()
