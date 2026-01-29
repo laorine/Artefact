@@ -180,6 +180,7 @@ def send_pose_async(x, y, bearing_rad, heading_rad, status, visible_markers, dat
     payload = {"data": data,"markers":marker_list}
     #print(f"envoit du payload : {payload}")
     try:
+        print("POSITION.PY ligne 183")
         global ROBOT
         if x != None and y != None and angle_deg != None:
             print("position calculée",[float(x),float(y),float(angle_deg)])

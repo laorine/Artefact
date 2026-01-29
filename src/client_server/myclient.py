@@ -18,6 +18,7 @@ ID = 3
 
 def start_async(fn):
     def f ():
+        print("start async")
         asyncio.run(fn())
 
     return f
