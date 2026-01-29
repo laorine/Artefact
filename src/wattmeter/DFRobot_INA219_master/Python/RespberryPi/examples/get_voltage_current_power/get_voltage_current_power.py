@@ -13,7 +13,7 @@
 import sys
 import time
 sys.path.append("../..")
-from DFRobot_INA219 import INA219
+from wattmeter.DFRobot_INA219 import INA219
 
 ina219_reading_mA = 1000
 ext_meter_reading_mA = 1000
