@@ -135,7 +135,7 @@ class Robot(RobotClient):
         await self.log(f"start : setup")
 
         # Placement au centre du cercle
-        await self.deplacement.avance(75)
+        await self.deplacement.avance(90)
 
         # Détection de la position
         await self.mise_a_jour_pos()
