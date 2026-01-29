@@ -206,7 +206,7 @@ def trouver_angle_robot(ma_pos, id_balise, a1): # pos robot, id_balise, angle1
     theta_tan_1 = -a1 + math.degrees(math.atan2(delta_y1,delta_x1)) # a verifier
     theta_tan_2 = -a1 + math.degrees(math.atan2(delta_y2,delta_x2))
 
-    return theta%360
+    return [theta_tan_1%360,theta_tan_2%360]
 
 def triangulation_camera(cam,robot):
 
@@ -261,7 +261,7 @@ def triangulation_camera(cam,robot):
             print("Position estimée (3 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             id_dernier_balise = compteur_balise[-1]
             theta = trouver_angle_robot(pos,id_dernier_balise , infos[id_dernier_balise -1][1])
-            return pos+[theta]
+            return pos+theta
   
     if n == 2:
         id1, id2 = ids_ok
@@ -297,7 +297,7 @@ def triangulation_camera(cam,robot):
         if pos is not None:
             print("Position estimée (2 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             theta = trouver_angle_robot(pos, id_balise_face , infos[id_balise_face -1][1])
-            return pos + [theta]
+            return pos + theta
 
     print("Impossible de trianguler avec les balises détectées.")
     return None
