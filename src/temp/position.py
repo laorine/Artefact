@@ -182,6 +182,7 @@ def send_pose_async(x, y, bearing_rad, heading_rad, status, visible_markers, dat
     try:
         global ROBOT
         if x != None and y != None and angle_deg != None:
+            print("position calculée",[float(x),float(y),float(angle_deg)])
             ROBOT.chgt_pos([float(x),float(y),float(angle_deg)])
 
         ### ICI ON R2CUP7RE LES DATAS
