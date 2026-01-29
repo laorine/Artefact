@@ -31,9 +31,9 @@ class Deplacements:
         self.ticks_g_total = 0
         self.ticks_d_total = 0
 
-        self.x = 75*math.cos(11*3.14/8) #attention : à initialiser !!
-        self.y = 75*math.sin(11*3.14/8)
-        self.theta = 0.0 #degre
+        self.x = 75*cos(11*3.14/8) #attention : à initialiser !!
+        self.y = 75*sin(11*3.14/8)
+        self.theta = 11*3.14/8 #degre
 
     def set_position(self, x, y, theta):
         self.x = x
