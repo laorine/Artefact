@@ -229,8 +229,13 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 #### Bibliographie
 
 - [tuto youtube](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.youtube.com/watch%3Fv%3DGSGaY0-4iik&ved=2ahUKEwjPlu_Vla6SAxW0VqQEHb9VJGkQwqsBegQIHhAB&usg=AOvVaw1CMTcEar4W4IhqoBV-ErNO): tuto sur l'utilisation de _Inkscape_
+- https://inkscape.org/fr/apprendre/
+- https://www.youtube.com/watch?v=GSGaY0-4iik
 
 #### Remarques & Fonctionnement
+
+- Des difficultés dans la définition de la forme du robot, qui évite d'avoir batterie et carte Rasberry à-coté
+- Design marrant à réaliser
 
 --------------------
 
@@ -245,8 +250,15 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Bibliographie
 
+- https://www.raspberrypi.com/documentation/computers/os.html
+- https://www.raspberrypi.com/documentation/computers/remote-access.html
+- https://git-scm.com/docs
+- https://docs.gitlab.com
+- https://www.raspberrypi.com/documentation/computers/configuration.html#wireless-networking
+
 #### Remarques & Fonctionnement
 
+- Mise en place fluide et efficace
 --------------------
 
 ### Tâche: Contrôle des déplacements
@@ -259,7 +271,12 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Bibliographie
 
+- https://discourse.r2.enst.fr
+
 #### Remarques & Fonctionnement
+
+- Des difficultés dans la calibration des moteurs 
+- Des "tourné" et "avancé" précis après un ajustement long des constantes
 
 --------------------
 
@@ -272,6 +289,10 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 - algorithmie de bot par états
 
 #### Bibliographie
+
+- https://discourse.r2.enst.fr
+- https://docs.python.org/3/library/threading.html
+- https://docs.python.org/3/library/socket.html
 
 #### Remarques & Fonctionnement
 
@@ -287,22 +308,31 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Bibliographie
 
+- https://flask.palletsprojects.com/en/stable/
+
 #### Remarques & Fonctionnement
 
+- Des problèmes liés à des threads bloquants qui empéchaient le robot de communiquer les captures de drapeau
 --------------------
 
 ### Tâche: Détection des balises
+
+#### Expertises
 
 - Utilisation de bibliothèque externe (cv2)
 - calcul géométrique
 - gestion de flux (flux vidéo)
 
-#### Expertises
-
 #### Bibliographie
+
+- https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html
+- https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
+
 
 #### Remarques & Fonctionnement
 
+- Détection précise des angles difficile
+- Mise en place d'un algo de détection de la position des balises infructueux avant de nombreux essaies, et de test de nombreuses méthodes
 
 --------------------
 
@@ -310,9 +340,17 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
+- Algorithme de minimisation des distances et collisions
+- Création d'un serveur capable de communiquer avec les 5 robots individuellement
+
 #### Bibliographie
 
+- https://docs.python.org/3/library/socket.html
+- https://fr.wikipedia.org/wiki/Client-serveur
+
 #### Remarques & Fonctionnement
+
+- Méfiance sur les multi-threads
 
 
 
