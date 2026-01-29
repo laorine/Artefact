@@ -148,11 +148,13 @@ class RobotAutonome:
             self.robot.tourne(angle) 
             self.robot.avance(dist) """
             
-            liste_pos_drapeau, pos2 = recherche_drapeau(self.cam, self.robot)
+           
+            """liste_pos_drapeau, pos2 = recherche_drapeau(self.cam, self.robot)
             print("DRAPEAU : ")
             print(liste_pos_drapeau)
             print("POS2 :")
             print(pos2)
+            """
             """
             liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
             print(liste_pos_drapeau)
