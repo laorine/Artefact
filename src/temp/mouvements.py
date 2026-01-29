@@ -31,7 +31,7 @@ class Deplacements:
         self.ticks_g_total = 0
         self.ticks_d_total = 0
 
-        self.x = 0.0
+        self.x = 0.0 #attention : à initialiser !!
         self.y = 0.0
         self.theta = 0.0 #degre
 
