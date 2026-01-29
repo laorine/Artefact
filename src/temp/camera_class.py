@@ -33,7 +33,7 @@ class Camera:
         #print('Camera ' + str(name) + ' opened ' + str(self.width)+'x'+str(self.height)+'@'+str(self.fps) )
         self.angle1=0
         self.angle2=0
-
+        self.orientation_pot=None
         self.arucoDict = cv2.aruco.Dictionary_get(cv2.aruco.DICT_6X6_50)
         self.arucoParams = cv2.aruco.DetectorParameters_create()
          
@@ -155,6 +155,16 @@ class Camera:
             self.angle1 = np.degrees(b)
 
             print("angle facile =",self.angle1)
+
+        for k in range (0,len(corners)):
+            c = corners[k][0]
+            dgauche = (c[0][0]-c[3][0])**2 + (c[0][1]-c[3][1])**2
+            ddroite = (c[1][0]-c[2][0])**2 + (c[1][1]-c[2][1])**2
+            if dgauche<ddroite:
+                self.orientation_pot = "G"
+            else :
+                self.orientation_pot = "D"
+
                 
         if not RET:
             self.last_frame = []
