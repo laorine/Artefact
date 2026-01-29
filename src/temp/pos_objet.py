@@ -15,6 +15,42 @@ def calcul_pos_drapeau(pos_robot, d, a1):
      y = math.sin(math.radians(theta-a1))*d + y_robot
      return [x,y]
 
+R1 = 20
+R2 = 150
+
+def positons_possibles_drapeau():
+    positions = []
+    for rayon in (R1, R2):
+        for k in range(8):
+            theta = (2*k + 1) * math.pi/8
+            x = rayon*math.cos(theta)
+            y = rayon*math.sin(theta)
+            positions.append([x,y])
+    return positions
+
+def minimum(liste_drapeau, positions_possibles): #position trouvee, positions avec positons_possibles_drapeau
+    new_liste = []
+    for drapeau in liste_drapeau:
+        if drapeau is not None :
+            x0, x = drapeau[0], positions_possibles[0][0]
+            y0, y = drapeau[1], positions_possibles[0][1]
+            dx0 = (x - x0)**2
+            dy0 = (y-y0)**2
+            Delta_x = dx0 + dy0
+            id_final = 0
+            for elt in range(1, len(positions_possibles)) :
+                dx1 = (x0 - positions_possibles[elt][0])**2
+                dy1 = (y0 - positions_possibles[elt][1])**2
+                new_delta = dx1 + dy1
+                if new_delta - Delta_x < 0:
+                    id_final = elt
+                    Delta_x = new_delta
+            new_liste.append(positions_possibles[id_final])
+        else :
+            new_liste.append(None)
+    return new_liste
+
+
 async def recherche_drapeau(cam, robot) :
         #i = id-5
         liste_drapeau = [None] * 10 # x, y par drapeau
@@ -26,6 +62,7 @@ async def recherche_drapeau(cam, robot) :
         compteur_balise = []
         pos=None
         ###
+
 
         print("Début du tour 360°")
 
@@ -48,11 +85,11 @@ async def recherche_drapeau(cam, robot) :
                 ang = float(angle_flat[k])
                 print(f"Analyse ID: {id} (Dist: {dist:.2f})")
                 if 5 <= id <= 14 and info_cam[id-5] is None:
-                    
                     info_cam[id-5] = [dist, ang]
                     (x,y) = calcul_pos_drapeau(robot.get_position(), dist, ang)
                     liste_drapeau[id-5]=[x,y]
-### balise
+
+            ### balise
                 if 1 <= id <= 4 and not detected_balise[id - 1]:
                      compteur_balise.append(id)
                      detected_balise[id - 1] = True
@@ -74,5 +111,6 @@ async def recherche_drapeau(cam, robot) :
                             pos = pos + [theta]
                     else :
                         pos = None
-    
-        return liste_drapeau, pos # liste sous la forne [[x,y], [x,y]] ou i = id-5
+        print(liste_drapeau)
+        new_liste = minimum(liste_drapeau, positons_possibles_drapeau()) # on prend la position de drapeau la plus probable
+        return new_liste, pos # liste sous la forne [[x,y], [x,y]] ou i = id-5
