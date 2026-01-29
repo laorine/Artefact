@@ -117,6 +117,19 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
 
     sol1 = [x0 + h * (-dy) / D, y0 + h * (dx) / D]
     sol2 = [x0 - h * (-dy) / D, y0 - h * (dx) / D]
+    
+    if d1>d2 :
+        id_proche = id2
+    else :
+        id_proche = id1
+    
+    prod1 = sol1[0]*sol1[1]
+    prod2 = sol2[0]*sol2[1]
+
+    if id_proche == 1 or id_proche == 3:
+        if sol1[x]
+
+
 
     balise_pos = BALISES[id_ref]
 

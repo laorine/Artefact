@@ -183,6 +183,7 @@ class Camera:
         dist_list = []
         angle1_list = []
         angle2_list = []
+        orientation_list =[]
         # lire plusieurs fois pour vider le buffer
         for _ in range(5):  
             RET, frame = self.camera.read()
@@ -239,13 +240,22 @@ class Camera:
 
             print("angle facile =",self.angle1)
                 
+        for k in range (0,len(corners)):
+            c = corners[k][0]
+            dgauche = (c[0][0]-c[3][0])**2 + (c[0][1]-c[3][1])**2
+            ddroite = (c[1][0]-c[2][0])**2 + (c[1][1]-c[2][1])**2
+            if dgauche<ddroite:
+                self.orientation_pot = "G"
+            else :
+                self.orientation_pot = "D"
+            orientation_list.append(self.orientation_pot)
 
         self.last_frame = frame
         if ids is None : 
             ids = [] 
         else: 
             ids = ids[0]
-        return (ids,angle1_list,angle2_list,dist_list)
+        return (ids,angle1_list,angle2_list,dist_list,orientation_list)
 
 
     def start(self):
