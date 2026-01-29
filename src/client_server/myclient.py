@@ -48,7 +48,7 @@ class Robot(RobotClient):
             
             await asyncio.sleep(1)
 
-    async def chgt_pos(self, pos):
+    def chgt_pos(self, pos):
         if pos:
             self.verrou.acquire()
             try:
@@ -106,8 +106,6 @@ class Robot(RobotClient):
 
         await self.deplacement.tourne(angle) 
         await self.deplacement.avance(dist) 
-
-        await self.mise_a_jour_pos()
 
 
         await self.log(f"end : move x = {x}, y = {y}")
