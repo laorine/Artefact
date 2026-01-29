@@ -105,9 +105,10 @@ async def recherche_drapeau(cam, robot) :
                     if n >= 3:
                         pos = triangulation_3_balises(ids_ok, d_ok)
                         if pos is not None:
-                            print("Position estimée (3 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
                             id_dernier_balise = compteur_balise[-1]
                             theta = trouver_angle_robot(pos,id_dernier_balise , infos_balise[id_dernier_balise -1][1])
+                            print("drapeau + pos")
+                            print("Position estimée (3 balises) :", pos ,"angle robot :", theta,"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
                             pos = pos + [theta]
                     else :
                         pos = None
