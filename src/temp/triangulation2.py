@@ -94,6 +94,22 @@ def cote_balise(pos_balise, pos_robot):
 
     return cross  # >0 : à gauche, <0 : à droite  !!!
 
+def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
+    x1, y1 = BALISES[id1]
+    x2, y2 = BALISES[id2]
+
+    dx = x2 - x1
+    dy = y2 - y1
+    D = math.hypot(dx, dy)
+
+    if D == 0:
+        return None
+
+    a = (d1**2 - d2**2 + D**2) / (2 * D)
+    h2 = d1**2 - a**2
+    if h2 < 0:
+        return None
+
 
 
 def secteur1(pos):
