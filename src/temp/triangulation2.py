@@ -153,7 +153,7 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
 
 
 
-
+"""
     balise_pos = BALISES[id_ref]
 
     s1 = cote_balise(balise_pos, sol1)
@@ -166,7 +166,7 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
     if angle2 < 0:
         return sol1 if s1 > 0 else sol2
     else:
-        return sol1 if s1 < 0 else sol2
+        return sol1 if s1 < 0 else sol2"""
 
 
 def secteur1(pos):
@@ -302,6 +302,7 @@ def triangulation_camera(cam,robot):
   
     if n == 2:
         id1, id2 = ids_ok
+        if (id1==1 and id2==3) or (id1==2 and id2==4) or (id1==3 and id2==1) or (id1==4 and id2==2) :
         a2 = infos[id1-1][2]
         pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2)
 
@@ -311,7 +312,7 @@ def triangulation_camera(cam,robot):
             robot.tourne(20)
             time.sleep(1.8)
 
-            ids, angle1, angle2, dists = cam.detecte()
+            ids, angle1, angle2, dists, - = cam.detecte()
 
             if ids is None or len(ids) == 0:
                 continue
