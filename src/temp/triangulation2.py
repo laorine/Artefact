@@ -121,6 +121,10 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
     balise_pos = BALISES[id_ref]
 
     s1 = cote_balise(balise_pos, sol1)
+    print("S1 :")
+    print(s1)
+    print("A2 :")
+    print(angle2)
     s2 = cote_balise(balise_pos, sol2)
 
     # choix selon signe angle2
@@ -257,7 +261,6 @@ def triangulation_camera(cam,robot):
             return pos+[theta]
   
     if n == 2:
-        print("coucou3")
         id1, id2 = ids_ok
         a2 = infos[id1-1][2]
         pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2)
@@ -289,7 +292,6 @@ def triangulation_camera(cam,robot):
                     id_balise_face = id
 
         if pos is not None:
-            print("coucou4")
             print("Position estimée (2 balises) :", pos ,"angle robot :", angle_pos_robot(pos),"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
             theta = trouver_angle_robot(pos, id_balise_face , infos[id_balise_face -1][1])
             return pos + [theta]
