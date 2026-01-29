@@ -111,6 +111,6 @@ def recherche_drapeau(cam, robot) :
                             pos = pos + [theta]
                     else :
                         pos = None
-
+        print(liste_drapeau)
         new_liste = minimum(liste_drapeau, positons_possibles_drapeau()) # on prend la position de drapeau la plus probable
         return new_liste, pos # liste sous la forne [[x,y], [x,y]] ou i = id-5
