@@ -220,7 +220,7 @@ async def triangulation_camera(cam,robot):
 
     for step in range(18):
         await robot.tourne(20)
-        await asyncio.sleep(1.5)
+        await asyncio.sleep(1)
 
         try:
             #ids, angle1, angle2, dists = cam.detecte()
@@ -277,7 +277,7 @@ async def triangulation_camera(cam,robot):
         id_balise_face = None
         while id_balise_face == None :
             await robot.tourne(20)
-            await asyncio.sleep(1.5)
+            await asyncio.sleep(1)
 
             ids, angle1, angle2, dists = cam.detecte()
 

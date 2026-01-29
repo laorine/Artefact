@@ -47,6 +47,17 @@ class ClientReseau:
         except requests.exceptions.RequestException as e:
             print(f"Erreur envoi position : {e}")
             return False
+        
+    
+    def sector_name_to_id(name):
+        res = "abcdefgh".index(name.lower())
+        assert res >= 0 and res < 8
+        return res
+
+
+    def sector_id_to_name(self, sector_id):
+        return "abcdefgh"[sector_id]
+
 
     def valider_capture(self, marker_id, secteur, est_interieur):
         """
@@ -55,9 +66,10 @@ class ClientReseau:
         param secteur = secteur
         est_interieur: 1 si cercle intérieur, 0 sinon
         """
+        nv_sector = self.sector_id_to_name(secteur)
         params = {
             "id": marker_id,
-            "sector": secteur,
+            "sector": nv_sector,
             "inner": 1 if est_interieur else 0
         }
         
@@ -67,7 +79,7 @@ class ClientReseau:
         if marker_id > 14:
             print(f"Tentative d'envoi d'un marqueur robot ({marker_id}) ignorée")
             return False
-
+        
         try:
             response = requests.post(f"{self.api_url}/marker", params=params, timeout=self.timeout)
             
