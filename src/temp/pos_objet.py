@@ -31,16 +31,23 @@ def positons_possibles_drapeau():
 def minimum(liste_drapeau, positions_possibles): #position trouvee, positions avec positons_possibles_drapeau
     new_liste = []
     for drapeau in liste_drapeau:
-        x0, x = drapeau[0], positions_possibles[0][0]
-        y0, y = drapeau[1], positions_possibles[0][1]
-        Delta_x = np.abs(x0 - x) + np.abs(y- y0)
-        id_final = 0
-        for elt in range(1, len(positions_possibles)) :
-            new_delta = np.abs(x0 - positions_possibles[elt][0]) + np.abs(y0 - positions_possibles[elt][1])
-            if new_delta - Delta_x < 0:
-                id_final = elt
-                Delta_x = new_delta
-        new_liste.append(positions_possibles[elt])
+        if drapeau is not None :
+            x0, x = drapeau[0], positions_possibles[0][0]
+            y0, y = drapeau[1], positions_possibles[0][1]
+            dx0 = (x - x0)**2
+            dy0 = (y-y0)**2
+            Delta_x = dx0 + dy0
+            id_final = 0
+            for elt in range(1, len(positions_possibles)) :
+                dx1 = (x0 - positions_possibles[elt][0])**2
+                dy1 = (y0 - positions_possibles[elt][1])**2
+                new_delta = dx1 + dy1
+                if new_delta - Delta_x < 0:
+                    id_final = elt
+                    Delta_x = new_delta
+            new_liste.append(positions_possibles[id_final])
+        else :
+            new_liste.append(None)
     return new_liste
 
 
