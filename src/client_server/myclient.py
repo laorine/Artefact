@@ -6,6 +6,8 @@ from temp.mouvements import Deplacements
 from temp.camera_class import Camera
 from temp.client_reseau import ClientReseau
 from temp.triangulation2 import triangulation_camera
+from temp.position import execution_camera
+
 from temp.pos_objet import *
 
 
@@ -31,6 +33,7 @@ class Robot(RobotClient):
         self.actif = True
         self.verrou = threading.Lock()
         self.thread_envoi = threading.Thread(target=start_async(self.tache_envoi_position))
+        self.thread_cam = threading.Thread(target=start_async(execution_camera),args=(self,))
 
 
 
@@ -50,6 +53,7 @@ class Robot(RobotClient):
 
     def chgt_pos(self, pos):
         if pos:
+            print(pos)
             self.verrou.acquire()
             try:
                 #current_pos = self.deplacement.get_position()
@@ -164,6 +168,7 @@ async def start_client():
     client = Robot()
     await client.connect() # connecter votre robot au serveur
     client.thread_envoi.start()
+    client.thread_cam.start()
 
     while True:
         await asyncio.sleep(1)
