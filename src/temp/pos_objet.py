@@ -88,7 +88,7 @@ async def recherche_drapeau(cam, robot) :
                 print(f"Analyse ID: {id} (Dist: {dist:.2f})")
                 if 5 <= id <= 14 and info_cam[id-5] is None:
                     info_cam[id-5] = [dist, ang1]
-                    (x,y) = calcul_pos_drapeau(robot.get_position(), dist, ang1, ang2)
+                    (x,y) = calcul_pos_drapeau(robot.get_position(), dist, ang1)
                     liste_drapeau[id-5]=[x,y]
 
             ### balise
