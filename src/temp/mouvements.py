@@ -167,8 +167,8 @@ class Deplacements:
             
             await asyncio.sleep(0.05)
 
-            
-        #await asyncio.sleep(1)
+        await self.hard_stop()
+        await asyncio.sleep(0.5)
         ticks_reels_parcourus = (abs(self.ticks_g_total) + abs(self.ticks_d_total)) / 2.0
         angle_realise_abs = self.ticks_to_angle(ticks_reels_parcourus)
         
@@ -180,8 +180,7 @@ class Deplacements:
         self.theta += angle_realise
         self.theta = self.theta % 360 
 
-        #print("Fin rotation")
-        await self.hard_stop()
+        
 """
 if __name__ == "__main__":
     robot = Deplacements()
