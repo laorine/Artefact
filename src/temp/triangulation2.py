@@ -94,6 +94,18 @@ def cote_balise(pos_balise, pos_robot):
 
     return cross  # >0 : à gauche, <0 : à droite  !!!
 
+def minimum(xtheo,ytheo, positions_possibles): #position trouvee, positions avec positons_possibles_drapeau
+    x1=positions_possibles[0][0]
+    y1=positions_possibles[0][1]
+    x2=positions_possibles[1][0]
+    y2=positions_possibles[1][1]
+    Delta1 = (xtheo - x1)**2 + (ytheo- y1)**2
+    Delta2 = (xtheo - x2)**2 + (ytheo- y2)**2
+    if Delta1<Delta2 :
+        return positions_possibles[0]
+    else :
+        return positions_possibles[1]
+
 def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos, robot):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
 
     xtheo, ytheo, _ = robot.get_position()
@@ -206,9 +218,9 @@ async def triangulation_camera(cam,robot):
 
     print("Début du tour 360°")
 
-    for step in range(15):
-        await robot.tourne(25)
-        await asyncio.sleep(2)
+    for step in range(18):
+        await robot.tourne(20)
+        await asyncio.sleep(1.5)
 
         try:
             #ids, angle1, angle2, dists = cam.detecte()
@@ -264,8 +276,8 @@ async def triangulation_camera(cam,robot):
         #se mettre en face  d'une balise
         id_balise_face = None
         while id_balise_face == None :
-            await robot.tourne(25)
-            await asyncio.sleep(2.5)
+            await robot.tourne(20)
+            await asyncio.sleep(1.5)
 
             ids, angle1, angle2, dists = cam.detecte()
 

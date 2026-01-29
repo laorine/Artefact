@@ -66,9 +66,9 @@ async def recherche_drapeau(cam, robot) :
 
         print("Début du tour 360°")
 
-        for step in range(15):
-            await robot.tourne(25)
-            await asyncio.sleep(2)
+        for step in range(18):
+            await robot.tourne(20)
+            await asyncio.sleep(1.5)
 
             ids, angle1, angle2, dists = cam.detecte()
 
@@ -104,14 +104,39 @@ async def recherche_drapeau(cam, robot) :
 
                     if n >= 3:
                         pos = triangulation_3_balises(ids_ok, d_ok)
+                        #se mettre en face  d'une balise
+                        id_balise_face = None
+                        while id_balise_face == None :
+                            await robot.tourne(20)
+                            await asyncio.sleep(1.5)
+
+                            ids, angle1, angle2, dists = cam.detecte()
+
+                            if ids is None or len(ids) == 0:
+                                continue
+
+                            ids_flat = np.array(ids).flatten()
+                            dists_flat = np.array(dists).flatten()
+                            angle_flat = np.array(angle1).flatten()
+
+                            for k in range(len(ids_flat)):
+                                id = int(ids_flat[k])
+                                if 1 <= id <= 4:
+                                    dist = float(dists_flat[k])
+                                    angl = float(angle_flat[k])
+                                    print(f"Analyse ID: {id} (Dist: {dist:.2f})")
+                                    infos_balise[id - 1] = [dist, angl]
+                                    id_balise_face = id
+                                    
                         if pos is not None:
                             id_dernier_balise = compteur_balise[-1]
-                            theta = trouver_angle_robot(pos,id_dernier_balise , infos_balise[id_dernier_balise -1][1])
-                            print("drapeau + pos")
+                            theta = trouver_angle_robot(pos, id_balise_face , infos_balise[id_balise_face -1][1])
                             print("Position estimée (3 balises) :", pos ,"angle robot :", theta,"secteur1 :", secteur1(pos),"secteur2 :", secteur2(pos))
-                            pos = pos + [theta]
+
+                            pos =  pos + [theta]
                     else :
                         pos = None
+
         print(liste_drapeau)
         new_liste = minimum(liste_drapeau, positons_possibles_drapeau()) # on prend la position de drapeau la plus probable
         return new_liste, pos # liste sous la forne [[x,y], [x,y]] ou i = id-5
