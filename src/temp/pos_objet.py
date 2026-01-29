@@ -15,6 +15,35 @@ def calcul_pos_drapeau(pos_robot, d, a1):
      y = math.sin(math.radians(theta-a1))*d + y_robot
      return [x,y]
 
+R1 = 20
+R2 = 150
+
+def positons_possibles_drapeau():
+    positions = []
+    for rayon in (R1, R2):
+        for k in range(8):
+            theta = (2*k + 1) * math.pi/8
+            x = rayon*math.cos(theta)
+            y = rayon*math.sin(theta)
+            positions.append([x,y])
+    return positions
+
+def minimum(liste_drapeau, positions_possibles): #position trouvee, positions avec positons_possibles_drapeau
+    new_liste = []
+    for drapeau in liste_drapeau:
+        x0, x = drapeau[0], positions_possibles[0][0]
+        y0, y = drapeau[1], positions_possibles[0][1]
+        Delta_x = np.abs(x0 - x) + np.abs(y- y0)
+        id_final = 0
+        for elt in range(1, len(positions_possibles)) :
+            new_delta = np.abs(x0 - positions_possibles[elt][0]) + np.abs(y0 - positions_possibles[elt][1])
+            if new_delta - Delta_x < 0:
+                id_final = elt
+                Delta_x = new_delta
+        new_liste.append(positions_possibles[elt])
+    return new_liste
+
+
 def recherche_drapeau(cam, robot) :
         #i = id-5
         liste_drapeau = [None] * 10 # x, y par drapeau
@@ -76,5 +105,5 @@ def recherche_drapeau(cam, robot) :
                     else :
                         pos = None
 
-            
+        new_liste = minimum(liste_drapeau, positons_possibles_drapeau()) # on prend la position de drapeau la plus probable
         return liste_drapeau, pos # liste sous la forne [[x,y], [x,y]] ou i = id-5
