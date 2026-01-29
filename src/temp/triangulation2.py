@@ -190,19 +190,16 @@ def secteur2(pos):
     else:
         return "H"
     
+#angle oriente
 def trouver_angle_robot(ma_pos, id_balise, a1): # pos robot, id_balise, angle1
     pos_balise = BALISES[id_balise]
 
-    print("#id balise angle :" + str(id_balise))
-    print(ma_pos)
+    delta_y2 = pos_balise[1]-ma_pos[1]
+    delta_x2 =  pos_balise[0]-ma_pos[0]
 
-    delta_y = pos_balise[1] - ma_pos[1]
-    delta_x = pos_balise[0] - ma_pos[0]  # a verifier
+    theta_tan_2 = -a1 + math.degrees(math.atan2(delta_y2,delta_x2))
 
-    print(delta_x)
-    print(delta_y)
-    theta = a1 + math.degrees(math.atan2(delta_y,delta_x))
-    return theta%360
+    return theta_tan_2%360
 
 
 async def triangulation_camera(cam,robot):
