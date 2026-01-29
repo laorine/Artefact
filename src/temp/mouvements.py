@@ -57,6 +57,8 @@ class Deplacements:
         angle_reel = (distance_roue * 360.0) / self.DISTANCE_360_DEGRE
         return angle_reel
     
+    def ticks_to_distance(self, ticks):
+        return ticks / self.NB_TICKS_PAR_CM
     
     async def reset_encoders(self):
         self.c.get_relative_encoder_ticks(self.rel)
@@ -107,11 +109,22 @@ class Deplacements:
             
             await asyncio.sleep(0.05)
 
+        await asyncio.sleep(1)
+        curr_g, curr_d = self.update_encoders() 
+        ticks_reels_moyen = (abs(self.ticks_g_total) + abs(self.ticks_d_total)) / 2.0
+        
+        dist_reelle_abs = self.ticks_to_distance(ticks_reels_moyen)
+        
+        if dist < 0:
+            dist_reelle = -dist_reelle_abs
+        else:
+            dist_reelle = dist_reelle_abs
+
         angle_rad = radians(self.theta)
         
         # formule projection de deplacement sur les axes X et Y
-        dx = dist * cos(angle_rad)
-        dy = dist * sin(angle_rad)
+        dx = dist_reelle * cos(angle_rad)
+        dy = dist_reelle * sin(angle_rad)
         
         self.x += dx
         self.y += dy
@@ -165,7 +178,9 @@ class Deplacements:
                 self.c.set_raw_motor_speed(int(vg_abs), int(-vd_abs))
             
             await asyncio.sleep(0.05)
-        
+
+            
+        await asyncio.sleep(1)
         ticks_reels_parcourus = (abs(self.ticks_g_total) + abs(self.ticks_d_total)) / 2.0
         angle_realise_abs = self.ticks_to_angle(ticks_reels_parcourus)
         
