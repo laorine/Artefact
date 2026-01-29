@@ -275,15 +275,17 @@ def triangulation_camera(cam,robot):
 
             ids_flat = np.array(ids).flatten()
             dists_flat = np.array(dists).flatten()
-            angle_flat = np.array(angle1).flatten()
+            angle1_flat = np.array(angle1).flatten()
+            angle2_flat = np.array(angle2).flatten()
 
             for k in range(len(ids_flat)):
                 id = int(ids_flat[k])
                 if 1 <= id <= 4:
                     dist = float(dists_flat[k])
-                    angl = float(angle_flat[k])
+                    angl1 = float(angle1_flat[k])
+                    angl2 = float(angle2_flat[k])
                     print(f"Analyse ID: {id} (Dist: {dist:.2f})")
-                    infos[id - 1] = [dist, angl]
+                    infos[id - 1] = [dist, angl1, angl2]
                     id_balise_face = id
 
         if pos is not None:
