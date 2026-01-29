@@ -43,7 +43,7 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 | Config. Rasberry      | Clément           | 26/09       | Date         | 30/10       | Date         | 14/11        | N/A          |
 | Contrôle déplacements | Laorine           | 14/10      | 8/10         | 30/10       | 11/11         | 14/11       | 18/11         |
 | Logique ctrl et suivi | Baptiste           | 14/10       | Date         | Date       | Date      | 14/11       | Date         |
-| Interface. Web ctrl   | Louay           | 20/10       | Date         | 01/11       | Date         | 14/11       | Date         |
+| Interface. Web ctrl   | Louay           | 20/10       | 20/10         | 01/11       | 01/11        | 14/11       | 18/11        |
 | Détection balises     | Jeanne           | 30/10       | Date         | Date       | Date         | 14/11       | Date         |
 
 **Attention**:
@@ -74,8 +74,8 @@ Les responsables des tâches définies dans le planning initial sont responsable
 | Contrôle déplacements | Foo Bar     | Corriger dérive droite du robot                   | À Remplir      | À Remplir |
 | Contrôle déplacements | Foo Bar     | Mise en place **tests de déplacement**            | À Remplir      | À Remplir |
 | Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | À Remplir      | À Remplir |
+| Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | 29/01          | 15/01     |
+| Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | 29/01          | À Remplir |
 | Détection balises     | Foo Bar     | Diminuer latence dans le traitement               | À Remplir      | À Remplir |
 | Détection balises     | Foo Bar     | Mise en place **tests positionnement**            | À Remplir      | À Remplir |
 | …                     | …           | …                                                 | …              | …         |
@@ -269,10 +269,14 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 ### Tâche: Interface Web de contrôle à distance
 
 #### Expertises
+Des autres élèves 1A , ressources sur le web
 
 #### Bibliographie
+https://www.w3schools.com/html/ (html)
+https://www.youtube.com/playlist?list=PLzMcBGfZo4-n4vJJybUVV3Un_NFS5EOgX (Flask)
 
 #### Remarques & Fonctionnement
+Interface graphique final fonctionelle en terme du contrôle du robot
 
 --------------------
 
