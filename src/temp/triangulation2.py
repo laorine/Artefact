@@ -110,6 +110,19 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
     if h2 < 0:
         return None
 
+    h = math.sqrt(h2)
+
+    x0 = x1 + a * dx / D
+    y0 = y1 + a * dy / D
+
+    sol1 = [x0 + h * (-dy) / D, y0 + h * (dx) / D]
+    sol2 = [x0 - h * (-dy) / D, y0 - h * (dx) / D]
+
+    balise_pos = BALISES[id_ref]
+
+    s1 = cote_balise(balise_pos, sol1)
+    s2 = cote_balise(balise_pos, sol2)
+
 
 
 def secteur1(pos):
