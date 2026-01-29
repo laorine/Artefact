@@ -224,7 +224,7 @@ def execution_camera(robot=None,data_lock=False, shared_data= False):
     }
 
     global FOCAL_PX 
-    FOCAL_PX= 1225.9
+    FOCAL_PX= 1237
     global SERVER_URL 
     SERVER_URL= "http://137.194.173.94:8080/update_position"
     
