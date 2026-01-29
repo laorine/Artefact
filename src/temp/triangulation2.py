@@ -94,7 +94,7 @@ def cote_balise(pos_balise, pos_robot):
     return cross  # >0 : à gauche, <0 : à droite  !!!
 
 
-def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
+def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2, infos):   #attention ! on prend id ref arbitrairement quand on appele la fonction entre les deux détectées (à voir si on a bien angle 2)
     x1, y1 = BALISES[id1]
     x2, y2 = BALISES[id2]
 
@@ -304,7 +304,7 @@ def triangulation_camera(cam,robot):
         id1, id2 = ids_ok
         if (id1==1 and id2==3) or (id1==2 and id2==4) or (id1==3 and id2==1) or (id1==4 and id2==2) :
             a2 = infos[id1-1][2]
-            pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2)
+            pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2, infos)
         else :
             pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])
         #se mettre en face  d'une balise
@@ -313,7 +313,7 @@ def triangulation_camera(cam,robot):
             robot.tourne(20)
             time.sleep(1.8)
 
-            ids, angle1, angle2, dists, - = cam.detecte()
+            ids, angle1, angle2, dists, _ = cam.detecte()
 
             if ids is None or len(ids) == 0:
                 continue
