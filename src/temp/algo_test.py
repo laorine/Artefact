@@ -133,6 +133,7 @@ class RobotAutonome:
 
         try :
             self.mise_a_jour_pos()
+            """
             old_x, old_y, old_a = self.get_position()
             y = 10
             x = -90
@@ -148,7 +149,9 @@ class RobotAutonome:
 
             print(self.get_position())
             """
+            triangulation_camera(self.cam, self.robot)
             liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
+            """
             print(liste_pos_drapeau)
             cibles_serveur = self.client.recuperer_cibles()
             print(f"Ordres du serveur : {cibles_serveur}")
