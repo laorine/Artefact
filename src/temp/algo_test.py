@@ -39,7 +39,8 @@ class RobotAutonome:
             try:
                 current_pos = self.robot.get_position()
                 #theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
-                
+                print("POS1 :")
+                print(position)
                 self.robot.set_position(position[0], position[1], position[2])
             finally:
                 
@@ -146,9 +147,7 @@ class RobotAutonome:
 
             self.robot.tourne(angle) 
             self.robot.avance(dist) """
-            pos = triangulation_camera(self.cam, self.robot)
-            print("POS1 :")
-            print(pos)
+            
             liste_pos_drapeau, pos2 = recherche_drapeau(self.cam, self.robot)
             print("DRAPEAU : ")
             print(liste_pos_drapeau)
