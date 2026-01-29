@@ -48,16 +48,28 @@ class Robot(RobotClient):
             
             await asyncio.sleep(1)
 
+    async def chgt_pos(self, pos):
+        if pos:
+            self.verrou.acquire()
+            try:
+                #current_pos = self.deplacement.get_position()
+                #theta_actuel = current_pos[2]
+                
+                self.deplacement.set_position(pos[0], pos[1], pos[2])
+            finally:
+                
+                self.verrou.release()
+
 
     async def mise_a_jour_pos(self):
         position = await triangulation_camera(self.cam, self.deplacement)
         if position:
             self.verrou.acquire()
             try:
-                current_pos = self.deplacement.get_position()
-                theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
+                #current_pos = self.deplacement.get_position()
+                #theta_actuel = current_pos[2]
                 
-                self.deplacement.set_position(position[0], position[1], theta_actuel)
+                self.deplacement.set_position(position[0], position[1], position[2])
             finally:
                 
                 self.verrou.release()
@@ -69,9 +81,12 @@ class Robot(RobotClient):
     def get_position(self):
         """ Renvoie la position du robot : (x,y,angle) """
         print("get_position")
+        self.verrou.acquire()
+        try:
+            return self.deplacement.get_position()
+        finally:
+            self.verrou.release()
 
-        ### A compléter avec les calculs de trigo ...
-        return self.deplacement.get_position()
 
 
     async def move(self, x: float, y: float):
@@ -135,10 +150,11 @@ class Robot(RobotClient):
         """ Scan de la zone pour trouver des balises """
 
         await self.log(f"start : search_flag")
-        liste_pos_drapeau = await recherche_drapeau(self.cam, self.deplacement)
+        liste_pos_drapeau, pos = await recherche_drapeau(self.cam, self.deplacement)
+        self.chgt_pos(pos)
 
         for i, elt in enumerate(liste_pos_drapeau) :
-            if elt != None :
+            if elt is not None :
                 self.add_viewed_flag(i+5, elt[0], elt[1])
 
         await self.log(f"end : search_flag")

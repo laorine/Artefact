@@ -208,7 +208,7 @@ def trouver_angle_robot(ma_pos, id_balise, a1): # pos robot, id_balise, angle1
 async def triangulation_camera(cam,robot):
 
     detected = [False] * 4
-    infos = [None] * 4 #distances, angle1
+    infos = [None] * 4 #distances, angle1, angle2
     compteur_balise = []
 
 
@@ -216,7 +216,7 @@ async def triangulation_camera(cam,robot):
 
     for step in range(15):
         await robot.tourne(25)
-        await asyncio.sleep(2.5)
+        await asyncio.sleep(2)
 
         try:
             #ids, angle1, angle2, dists = cam.detecte()
@@ -226,18 +226,23 @@ async def triangulation_camera(cam,robot):
             
             ids_flat = np.array(ids).flatten()
             dists_flat = np.array(dists).flatten()
-            angle_flat = np.array(angle1).flatten()
+            angle1_flat = np.array(angle1).flatten()
+            angle2_flat = np.array(angle2).flatten()
 
             for k in range(len(ids_flat)):
                 id = int(ids_flat[k])
-                dist = float(dists_flat[k])
-                angl = float(angle_flat[k])
-                print(f"Analyse ID: {id} (Dist: {dist:.2f})")
                 if 1 <= id <= 4 and not detected[id - 1]:
+                    dist = float(dists_flat[k])
+                    angl1 = float(angle1_flat[k])
+                    angl2 = float(angle2_flat[k])
+                    print(f"Analyse ID: {id} (Dist: {dist:.2f})")
+
                     compteur_balise.append(id)
                     detected[id - 1] = True
-                    infos[id - 1] = [dist, angl]
-
+                    infos[id - 1] = [dist, angl1, angl2]
+            
+            if len(compteur_balise) >=3 :
+                break
 
         except Exception as e:
             print("problème de caméra !: ", e)
@@ -262,7 +267,8 @@ async def triangulation_camera(cam,robot):
    
     if n == 2:
         id1, id2 = ids_ok
-        pos = triangulation_2_balises(id1, d_ok[id1], id2, d_ok[id2])  # attention : est-ce qu'on fait un test pour savoir si on a des balises face à face (et utiliser la fonction bis que dan sce cas) ou est ce qu'on utilise toujours la bis ? à tester
+        a2 = infos[id1-1][2]
+        pos = triangulation_2_balises_bis(id1, d_ok[id1], id2, d_ok[id2], id1, a2)  # attention : est-ce qu'on fait un test pour savoir si on a des balises face à face (et utiliser la fonction bis que dan sce cas) ou est ce qu'on utilise toujours la bis ? à tester
         #se mettre en face  d'une balise
         id_balise_face = None
         while id_balise_face == None :
