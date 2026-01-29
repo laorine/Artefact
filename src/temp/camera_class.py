@@ -102,13 +102,23 @@ class Camera:
                     v = cam_pos
                     norm_v = np.linalg.norm(v)
 
-                    if norm_v > 0:
-                        cos_angle = v[2] / norm_v
-                        cos_angle = np.clip(cos_angle, -1, 1)
-                        angle_rad = np.arccos(cos_angle)
-                        self.angle2 = float(np.degrees(angle_rad))
+                    #if norm_v > 0:
+                     #   cos_angle = v[2] / norm_v
+                     #   cos_angle = np.clip(cos_angle, -1, 1)
+                     #   angle_rad = np.arccos(cos_angle)
+                     #   self.angle2 = float(np.degrees(angle_rad))  
+                    
+
+                    if norm_v > 1e-6:
+                        vx, vy, vz = v / norm_v
+                        # angle signé entre la normale (Z balise) et la caméra
+                        # signe = gauche / droite
+                        angle_rad = np.arctan2(vx, vz)
+                        self.angle2 = np.degrees(angle_rad)
                     else:
                         self.angle2 = 0.0
+
+
                     ANGLE2=self.angle2
                     print("angle compliqué =", self.angle2)
                     """
