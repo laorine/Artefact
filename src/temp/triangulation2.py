@@ -198,10 +198,14 @@ def secteur2(pos):
 def trouver_angle_robot(ma_pos, id_balise, a1): # pos robot, id_balise, angle1
     pos_balise = BALISES[id_balise]
 
-    delta_y = ma_pos[1]-pos_balise[1]
-    delta_x =  ma_pos[0] - pos_balise[0]  # a verifier
+    delta_y1 = ma_pos[1]-pos_balise[1]
+    delta_x1 =  ma_pos[0] - pos_balise[0]  # a verifier
+    delta_y2 = pos_balise[1]-ma_pos[1]
+    delta_x2 =  pos_balise[0]-ma_pos[0]
 
-    theta = -a1 + math.degrees(math.atan2(delta_y,delta_x)) # a verifier
+    theta_tan_1 = -a1 + math.degrees(math.atan2(delta_y1,delta_x1)) # a verifier
+    theta_tan_2 = -a1 + math.degrees(math.atan2(delta_y2,delta_x2))
+
     return theta%360
 
 def triangulation_camera(cam,robot):
