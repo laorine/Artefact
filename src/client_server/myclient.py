@@ -80,7 +80,7 @@ class Robot(RobotClient):
 
     def get_position(self):
         """ Renvoie la position du robot : (x,y,angle) """
-        print("get_position")
+        #print("get_position")
         self.verrou.acquire()
         try:
             return self.deplacement.get_position()
@@ -99,10 +99,10 @@ class Robot(RobotClient):
 
         angle = math.degrees(math.atan2(y - old_y, x - old_x)) - old_a
         angle = ((angle + 180) % 360) -180 # on normalise l'angle
-        print("angle",angle)  # angle en degré
+        #print("angle",angle)  # angle en degré
 
         dist = math.sqrt((old_x - x)**2 + (old_y - y)**2)
-        print("dist",dist)
+        #print("dist",dist)
 
         await self.deplacement.tourne(angle) 
         await self.deplacement.avance(dist) 

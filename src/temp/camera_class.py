@@ -95,7 +95,7 @@ class Camera:
                     cam_pos=-R.T @ tvec
                     self.dist = float(np.linalg.norm(tvec))
                     DIST=self.dist
-                    print("distance =",self.dist)
+                    #print("distance =",self.dist)
                     #print("X=",cam_pos[0])
                     #print("Y (sans doute hauteur)=",cam_pos[1])
                     #print("Z=",cam_pos[2])
@@ -110,7 +110,7 @@ class Camera:
                     else:
                         self.angle2 = 0.0
                     ANGLE2=self.angle2
-                    print("angle compliqué =", self.angle2)
+                    #print("angle compliqué =", self.angle2)
                     """
                     R,_ = cv2.Rodrigues(rvec)
                     marker_normal = R[:,2]     # vecteur normal du marqueur dans le repère caméra
@@ -122,7 +122,7 @@ class Camera:
                         self.angle2 = np.degrees(np.arccos(cosang))
                     else:
                         self.angle2 = 0
-                    print("angle compliqué =", self.angle2)
+                    #print("angle compliqué =", self.angle2)
 """
                     #possibilité de calculer angle facile ici
 
@@ -136,7 +136,7 @@ class Camera:
             #print(self.dist)
 
             #permet de trouver l'abscisse au centre
-            print("cx=",cx)  
+            #print("cx=",cx)  
             #print(cy)
 
             a=cx-CX0
@@ -144,7 +144,7 @@ class Camera:
             ANGLE1=self.angle1
             self.angle1 = np.degrees(b)
 
-            print("angle facile =",self.angle1)
+            #print("angle facile =",self.angle1)
                 
         if not RET:
             self.last_frame = []
@@ -192,7 +192,7 @@ class Camera:
                     cam_pos=-R.T @ tvec
                     self.dist = float(np.linalg.norm(tvec))
                     dist_list.append(self.dist)
-                    print("distance =",self.dist)
+                    #print("distance =",self.dist)
                     
                     v = cam_pos
                     norm_v = np.linalg.norm(v)
@@ -205,7 +205,7 @@ class Camera:
                     else:
                         self.angle2 = 0.0
                     angle2_list.append(self.angle2)
-                    print("angle compliqué =", self.angle2)
+                    #print("angle compliqué =", self.angle2)
 
                 
         for k in range (0,len(corners)):
@@ -219,7 +219,7 @@ class Camera:
             self.angle1 = np.degrees(b)
             angle1_list.append(self.angle1)
 
-            print("angle facile =",self.angle1)
+            #print("angle facile =",self.angle1)
                 
 
         self.last_frame = frame
