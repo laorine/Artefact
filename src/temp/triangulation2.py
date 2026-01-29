@@ -128,7 +128,7 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
     s2 = cote_balise(balise_pos, sol2)
 
     # choix selon signe angle2
-    if angle2 > 0:
+    if angle2 < 0:
         return sol1 if s1 > 0 else sol2
     else:
         return sol1 if s1 < 0 else sol2
@@ -213,9 +213,9 @@ def triangulation_camera(cam,robot):
 
     print("Début du tour 360°")
 
-    for step in range(15):
-        robot.tourne(25)
-        time.sleep(2)
+    for step in range(18):
+        robot.tourne(20)
+        time.sleep(1.8)
 
         ids, angle1, angle2, dists = cam.detecte()
 
@@ -268,8 +268,8 @@ def triangulation_camera(cam,robot):
         #se mettre en face  d'une balise
         id_balise_face = None
         while id_balise_face == None :
-            robot.tourne(25)
-            time.sleep(2.5)
+            robot.tourne(20)
+            time.sleep(1.8)
 
             ids, angle1, angle2, dists = cam.detecte()
 

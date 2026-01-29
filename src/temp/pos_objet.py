@@ -30,9 +30,9 @@ def recherche_drapeau(cam, robot) :
 
         print("Début du tour 360°")
 
-        for step in range(15):
-            robot.tourne(25)
-            time.sleep(2)
+        for step in range(18):
+            robot.tourne(20)
+            time.sleep(1.8)
 
             ids, angle1, angle2, dists = cam.detecte()
 
