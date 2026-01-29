@@ -248,9 +248,9 @@ class Camera:
 
 
 #test 
-
+"""
 if __name__ == '__main__':
     camera = Camera()
     camera.start()
     camera.detecte()
-    camera.stop()
+    camera.stop()"""
