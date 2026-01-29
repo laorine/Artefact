@@ -184,7 +184,9 @@ def send_pose_async(x, y, bearing_rad, heading_rad, status, visible_markers, dat
         global ROBOT
         if x != None and y != None and angle_deg != None:
             print("position calculée",[float(x),float(y),float(angle_deg)])
-            ROBOT.chgt_pos([float(x),float(y),float(angle_deg)])
+
+            if ROBOT != None:
+                ROBOT.chgt_pos([float(x),float(y),float(angle_deg)])
 
         ### ICI ON R2CUP7RE LES DATAS
         # avec  payload
@@ -194,7 +196,7 @@ def send_pose_async(x, y, bearing_rad, heading_rad, status, visible_markers, dat
         print(f"une erreur s'est produite : {e}")
 # ---------------- BOUCLE PRINCIPALE ----------------
 
-def execution_camera(robot,data_lock=False, shared_data= False):
+def execution_camera(robot=None,data_lock=False, shared_data= False):
     # ---------------- CONFIG ----------------
     global ROBOT
     ROBOT = robot
