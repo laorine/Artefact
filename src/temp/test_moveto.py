@@ -25,11 +25,15 @@ def move(x: float, y: float):
 
 if __name__ == "__main__":
 
-    X, Y = 50, 50
 
-    robot.x = 0
-    robot.y = 0
-    robot.theta = 0
+    robot.x = int(input("X init : "))
+    robot.y = int(input("Y init : "))
+    robot.theta = int(input("theta init : "))
+
+
+    X = int(input("x final : "))
+    
+    Y = int(input("y final : "))    
 
 
     print(robot.get_position())
