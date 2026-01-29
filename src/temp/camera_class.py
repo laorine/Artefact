@@ -158,8 +158,10 @@ class Camera:
 
         for k in range (0,len(corners)):
             c = corners[k][0]
-            dgauche = (c[0][0]-c[3][0])**2 + (c[0][1]-c[3][1])**2
-            ddroite = (c[1][0]-c[2][0])**2 + (c[1][1]-c[2][1])**2
+            #dgauche = (c[0][0]-c[3][0])**2 + (c[0][1]-c[3][1])**2
+            #ddroite = (c[1][0]-c[2][0])**2 + (c[1][1]-c[2][1])**2
+            dgauche = (c[0][1]-c[3][1])
+            ddroite = (c[1][1]-c[2][1])
             if dgauche<ddroite:
                 self.orientation_pot = "G"
             else :
