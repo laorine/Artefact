@@ -107,7 +107,7 @@ class Deplacements:
             
             await asyncio.sleep(0.05)
 
-        await asyncio.sleep(1)
+        #await asyncio.sleep(1)
         angle_rad = radians(self.theta)
         
         # formule projection de deplacement sur les axes X et Y
@@ -168,7 +168,7 @@ class Deplacements:
             await asyncio.sleep(0.05)
 
             
-        await asyncio.sleep(1)
+        #await asyncio.sleep(1)
         ticks_reels_parcourus = (abs(self.ticks_g_total) + abs(self.ticks_d_total)) / 2.0
         angle_realise_abs = self.ticks_to_angle(ticks_reels_parcourus)
         
