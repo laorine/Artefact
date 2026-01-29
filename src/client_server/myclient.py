@@ -28,7 +28,7 @@ class Robot(RobotClient):
 
         self.deplacement = Deplacements()
         self.cam = None # Camera()
-        self.api = ClientReseau(group_id=ID) 
+        self.api: ClientReseau = ClientReseau(group_id=ID) 
 
         self.actif = True
         self.verrou = threading.Lock()
@@ -53,7 +53,7 @@ class Robot(RobotClient):
 
     def chgt_pos(self, pos):
         if pos:
-            print(pos)
+            print("MAJ DE POSITION ",pos)
             self.verrou.acquire()
             try:
                 #current_pos = self.deplacement.get_position()
@@ -149,6 +149,10 @@ class Robot(RobotClient):
 
     async def search_flags(self) -> None:
         """ Scan de la zone pour trouver des balises """
+        await self.deplacement.tourne(25)
+        await asyncio.sleep(2)
+
+
         return
 
         await self.log(f"start : search_flag")
