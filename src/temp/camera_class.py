@@ -246,17 +246,14 @@ class Camera:
             c = corners[k][0]
             #dgauche = (c[0][0]-c[3][0])**2 + (c[0][1]-c[3][1])**2
             #ddroite = (c[1][0]-c[2][0])**2 + (c[1][1]-c[2][1])**2
-            dgauche = (-c[0][1]+c[3][1])
-            ddroite = (-c[1][1]+c[2][1])
-            print("dgauche : ")
-            print(dgauche)
-            print("ddroite : ")
-            print(ddroite)
+            #dgauche = (c[0][1]-c[3][1])
+            #ddroite = (c[1][1]-c[2][1])
+            dgauche = np.linalg.norm(c[0]-c[3])
+            ddroite = np.linalg.norm(c[1]-c[2])
             if dgauche<ddroite:
                 self.orientation_pot = "G"
             else :
                 self.orientation_pot = "D"
-            orientation_list.append(self.orientation_pot)
 
         self.last_frame = frame
         if ids is None : 
