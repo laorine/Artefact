@@ -129,7 +129,7 @@ class Deplacements:
         ticks_cible = abs(self.angle_to_ticks(angle)*facteur)
         
         self.reset_encoders()
-        print(f"ROTATION DE {angle} deg ({ticks_cible} ticks)")
+        #print(f"ROTATION DE {angle} deg ({ticks_cible} ticks)")
 
         while True:
             curr_g, curr_d = self.update_encoders()
@@ -161,7 +161,7 @@ class Deplacements:
         self.theta += angle
         self.theta = self.theta % 360 #on normalise
 
-        print("Fin rotation")
+        #print("Fin rotation")
         self.hard_stop()
 """
 if __name__ == "__main__":

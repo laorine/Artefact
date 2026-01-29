@@ -121,10 +121,9 @@ def triangulation_2_balises_bis(id1, d1, id2, d2, id_ref, angle2):   #attention 
     balise_pos = BALISES[id_ref]
 
     s1 = cote_balise(balise_pos, sol1)
-    print("S1 :")
-    print(s1)
-    print("A2 :")
-    print(angle2)
+    print("S1 :" + str(s1))
+    print("A2 :" + str(angle2))
+    print("ID1 : " + str(id_ref))
     s2 = cote_balise(balise_pos, sol2)
 
     # choix selon signe angle2
