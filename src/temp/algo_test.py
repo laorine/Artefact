@@ -133,6 +133,7 @@ class RobotAutonome:
         try :
             
             self.mise_a_jour_pos()
+            """
             old_x, old_y, old_a = self.robot.get_position()
             y = -90
             x = -20
@@ -144,9 +145,15 @@ class RobotAutonome:
             print("dist",dist)
 
             self.robot.tourne(angle) 
-            self.robot.avance(dist) 
-
-            print(self.robot.get_position())
+            self.robot.avance(dist) """
+            pos = triangulation_camera(self.cam, self.robot)
+            print("POS1 :")
+            print(pos)
+            liste_pos_drapeau, pos2 = recherche_drapeau(self.cam, self.robot)
+            print("DRAPEAU : ")
+            print(liste_pos_drapeau)
+            print("POS2 :")
+            print(pos2)
             """
             liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
             print(liste_pos_drapeau)
