@@ -17,7 +17,7 @@ class Deplacements:
     VITESSE_LIN = 100
     VITESSE_T = 40
     VITESSE_MIN = 15 
-    VITESSE_MAX = 40
+    VITESSE_MAX = 100
 
     CORRECTION_ROTATION_POS = 0.98  # Pour angle > 0
     CORRECTION_ROTATION_NEG = 0.98
