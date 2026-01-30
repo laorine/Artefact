@@ -14,6 +14,7 @@ from .robot_client import RobotClient, WrongCapture
 IP_SERVER = "[2a09:6847:fa10:1410::288]" #"172.17.83.72" # 
 ID = 3
 
+
 def start_async(fn):
     def f ():
         asyncio.run(fn())
@@ -110,12 +111,30 @@ class Robot(RobotClient):
 
         await self.log(f"end : move x = {x}, y = {y}")
 
+    def trouver_pos_drapeau(self, id, sector, inner):
+        x,y = None,None
+        for i,drapeau in enumerate(self.LISTE_DRAPEAU_CAPTURE):
+            if drapeau is not None and i == id-5:
+                x,y = drapeau[0], drapeau[1]
+        return x,y
+
 
     async def capture(self, id: int, sector: int, inner: bool):
         """ Action de capture de la balise 'id' dans le secteur 'sector' et d'interieur 'inner' """
 
         await self.log(f"start : capture")
+        angle = 67.5 - sector * 45
+        balise_dist = 20 if inner else 150
+        target_dist = 50 if inner else 120
 
+        x_balise = balise_dist * math.cos(math.radians(angle))
+        y_balise = balise_dist * math.sin(math.radians(angle))
+
+        x = target_dist * math.cos(math.radians(angle))
+        y = target_dist * math.sin(math.radians(angle))
+
+        await self.move(x,y)
+        
         is_ok = self.api.valider_capture(id, sector, inner)
 
         if is_ok:
@@ -149,6 +168,7 @@ class Robot(RobotClient):
         await self.log(f"start : search_flag")
         liste_pos_drapeau, pos = await recherche_drapeau(self.cam, self.deplacement)
         self.chgt_pos(pos)
+        self.LISTE_DRAPEAU_CAPTURE = liste_pos_drapeau
 
         for i, elt in enumerate(liste_pos_drapeau) :
             if elt is not None :
