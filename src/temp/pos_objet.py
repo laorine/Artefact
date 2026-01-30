@@ -116,7 +116,9 @@ async def recherche_drapeau(cam, robot) :
         if pos is not None :
             #se mettre en face  d'une balise
             id_balise_face = None
-            while id_balise_face == None :
+            counter = 0
+            while id_balise_face == None and counter < 18:
+                counter +=1
                 await robot.tourne(20)
                 await asyncio.sleep(1)
 
@@ -137,11 +139,14 @@ async def recherche_drapeau(cam, robot) :
                         print(f"Analyse ID: {id} (Dist: {dist:.2f})")
                         infos_balise[id - 1] = [dist, angl]
                         id_balise_face = id
+            if counter >= 18 and id_balise_face == None:
+                pos = None
+                await robot.log(f"robot 3 pas reussi a trianguler")
+            else :
+                theta = trouver_angle_robot(pos, id_balise_face , infos_balise[id_balise_face -1][1])
+                print("Position estimée pdt search flag :", pos ,"angle robot :", theta,"secteur2 :", secteur2(pos))
 
-            theta = trouver_angle_robot(pos, id_balise_face , infos_balise[id_balise_face -1][1])
-            print("Position estimée pdt search flag :", pos ,"angle robot :", theta,"secteur2 :", secteur2(pos))
-
-            pos =  pos + [theta]
+                pos =  pos + [theta]
 
         print(liste_drapeau)
         new_liste = minimum(liste_drapeau, positons_possibles_drapeau()) # on prend la position de drapeau la plus probable
