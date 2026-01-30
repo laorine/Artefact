@@ -310,7 +310,7 @@ async def triangulation_camera(cam,robot):
             return pos + [theta]
 
     x0,y0,theta0 = robot.get_position()
-    robot.set_position(x0,y0,(theta0+30)%360)
+    robot.set_position(x0,y0,(theta0+50)%360)
     print("Impossible de trianguler avec les balises détectées.")
     return None
 
