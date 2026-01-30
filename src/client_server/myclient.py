@@ -44,6 +44,8 @@ class Robot(RobotClient):
             try:
                 pos = self.deplacement.get_position()
                 x, y, theta = pos[0], pos[1], pos[2]
+                view["position"] = (pos[0], pos[1])
+
             finally:
                 self.verrou.release()
             self.api.envoyer_position(x, y, theta)
@@ -58,7 +60,6 @@ class Robot(RobotClient):
                 #theta_actuel = current_pos[2]
                 
                 self.deplacement.set_position(pos[0], pos[1], pos[2])
-                view["position"] = (pos[0], pos[1])
             finally:
                 
                 self.verrou.release()
