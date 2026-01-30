@@ -14,8 +14,8 @@ class Deplacements:
     DISTANCE_ENTRE_ROUES = 14.5
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
-    VITESSE_LIN = 40
-    VITESSE_T = 35
+    VITESSE_LIN = 50
+    VITESSE_T = 40
     VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
@@ -128,11 +128,11 @@ class Deplacements:
             facteur = self.CORRECTION_ROTATION_NEG
         
         if abs(angle) <= 90:
-            self.VITESSE_T = 35
+            self.VITESSE_T = 40
         elif abs(angle) <= 180:
-            self.VITESSE_T = 35
+            self.VITESSE_T = 40
         else :
-            self.VITESSE_T = 35
+            self.VITESSE_T = 40
 
         
         ticks_cible = abs(self.angle_to_ticks(angle)*facteur)
