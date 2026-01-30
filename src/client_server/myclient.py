@@ -178,7 +178,7 @@ class Robot(RobotClient):
                 self.add_viewed_flag(i+5, elt[0], elt[1])
 
                 for flag_deja_vu in view["flag"]:
-                    if flag_deja_vu[0] == i+5:
+                    if flag_deja_vu[0] != i+5:
                         view["flag"].append([i+5, elt[0], elt[1]])
 
         await self.log(f"end : search_flag")
