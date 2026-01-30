@@ -69,33 +69,36 @@ async def recherche_drapeau(cam, robot) :
         for step in range(18):
             await robot.tourne(20)
             await asyncio.sleep(1)
+            try :
+                ids, angle1, angle2, dists = cam.detecte()
 
-            ids, angle1, angle2, dists = cam.detecte()
+                if ids is None or len(ids) == 0:
+                    continue
+                
+                ids_flat = np.array(ids).flatten()
+                dists_flat = np.array(dists).flatten()
+                angle1_flat = np.array(angle1).flatten()
+                angle2_flat = np.array(angle2).flatten()
 
-            if ids is None or len(ids) == 0:
-                continue
+                for k in range(len(ids_flat)):
+                    id = int(ids_flat[k])
+                    dist = float(dists_flat[k])
+                    ang1 = float(angle1_flat[k])
+                    ang2 = float(angle2_flat[k])
+                    print(f"Analyse ID: {id} (Dist: {dist:.2f})")
+                    if 5 <= id <= 14 and info_cam[id-5] is None:
+                        info_cam[id-5] = [dist, ang1]
+                        (x,y) = calcul_pos_drapeau(robot.get_position(), dist, ang1)
+                        liste_drapeau[id-5]=[x,y]
 
-            ids_flat = np.array(ids).flatten()
-            dists_flat = np.array(dists).flatten()
-            angle1_flat = np.array(angle1).flatten()
-            angle2_flat = np.array(angle2).flatten()
+                ### balise
+                    if 1 <= id <= 4 and not detected_balise[id - 1]:
+                        compteur_balise.append(id)
+                        detected_balise[id - 1] = True
+                        infos_balise[id - 1] = [dist, ang1, ang2]
 
-            for k in range(len(ids_flat)):
-                id = int(ids_flat[k])
-                dist = float(dists_flat[k])
-                ang1 = float(angle1_flat[k])
-                ang2 = float(angle2_flat[k])
-                print(f"Analyse ID: {id} (Dist: {dist:.2f})")
-                if 5 <= id <= 14 and info_cam[id-5] is None:
-                    info_cam[id-5] = [dist, ang1]
-                    (x,y) = calcul_pos_drapeau(robot.get_position(), dist, ang1)
-                    liste_drapeau[id-5]=[x,y]
-
-            ### balise
-                if 1 <= id <= 4 and not detected_balise[id - 1]:
-                     compteur_balise.append(id)
-                     detected_balise[id - 1] = True
-                     infos_balise[id - 1] = [dist, ang1, ang2]
+            except Exception as e:
+                print("problème de caméra !: ", e)
 
         ids_ok = [i + 1 for i in range(4) if detected_balise[i]]
         print("ids_ok :")
