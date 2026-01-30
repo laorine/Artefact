@@ -7,6 +7,7 @@ from temp.camera_class import Camera
 from temp.client_reseau import ClientReseau
 from temp.triangulation2 import triangulation_camera
 from temp.pos_objet import *
+from ..view import view
 
 
 from .robot_client import RobotClient, WrongCapture
@@ -57,6 +58,7 @@ class Robot(RobotClient):
                 #theta_actuel = current_pos[2]
                 
                 self.deplacement.set_position(pos[0], pos[1], pos[2])
+                view["position"] = (pos[0], pos[1])
             finally:
                 
                 self.verrou.release()
@@ -173,6 +175,10 @@ class Robot(RobotClient):
         for i, elt in enumerate(liste_pos_drapeau) :
             if elt is not None :
                 self.add_viewed_flag(i+5, elt[0], elt[1])
+
+                for flag_deja_vu in view["flag"]:
+                    if flag_deja_vu[0] == i+5:
+                        view["flag"].append([i+5, elt[0], elt[1]])
 
         await self.log(f"end : search_flag")
 
