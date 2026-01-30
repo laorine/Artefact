@@ -5,7 +5,10 @@ import time
 from simple_web.app import create_server
 from manual import MotorThread
 
-from temp import algo_test
+from client_server.myclient import start_client
+
+import asyncio
+
 
 # Fichier de test pour un mode manuel plus simple et plus réactif 
 
@@ -33,13 +36,15 @@ if __name__ == "__main__":
 
         del motor
 
-        while True:
-            robot = algo_test.RobotAutonome()
-            robot.start()
+
+        # Démarage de la connexion avec le serveur commun
+        asyncio.run(start_client())
+        
+            #robot = algo_test.RobotAutonome()
+            #robot.start()
             
 
     except KeyboardInterrupt:
-
         stop_event.set()
 
         

@@ -67,11 +67,24 @@ def create_server(motor):
     def position():
         return jsonify(view)
     
+    
+    @app.route('/adresse', methods=['POST'])
+    def adresse():
+        if not session.get('authentifie'):
+            return jsonify({"error": "Non autorisé"}), 403
+
+        data = request.get_json()
+        adresse = data.get("adresse")
+
+        print("Adresse reçue :", adresse)
+        return jsonify({"status": "ok", "adresse": adresse})
+    
     return app
+
 
 
 if __name__ == "__main__":
 
 
-    app = create_server(None,view)
+    app = create_server(None)
     app.run(host='0.0.0.0', port=5000)

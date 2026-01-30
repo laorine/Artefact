@@ -15,12 +15,11 @@
 
 ### Forces et faiblesses:
 
-*Indiquez ce que vous pensez être les forces et faiblesses de votre équipe. Ceci n'est pas évalué mais peut vous aider lors de la conception de votre planning et la répartition des tâches.*
-
-Force et faiblesses initiales (formation de chacun) : 
-Laorine, Clément : Double Maths Info
-Baptiste, Jeanne : prepa PC
-Louay : prépa MP  
+| Noms | Formation initiale | Forces | Faiblesses | 
+| ---- | ---- | ---- | ---- |  
+Laorine, Clément | Double Maths Info | connaissance de Git et GitLab, Projets déjà réalisés | Peu d'experiences en hardware
+Baptiste, Jeanne | prépa PC | Gros bagage théorique pour les méthodes de tests empiriques | Jamais fait d'info
+Louay | prépa MP | Bagage mathématiques | Jamais fait d'info
 
 ## Répartition des tâches et Planning initial
 
@@ -39,12 +38,12 @@ Le responsable de tâche doit s'assurer que les dates sont respectées. Il n'est
 
 | Tâche                 | Responsable   | V0 (prévu) | V0 (réalisé) | V1 (prévu) | V1 (réalisé) | V2 (prévu) | V2 (réalisé) |
 | -------               | ------------- | ----       | ----         | ----       | ----         | ---        | ---          |
-| Conception robot      | Groupe        | 14/10       | 6/11         |  N/A      | 12/11         | N/A        | N/A          |
-| Config. Rasberry      | Clément           | 26/09       | Date         | 30/10       | Date         | 14/11        | N/A          |
+| Conception robot      | Groupe        | 14/10       | 6/11         |  10/11      | 12/11         | 18/11        | 19/11          |
+| Config. Rasberry      | Clément           | 26/09       | 24/09      | 30/10       | 27/10         | 14/11        | 17/11   |
 | Contrôle déplacements | Laorine           | 14/10      | 8/10         | 30/10       | 11/11         | 14/11       | 18/11         |
-| Logique ctrl et suivi | Baptiste           | 14/10       | Date         | Date       | Date      | 14/11       | Date         |
-| Interface. Web ctrl   | Louay           | 20/10       | 20/10         | 01/11       | 01/11        | 14/11       | 18/11        |
-| Détection balises     | Jeanne           | 30/10       | Date         | Date       | Date         | 14/11       | Date         |
+| Logique ctrl et suivi | Baptiste           | 14/10       | 20/10    | 05/11    |   10/11    | 14/11       | 18/11     |
+| Interface. Web ctrl   | Louay           | 20/10       | 18/10     | 01/11       | 09/11    | 14/11     | 17/11     |
+| Détection balises     | Jeanne           | 30/09       | 02/10   |   15/11     | 17/11         | 19/11       | 19/11      |
 
 **Attention**:
 Pour la conception du robot, vous devrez:
@@ -71,14 +70,11 @@ Les responsables des tâches définies dans le planning initial sont responsable
 
 | Tâche                 | Responsable | Détails                                           | Date (prévu)   | Date (réalisé)      |
 | ---------             | ---------   | ---------                                         | --------       | --------  |
-| Contrôle déplacements | Foo Bar     | Corriger dérive droite du robot                   | À Remplir      | À Remplir |
-| Contrôle déplacements | Foo Bar     | Mise en place **tests de déplacement**            | À Remplir      | À Remplir |
-| Serveur Web           | Foo Bar     | Corriger bug bascule mode autonome et mode manuel | À Remplir      | À Remplir |
-| Interface Web         | Foo Bar     | Améliorer réactivité pour pilotage manuel         | 29/01          | 15/01     |
-| Interface Web         | Foo Bar     | Corriger bugs d'affichage des logs                | 29/01          | À Remplir |
-| Détection balises     | Foo Bar     | Diminuer latence dans le traitement               | À Remplir      | À Remplir |
-| Détection balises     | Foo Bar     | Mise en place **tests positionnement**            | À Remplir      | À Remplir |
-| …                     | …           | …                                                 | …              | …         |
+| Contrôle déplacements | Laorine     | Lien avec camera et serveur                       | 30/11          | 01/12     |
+| Contrôle déplacements | Clément   | Continuer a perfectionner precision               | 15/12          | 13/12 |
+| Serveur Web           | Clément     | Simplification et amélioration du mode manuel     | 03/12          | 26/11     |
+| Détection balises     | Jeanne      | Mise en place **tests positionnement**            | 19/12          | 06/11 |
+| Logique de groupe     | Baptiste    | Mise en place de la stratégie à serveur central   | 19/12          | 15/01 |
 
 
 ## Architecture
@@ -96,12 +92,11 @@ Notez en particulier:
 
 **À compléter le moment venu**
 
-PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
-![alt text](image-1.png)
+![SCHEMA D'ARCHITECTURE INTER](/doc/architecture/architecture_inter.png)
 
 ### Architecture évaluation finale
 
-**À compléter le moment venu**
+![SCHEMA D'ARCHITECTURE FINAL](/doc/architecture/architecture_finale.svg)
 
 ## Tests
 
@@ -124,7 +119,8 @@ Chaque tâche identifiée dans le planning initial **doit avoir** des tests asso
 - pouvoir tourner sur n'importe quelle carte Raspberry, ne mettez aucun chemin de fichier en absolu dans votre code ou dans vos tests,
 - si l'installation de dépendances particulières (par pip ou apt) pensez à l'indiquer ou ajouter un script de configuration initiale.
 
-### Tests déplacement (exemple)
+**Nous avons reproduit les tests d'exemple (voir dossier conserné)**
+### Tests déplacement
 
 On teste ici la capacité à avancer de `N` cm et à tourner de `K` degrés.
 
@@ -134,7 +130,7 @@ Lancement du test:
 python3 src/temp/test_deplacement.py N K
 ```
 
-### Tests camera (exemple)
+### Tests camera
 
 On teste ici la capacité à calculer la position du robot à partir de deux id `A` et `B`, pour un résultat attendu `X`, `Y` avec une précision de `N` cm.
 Il faut placer 2eux balises A et B autour du robot a leur position désignée.
@@ -146,7 +142,7 @@ python3 src/temp/test_camera.py A B X Y N
 
 Le script retourne la valeur **0** si succès ou **1** si échec.
 
-### Tests serveur suivi (exemple)
+### Tests serveur suivi
 
 On teste ici la capacité à envoyer une requête de mise à jour de la position `X`, `Y` ainsi que de l'orientation `alpha` au serveur de suivi.
 
@@ -159,7 +155,7 @@ python3 src/temp/test_pos.py X Y alpha
 Le script retourne la valeur 0 si succès ou 1 si échec.
 
 
-### Tests client-serveur web (exemple)
+### Tests client-serveur web
 
 On teste ici la capacité à envoyer une requête "avance" de 30cm et récupérer la consommation de la carte.
 
@@ -191,20 +187,20 @@ Le script retourne la valeur 0 si échec ou la consommation de la carte sinon.
 
 ## Bilans
 
-*Le bilan décrit votre analyse de ce qui a marché, ce qui n'a pas fonctionné, ce qu'il faut ou faudrait corriger. Il est à compléter immédiatement après chaque évaluation.*
-
 ### Bilan évaluation intermédiaire
 
-On réussit à manipuler manuellement le robot via l'interface web et on réussit à détecter la balise.
+Nous sommes plutôt contents de notre évaluation intermédiaire. Nous avions perdu espoir lorsque nous avons vu que notre architecture ne permettait pas de maintenir le bon niveau de précision que nous avions durant les tests moteurs. Le robot était incontrôlable, que ce soit en mode manuel ou en mode automatique. Nous avons dû repenser notre façon de faire pour produire un rendu raisonnable. Nous avons donc lancé deux programmes : l’un pour la partie manuelle et l’autre pour l’épreuve automatique. La balise centrale a bien été capturée et notre robot a bien fait sa danse. Cependant, il n’arrivait pas à faire de requêtes au serveur de suivi et est donc resté sur place en attendant une réponse.
+
 Mais il restes des problèmes à résoudre:
-_ Le control manuel n'est pas très fluide
-_ On ne mesure pas l'énergie consommé
-_ La communication avec le serveur principal n'a pas bien marché
-Ce qui a marché: 
-_Caméra qui détecte les balises
-_Interface web qui envoie les commandes d'utilisateur
-_Robot qui marche
-_Architecture qui permet la commande du robot. 
+- Le control manuel n'est pas très fluide
+- On ne mesure pas l'énergie consommé
+- La communication avec le serveur principal n'a pas bien marché
+
+Récap des réussites: 
+- Caméra qui détecte les balises
+- Interface web qui envoie les commandes d'utilisateur
+- Robot qui avance
+- Architecture qui permet la commande du robot
 
 ### Bilan évaluation finale
 
@@ -226,13 +222,20 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
-- Dr X. Pert
+- Prise en main du logiciel Inkscape
+- Découpeuse laser
+- conception sous contreintes spatial et de ressources.
 
 #### Bibliographie
 
-- http://foo.com: tuto sur l'utilisation de _Inkscape_
+- [tuto youtube](https://www.google.com/url?sa=t&source=web&rct=j&opi=89978449&url=https://www.youtube.com/watch%3Fv%3DGSGaY0-4iik&ved=2ahUKEwjPlu_Vla6SAxW0VqQEHb9VJGkQwqsBegQIHhAB&usg=AOvVaw1CMTcEar4W4IhqoBV-ErNO): tuto sur l'utilisation de _Inkscape_
+- https://inkscape.org/fr/apprendre/
+- https://www.youtube.com/watch?v=GSGaY0-4iik
 
 #### Remarques & Fonctionnement
+
+- Des difficultés dans la définition de la forme du robot, qui évite d'avoir batterie et carte Rasberry à-coté
+- Design marrant à réaliser
 
 --------------------
 
@@ -240,19 +243,40 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
+- Environement RasberyPi os Lite
+- Connection ssh
+- Gestion Git et GitLab
+- connexion wifi privée
+
 #### Bibliographie
+
+- https://www.raspberrypi.com/documentation/computers/os.html
+- https://www.raspberrypi.com/documentation/computers/remote-access.html
+- https://git-scm.com/docs
+- https://docs.gitlab.com
+- https://www.raspberrypi.com/documentation/computers/configuration.html#wireless-networking
 
 #### Remarques & Fonctionnement
 
+- Mise en place fluide et efficace
 --------------------
 
 ### Tâche: Contrôle des déplacements
 
 #### Expertises
 
+- prise en main d'un materiel nouveau et fragile
+- comprehension de déplacement par répétition de tests
+- programmation en lien direct avec le hardware
+
 #### Bibliographie
 
+- https://discourse.r2.enst.fr
+
 #### Remarques & Fonctionnement
+
+- Des difficultés dans la calibration des moteurs 
+- Des "tourné" et "avancé" précis après un ajustement long des constantes
 
 --------------------
 
@@ -260,7 +284,15 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 
+- Utilisation de threads 
+- Design pattern (Observer Pattern)
+- algorithmie de bot par états
+
 #### Bibliographie
+
+- https://discourse.r2.enst.fr
+- https://docs.python.org/3/library/threading.html
+- https://docs.python.org/3/library/socket.html
 
 #### Remarques & Fonctionnement
 
@@ -270,24 +302,39 @@ leurs avantages et inconvénients et les raisons de vos choix techniques (simpli
 
 #### Expertises
 Des autres élèves 1A , ressources sur le web
+- conception de page web (html/css/js)
+- serveur de communication (python Flask)
+- programmation par events (requêtes)
 
 #### Bibliographie
 https://www.w3schools.com/html/ (html)
 https://www.youtube.com/playlist?list=PLzMcBGfZo4-n4vJJybUVV3Un_NFS5EOgX (Flask)
+https://flask.palletsprojects.com/en/stable/
 
 #### Remarques & Fonctionnement
 Interface graphique final fonctionelle en terme du contrôle du robot
 
+- Des problèmes liés à des threads bloquants qui empéchaient le robot de communiquer les captures de drapeau
 --------------------
 
 ### Tâche: Détection des balises
 
 #### Expertises
 
+- Utilisation de bibliothèque externe (cv2)
+- calcul géométrique
+- gestion de flux (flux vidéo)
+
 #### Bibliographie
+
+- https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html
+- https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html
+
 
 #### Remarques & Fonctionnement
 
+- Détection précise des angles difficile
+- Mise en place d'un algo de détection de la position des balises infructueux avant de nombreux essaies, et de test de nombreuses méthodes
 
 --------------------
 
@@ -295,9 +342,17 @@ Interface graphique final fonctionelle en terme du contrôle du robot
 
 #### Expertises
 
+- Algorithme de minimisation des distances et collisions
+- Création d'un serveur capable de communiquer avec les 5 robots individuellement
+
 #### Bibliographie
 
+- https://docs.python.org/3/library/socket.html
+- https://fr.wikipedia.org/wiki/Client-serveur
+
 #### Remarques & Fonctionnement
+
+- Méfiance sur les multi-threads
 
 
 
@@ -382,8 +437,6 @@ Laorine : Je calibre bcp. (commit '.' dans git puis tests avec interraction huma
 Louay : Mise en place baterrie et schéma de cercle
 Clément : mise en place architechture
 
-PHOTO DE NOTRE SCHEMA D'ARCHITECTURE :
-![alt text](image-1.png)
 
 #### À prévoir pour la prochaine séance
 
@@ -423,8 +476,4 @@ Finaliser le travail , corriger les bugs , faire les derniers essaies
 
 #### Pendant la séance
 
-
-
-
-
-**A compléter ...*
+Séance de tests finaux pour la séance finale. 

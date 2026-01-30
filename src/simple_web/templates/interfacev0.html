@@ -206,6 +206,8 @@
             stroke="black"
             stroke-width="2"
           />
+
+          <g id="flagsLayer"></g>
         </svg>
       </div>
 
@@ -268,6 +270,17 @@
             <div class="bar" data-power="90"></div>
             <div class="bar" data-power="100"></div>
           </div>
+        </div>
+        <div id="addressBox" style="margin-top: 20px">
+          <h3>Adresse</h3>
+          <input
+            type="text"
+            id="addressInput"
+            placeholder="Entrer une adresse"
+            style="padding: 10px; width: 80%; font-size: 16px"
+          />
+          <br /><br />
+          <button id="sendAddressBtn">Envoyer</button>
         </div>
       </div>
     </div>
@@ -420,7 +433,55 @@
         robot.setAttribute("cy", svgY);
       }
 
-      pos(-150, 50);
+      function drawFlags(flags) {
+        const layer = document.getElementById("flagsLayer");
+        layer.innerHTML = ""; // on efface les anciens flags
+
+        const maxRadius = 150;
+        const scale = 90 / maxRadius;
+
+        flags.forEach((flag) => {
+          const [num, x, y] = flag;
+
+          // conversion coordonnées -> SVG
+          const svgX = 100 + x * scale;
+          const svgY = 100 - y * scale;
+
+          // Groupe du flag
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+          // Cercle du flag
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle"
+          );
+          circle.setAttribute("cx", svgX);
+          circle.setAttribute("cy", svgY);
+          circle.setAttribute("r", 7);
+          circle.setAttribute("fill", "yellow");
+          circle.setAttribute("stroke", "black");
+          circle.setAttribute("stroke-width", 1);
+
+          // Numéro du flag
+          const text = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text"
+          );
+          text.setAttribute("x", svgX);
+          text.setAttribute("y", svgY + 4);
+          text.setAttribute("text-anchor", "middle");
+          text.setAttribute("font-size", "8");
+          text.setAttribute("font-weight", "bold");
+          text.setAttribute("fill", "black");
+          text.textContent = num;
+
+          g.appendChild(circle);
+          g.appendChild(text);
+
+          layer.appendChild(g);
+        });
+      }
+
       // Listes initialement vides
       const dates = [];
       const values = [];
@@ -509,6 +570,10 @@
             // Mise à jour du texte HTML de la position
             document.getElementById("posx").textContent = x;
             document.getElementById("posy").textContent = y;
+            // RÉCUPÉRATION FLAGS
+            if (data.flag) {
+              drawFlags(data.flag);
+            }
             // RÉCUPÉRATION BATTERIE
             battery(data.battery); // ta fonction existante (barres vertes)
             // Mise à jour du texte niveau batterie
@@ -526,6 +591,32 @@
 
       // lancer l’update toutes les 500 ms
       setInterval(updateRobotData, 500);
+
+      // Envoi de l'adresse au serveur
+      document
+        .getElementById("sendAddressBtn")
+        .addEventListener("click", () => {
+          const address = document.getElementById("addressInput").value;
+
+          if (!address) {
+            alert("Veuillez entrer une adresse");
+            return;
+          }
+
+          fetch("/adresse", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ adresse: address }),
+          })
+            .then((res) => res.json())
+            .then((data) => {
+              console.log("Réponse serveur :", data);
+              alert("Adresse envoyée !");
+            })
+            .catch((err) => console.error("Erreur envoi adresse :", err));
+        });
     </script>
   </body>
 </html>

@@ -1,6 +1,7 @@
 from math import pi, cos, sin, radians
-import time
-from controller import Controller 
+import asyncio
+#from controller import Controller 
+from temp.controller import Controller 
 
 
 class Deplacements:
@@ -14,7 +15,7 @@ class Deplacements:
     DISTANCE_360_DEGRE = DISTANCE_ENTRE_ROUES * pi 
     
     VITESSE_LIN = 40
-    VITESSE_T = 25
+    VITESSE_T = 35
     VITESSE_MIN = 15 
     VITESSE_MAX = 40
 
@@ -31,9 +32,9 @@ class Deplacements:
         self.ticks_g_total = 0
         self.ticks_d_total = 0
 
-        self.x = 0.0
-        self.y = 0.0
-        self.theta = 0.0 #degre
+        self.x = -30
+        self.y = -180
+        self.theta = 90 #degre
 
     def set_position(self, x, y, theta):
         self.x = x
@@ -50,11 +51,18 @@ class Deplacements:
         distance = (self.DISTANCE_360_DEGRE* angle)/360.0
         return self.distance_to_ticks(distance)
     
-    def reset_encoders(self):
+    def ticks_to_angle(self, ticks):
+        distance_roue = ticks / self.NB_TICKS_PAR_CM
+        
+        angle_reel = (distance_roue * 360.0) / self.DISTANCE_360_DEGRE
+        return angle_reel
+    
+    
+    async def reset_encoders(self):
         self.c.get_relative_encoder_ticks(self.rel)
         self.ticks_g_total = 0
         self.ticks_d_total = 0
-        time.sleep(0.1)
+        await asyncio.sleep(0.1)
 
     def update_encoders(self):
         dg, dd = self.c.get_relative_encoder_ticks(self.rel)
@@ -62,18 +70,18 @@ class Deplacements:
         self.ticks_d_total += dd
         return self.ticks_g_total, self.ticks_d_total
 
-    def hard_stop(self):
+    async def hard_stop(self):
         self.c.set_raw_motor_speed(0, 0)
         self.c.set_motor_shutdown_timeout(0.1)
-        time.sleep(0.2) 
+        await asyncio.sleep(0.2) 
         self.c.set_motor_shutdown_timeout(5)
 
-    def avance(self, dist):
+    async def avance(self, dist):
         
         ticks_cible = abs(self.distance_to_ticks(dist))
         sens = 1 if dist >= 0 else -1
         
-        self.reset_encoders()
+        await self.reset_encoders()
         print(f"AVANCE DE {dist}cm ({ticks_cible} ticks)")
 
         while True:
@@ -97,8 +105,9 @@ class Deplacements:
 
             self.c.set_raw_motor_speed(int(vg * sens), int(vd * sens))
             
-            time.sleep(0.05)
+            await asyncio.sleep(0.05)
 
+        #await asyncio.sleep(1)
         angle_rad = radians(self.theta)
         
         # formule projection de deplacement sur les axes X et Y
@@ -109,9 +118,9 @@ class Deplacements:
         self.y += dy
         
         print("Fin avance")
-        self.hard_stop()
+        await self.hard_stop()
 
-    def tourne(self, angle):
+    async def tourne(self, angle):
 
         if angle >= 0:
             facteur = self.CORRECTION_ROTATION_POS
@@ -119,17 +128,17 @@ class Deplacements:
             facteur = self.CORRECTION_ROTATION_NEG
         
         if abs(angle) <= 90:
-            self.VITESSE_T = 15
+            self.VITESSE_T = 35
         elif abs(angle) <= 180:
-            self.VITESSE_T = 20
+            self.VITESSE_T = 35
         else :
-            self.VITESSE_T = 25
+            self.VITESSE_T = 35
 
         
         ticks_cible = abs(self.angle_to_ticks(angle)*facteur)
         
-        self.reset_encoders()
-        print(f"ROTATION DE {angle} deg ({ticks_cible} ticks)")
+        await self.reset_encoders()
+        #print(f"ROTATION DE {angle} deg ({ticks_cible} ticks)")
 
         while True:
             curr_g, curr_d = self.update_encoders()
@@ -156,13 +165,22 @@ class Deplacements:
             else:
                 self.c.set_raw_motor_speed(int(vg_abs), int(-vd_abs))
             
-            time.sleep(0.05)
-        
-        self.theta += angle
-        self.theta = self.theta % 360 #on normalise
+            await asyncio.sleep(0.05)
 
-        print("Fin rotation")
-        self.hard_stop()
+        await self.hard_stop()
+        await asyncio.sleep(0.5)
+        ticks_reels_parcourus = (abs(self.ticks_g_total) + abs(self.ticks_d_total)) / 2.0
+        angle_realise_abs = self.ticks_to_angle(ticks_reels_parcourus)
+        
+        if angle < 0:
+            angle_realise = -angle_realise_abs
+        else:
+            angle_realise = angle_realise_abs
+
+        self.theta += angle_realise
+        self.theta = self.theta % 360 
+
+        
 """
 if __name__ == "__main__":
     robot = Deplacements()
