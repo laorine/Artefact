@@ -4,6 +4,7 @@ from mouvements import *
 from camera_class import *
 from client_reseau import ClientReseau
 from triangulation2 import *
+from pos_objet import *
 
 class RobotAutonome:
     def __init__(self):
@@ -36,10 +37,10 @@ class RobotAutonome:
         if position:
             self.verrou.acquire()
             try:
-                current_pos = self.robot.get_position()
-                theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
+                #current_pos = self.robot.get_position()
+                #theta_actuel = current_pos[2]#pour l'instant triangulation ne renvoie que x et y
                 
-                self.robot.set_position(position[0], position[1], theta_actuel)
+                self.robot.set_position(position[0], position[1], position[2])
             finally:
                 
                 self.verrou.release()
@@ -79,9 +80,12 @@ class RobotAutonome:
                 else :continue
             
             perte_compteur = 0
+            dists_flat = np.array(distances).flatten()
+            ang_flat = np.array(angle1).flatten()
             idx = ids_list.index(id_cible)
-            dist = distances[idx]
-            ang = angle1[idx]
+            dist = float(dists_flat[idx])
+            ang = float(ang_flat[idx])
+
             
             print(f"Cible {id_cible} | Dist: {dist:.1f}cm | Angle: {ang:.1f}°")
             
@@ -129,6 +133,26 @@ class RobotAutonome:
 
         try :
             self.mise_a_jour_pos()
+            """
+            old_x, old_y, old_a = self.get_position()
+            y = 10
+            x = -90
+            angle = math.degrees(math.atan2(y - old_y, x - old_x)) - old_a
+            angle = ((angle + 180) % 360) -180 # on normalise l'angle
+            print("angle",angle)  # angle en degré
+
+            dist = math.sqrt((old_x - x)**2 + (old_y - y)**2)
+            print("dist",dist)
+
+            self.deplacement.tourne(angle) 
+            self.deplacement.avance(dist) 
+
+            print(self.get_position())
+            """
+            triangulation_camera(self.cam, self.robot)
+            liste_pos_drapeau = recherche_drapeau(self.cam, self.robot)
+            """
+            print(liste_pos_drapeau)
             cibles_serveur = self.client.recuperer_cibles()
             print(f"Ordres du serveur : {cibles_serveur}")
             
@@ -167,7 +191,7 @@ class RobotAutonome:
                 else:
                     print("Nouvelle rotation de recherche")
                     self.robot.tourne(35)
-                    time.sleep(1.5)
+                    time.sleep(1.5)"""
 
         except KeyboardInterrupt:
             print("Arrêt utilisateur détecté")
