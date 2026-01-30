@@ -7,7 +7,7 @@ from temp.camera_class import Camera
 from temp.client_reseau import ClientReseau
 from temp.triangulation2 import triangulation_camera
 from temp.pos_objet import *
-from ..view import view
+from view import view
 
 
 from .robot_client import RobotClient, WrongCapture
